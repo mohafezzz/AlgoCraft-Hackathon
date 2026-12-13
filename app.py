@@ -1,14 +1,19 @@
 import json
 import time
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, render_template
 from flask_cors import CORS
 from database import get_db, init_db
 from judge_engine import evaluate_code
+from security import check_code_safety, sanitize_for_ai
 
 app = Flask(__name__)
 CORS(app)
 
 last_submit_time = {}
+
+@app.route("/")
+def home():
+    return render_template("index.html")
 
 @app.route("/api/login", methods=["POST"])
 def login():
@@ -105,6 +110,11 @@ def submit_code():
     if not email or not problem_id or not code.strip():
         return jsonify({"error": "Missing required fields"}), 400
 
+    # 🛡️ خط الدفاع الأول (DevSec): فحص الكود قبل التنفيذ
+    safety = check_code_safety(code)
+    if not safety["is_safe"]:
+        return jsonify({"status": "Blocked", "error": safety["reason"]}), 400
+
     conn = get_db()
     cur = conn.cursor()
 
@@ -130,6 +140,9 @@ def submit_code():
     locked_topic = student["locked_topic"]
     remedial_solved = student["remedial_solved"]
     coach_msg = ""
+
+    # تغليف الكود بأمان جاهز للربط مع AI عمرو
+    safe_code_for_ai = sanitize_for_ai(code)
 
     if verdict == "Accepted":
         if locked_topic and problem["topic"] == locked_topic:
