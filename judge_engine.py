@@ -11,6 +11,7 @@ LANG_IDS = {
     "python": 71   # Python 3
 }
 
+
 def run_local_fallback(code: str, language: str, stdin_data: str):
     if language != "python":
         return None
@@ -34,6 +35,7 @@ def run_local_fallback(code: str, language: str, stdin_data: str):
         if os.path.exists(tmp_path):
             os.remove(tmp_path)
 
+
 def evaluate_code(code: str, language: str, test_cases: list) -> dict:
     if language not in LANG_IDS:
         return {"verdict": "Unsupported Language", "details": "Only C++ and Python are supported."}
@@ -55,7 +57,8 @@ def evaluate_code(code: str, language: str, test_cases: list) -> dict:
             status_id = data.get("status", {}).get("id", 0)
 
             if status_id == 6:
-                return {"verdict": "Compilation Error", "details": (data.get("compile_output") or "").strip()}
+                compile_err = (data.get("compile_output") or "").strip()[:300]
+                return {"verdict": "Compilation Error", "details": compile_err}
             if status_id == 5:
                 return {"verdict": "Time Limit Exceeded", "details": f"Time limit exceeded on test {idx}"}
             if status_id in range(7, 13):
