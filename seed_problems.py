@@ -148,30 +148,62 @@ problems_data = [
         "Integer T followed by T angles A", "YES or NO for each test case",
         "3\n30\n60\n90", "NO\nYES\nYES",
         json.dumps([{"in": "3\n30\n60\n90", "out": "NO\nYES\nYES"}])
+    ),
+
+    # Rating 1200
+    (
+        "Vanya and Lanterns", "Binary Search", 1200,
+        "Vanya walks along a straight street of length L lit by N lanterns. Find the minimum light radius D needed to illuminate the whole street.",
+        "Integers N and L, followed by N lantern positions", "Minimum radius D",
+        "7 15\n15 5 3 7 9 14 0", "2.5",
+        json.dumps([{"in": "7 15\n15 5 3 7 9 14 0", "out": "2.5"}, {"in": "2 5\n2 5", "out": "2.0"}])
+    ),
+    (
+        "Worms", "Binary Search", 1200,
+        "There are N piles of worms labeled sequentially starting from 1. Given M juicy worm labels, find which pile each worm belongs to.",
+        "Integer N, N pile sizes, integer M, and M worm labels", "M lines with the 1-based pile index",
+        "5\n2 7 3 4 9\n3\n1 25 11", "1\n5\n3",
+        json.dumps([{"in": "5\n2 7 3 4 9\n3\n1 25 11", "out": "1\n5\n3"}])
+    ),
+    (
+        "Books", "Two Pointers", 1200,
+        "Valera has T free minutes and N books, where the i-th book takes A_i minutes to read. Find the maximum number of consecutive books he can read.",
+        "Integers N and T, followed by N reading times", "Maximum number of books",
+        "4 5\n3 1 2 1", "3",
+        json.dumps([{"in": "4 5\n3 1 2 1", "out": "3"}, {"in": "3 3\n2 2 3", "out": "1"}])
+    ),
+    (
+        "Sereja and Dima", "Two Pointers", 1200,
+        "Sereja and Dima play a game taking turns picking either the leftmost or rightmost card from a row of N cards. Both play greedily picking the larger available card. Print their final scores.",
+        "Integer N followed by N distinct card values", "Two integers: Sereja's score and Dima's score",
+        "4\n4 1 2 10", "12 5",
+        json.dumps([{"in": "4\n4 1 2 10", "out": "12 5"}, {"in": "7\n1 2 3 4 5 6 7", "out": "16 12"}])
     )
 ]
+
 
 def seed():
     init_db()
     conn = get_db()
     cur = conn.cursor()
 
-    cur.execute("SELECT COUNT(*) FROM problems")
-    if cur.fetchone()[0] > 0:
-        print("Problems already seeded.")
-        conn.close()
-        return
+    existing = {row[0] for row in cur.execute("SELECT title FROM problems").fetchall()}
+    added = 0
 
-    cur.executemany("""
-        INSERT INTO problems (
-            title, topic, rating, description,
-            input_desc, output_desc, sample_input, sample_output, test_cases
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-    """, problems_data)
+    for item in problems_data:
+        if item[0] not in existing:
+            cur.execute("""
+                INSERT INTO problems (
+                    title, topic, rating, description,
+                    input_desc, output_desc, sample_input, sample_output, test_cases
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, item)
+            added += 1
 
     conn.commit()
     conn.close()
-    print(f"Seeded {len(problems_data)} problems.")
+    print(f"Seeded {added} new problems (total: {len(existing) + added}).")
+
 
 if __name__ == "__main__":
     seed()
