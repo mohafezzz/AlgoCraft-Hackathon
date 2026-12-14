@@ -1,5 +1,6 @@
 import json
 import re
+import sys
 import time
 import requests
 
@@ -37,9 +38,7 @@ TAGS_MAP = {
     "dsu": "Data Structures",
     "bitmasks": "Data Structures",
     "dp": "Dynamic Programming",
-    "graphs": "Dynamic Programming",
-    "dfs and similar": "Dynamic Programming",
-    "shortest paths": "Dynamic Programming",
+    "dynamic programming": "Dynamic Programming",
 }
 
 BAD_WORDS = [
@@ -64,6 +63,10 @@ BAD_WORDS = [
     "espresso.codeforces.com",
     "shown in the figure",
 ]
+
+
+class FetchAPIError(RuntimeError):
+    pass
 
 
 def clean_latex(text):
@@ -138,30 +141,37 @@ def parse_tests(row):
     examples = row.get("examples") or []
     official = row.get("official_tests") or []
 
+    sample_pairs = set()
     sample_in, sample_out = "", ""
+    tests = []
+
     for ex in examples:
         i = str(ex.get("input") or "").strip()
         o = str(ex.get("output") or "").strip()
-        if i and o:
-            sample_in, sample_out = i, o
-            break
+        if i and o and "..." not in i and "..." not in o:
+            if not sample_in:
+                sample_in, sample_out = i, o
+            sample_pairs.add((i, o))
+            if len(tests) < 8:
+                tests.append({"in": i, "out": o, "is_sample": True})
 
-    raw_list = official if official else examples
-    tests = []
-    for tc in raw_list:
+    for tc in official:
+        if len(tests) >= 8:
+            break
         i = str(tc.get("input") or "").strip()
         o = str(tc.get("output") or "").strip()
         if not i or not o or "..." in i or "..." in o:
             continue
         if len(i) > 10000 or len(o) > 10000:
             continue
-        tests.append({"in": i, "out": o})
-        if len(tests) == 8:
-            break
+        if (i, o) in sample_pairs:
+            continue
+        tests.append({"in": i, "out": o, "is_sample": False})
 
     if not sample_in and tests:
         sample_in = tests[0]["in"]
         sample_out = tests[0]["out"]
+        tests[0]["is_sample"] = True
 
     return sample_in, sample_out, tests
 
@@ -199,27 +209,44 @@ def fetch_rows(max_rows=25000):
         return
     except ImportError:
         pass
+    except Exception as exc:
+        raise FetchAPIError(f"HuggingFace datasets stream failed: {exc}") from exc
 
-    # fallback to HF API if datasets library is not installed
     offset = 0
+    retries = 0
     while offset < max_rows:
-        res = requests.get(
-            HF_API,
-            params={
-                "dataset": DATASET_NAME,
-                "config": "default",
-                "split": "train",
-                "offset": offset,
-                "length": 100,
-            },
-            timeout=20,
-        )
-        if res.status_code == 429:
-            time.sleep(2)
-            continue
-        res.raise_for_status()
+        try:
+            res = requests.get(
+                HF_API,
+                params={
+                    "dataset": DATASET_NAME,
+                    "config": "default",
+                    "split": "train",
+                    "offset": offset,
+                    "length": 100,
+                },
+                timeout=20,
+            )
+        except requests.RequestException as exc:
+            raise FetchAPIError(f"HuggingFace API network error at offset {offset}: {exc}") from exc
 
-        rows = res.json().get("rows") or []
+        if res.status_code == 429:
+            retries += 1
+            if retries > 4:
+                raise FetchAPIError("HuggingFace API rate limit exceeded (HTTP 429).")
+            time.sleep(2 * retries)
+            continue
+
+        if res.status_code >= 400:
+            raise FetchAPIError(f"HuggingFace API error HTTP {res.status_code}: {res.text[:200]}")
+
+        retries = 0
+        try:
+            payload = res.json()
+        except ValueError as exc:
+            raise FetchAPIError("HuggingFace API returned invalid JSON.") from exc
+
+        rows = payload.get("rows") or []
         if not rows:
             break
 
@@ -228,32 +255,29 @@ def fetch_rows(max_rows=25000):
         offset += len(rows)
 
 
-def get_clean_candidates(limit=1080):
-    per_rating = limit // len(RATINGS)
-    per_topic = max(1, per_rating // len(TOPICS))
+def get_clean_candidates(limit=1080, max_scan=25000):
+    total_cells = len(RATINGS) * len(TOPICS)
+    per_cell = max(1, limit // total_cells)
 
     grid = {(r, t): [] for r in RATINGS for t in TOPICS}
-    extra = {r: [] for r in RATINGS}
     seen = set()
 
-    for row in fetch_rows():
-        done = all(
-            sum(len(grid[(r, t)]) for t in TOPICS) + len(extra[r]) >= per_rating
-            for r in RATINGS
-        )
-        if done:
+    for row in fetch_rows(max_rows=max_scan):
+        if all(len(cell) >= per_cell for cell in grid.values()):
             break
 
         rating = row.get("rating")
         if rating not in RATINGS:
             continue
 
-        current_total = sum(len(grid[(rating, t)]) for t in TOPICS) + len(extra[rating])
-        if current_total >= per_rating:
+        topic = get_topic(row.get("tags"))
+        if not topic:
             continue
 
-        topic = get_topic(row.get("tags"))
-        if not topic or not is_valid_problem(row):
+        if len(grid[(rating, topic)]) >= per_cell:
+            continue
+
+        if not is_valid_problem(row):
             continue
 
         title = clean_latex(row.get("title"))
@@ -283,27 +307,58 @@ def get_clean_candidates(limit=1080):
             "sample_input": sample_in,
             "sample_output": sample_out,
             "test_cases": json.dumps(tests, ensure_ascii=False),
+            "time_limit": float(row.get("time_limit") or 2.0),
+            "memory_limit": int(row.get("memory_limit") or 256),
             "reference_code": ref_code,
             "reference_language": ref_lang,
         }
-
-        if len(grid[(rating, topic)]) < per_topic:
-            grid[(rating, topic)].append(problem)
-        elif current_total < per_rating:
-            extra[rating].append(problem)
+        grid[(rating, topic)].append(problem)
 
     result = []
     for r in RATINGS:
-        batch = []
         for t in TOPICS:
-            batch.extend(grid[(r, t)])
-        if len(batch) < per_rating:
-            batch.extend(extra[r][: per_rating - len(batch)])
-        result.extend(batch)
+            result.extend(grid[(r, t)])
 
     return result
 
 
+def build_coverage_report(items):
+    counts = {(r, t): 0 for r in RATINGS for t in TOPICS}
+    for item in items:
+        r = item["rating"] if isinstance(item, dict) else item[2]
+        t = item["topic"] if isinstance(item, dict) else item[1]
+        if (r, t) in counts:
+            counts[(r, t)] += 1
+    empty_cells = [(r, t) for (r, t), c in counts.items() if c == 0]
+    return {
+        "counts": counts,
+        "total_cells": len(counts),
+        "covered_cells": len(counts) - len(empty_cells),
+        "empty_cells": empty_cells,
+    }
+
+
+def print_coverage_report(items):
+    report = build_coverage_report(items)
+    counts = report["counts"]
+
+    header = f"{'Topic':<20} | " + " | ".join(f"{r:>4}" for r in RATINGS) + " | Total"
+    print(header)
+    print("-" * len(header))
+    for t in TOPICS:
+        row_vals = [counts[(r, t)] for r in RATINGS]
+        print(f"{t:<20} | " + " | ".join(f"{v:>4}" for v in row_vals) + f" | {sum(row_vals):>5}")
+    print("-" * len(header))
+    print(f"Covered cells: {report['covered_cells']}/{report['total_cells']} | Empty: {len(report['empty_cells'])}")
+    return report
+
+
 if __name__ == "__main__":
-    data = get_clean_candidates()
-    print("Total fetched:", len(data))
+    try:
+        candidates = get_clean_candidates(limit=144)
+        print(f"Total fetched: {len(candidates)}")
+        if "--report" in sys.argv:
+            print_coverage_report(candidates)
+    except FetchAPIError as err:
+        print(f"Fetch error: {err}", file=sys.stderr)
+        sys.exit(1)
