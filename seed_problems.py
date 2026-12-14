@@ -1,5 +1,6 @@
 import json
 from database import get_db, init_db
+from fetch_raw_problems import get_clean_candidates, RATINGS
 
 problems_data = [
     # Rating 800
@@ -177,33 +178,4 @@ problems_data = [
         "Sereja and Dima play a game taking turns picking either the leftmost or rightmost card from a row of N cards. Both play greedily picking the larger available card. Print their final scores.",
         "Integer N followed by N distinct card values", "Two integers: Sereja's score and Dima's score",
         "4\n4 1 2 10", "12 5",
-        json.dumps([{"in": "4\n4 1 2 10", "out": "12 5"}, {"in": "7\n1 2 3 4 5 6 7", "out": "16 12"}])
-    )
-]
-
-
-def seed():
-    init_db()
-    conn = get_db()
-    cur = conn.cursor()
-
-    existing = {row[0] for row in cur.execute("SELECT title FROM problems").fetchall()}
-    added = 0
-
-    for item in problems_data:
-        if item[0] not in existing:
-            cur.execute("""
-                INSERT INTO problems (
-                    title, topic, rating, description,
-                    input_desc, output_desc, sample_input, sample_output, test_cases
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """, item)
-            added += 1
-
-    conn.commit()
-    conn.close()
-    print(f"Seeded {added} new problems (total: {len(existing) + added}).")
-
-
-if __name__ == "__main__":
-    seed()
+        json.dumps
