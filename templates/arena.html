@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlgoCraft | BATU Mentor - Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/dracula.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Toast Container -->
+  <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+  <!-- Top Navbar -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <span style="font-size: 1.5rem; font-weight: 700; color: #3b82f6;">AlgoCraft</span>
+      <span style="color: #8b949e;">|</span>
+      <span style="font-weight: 600;">BATU Mentor</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <a href="/dashboard">📊 Dashboard</a>
+      <a href="/arena" class="active">⚔️ Arena</a>
+      <a href="/notebook">📓 Notebook</a>
+      <a href="/logout">🚪 Logout</a>
+      <span class="badge">Rating: 800</span>
+    </div>
+  </nav>
+
+  <!-- Main Split View -->
+  <div class="split-view">
+    <!-- Left Sidebar (Future Features) -->
+    <aside class="sidebar" aria-label="Future features">
+      <h2>🚀 مسار التدريب الحالي</h2>
+      <div class="section">
+        <span class="label">Rating 800 — أساسي</span>
+        <span style="color: #8b949e; font-size: 0.9rem;">التركيز: الحلقات، الشروط، المصفوفات</span>
+      </div>
+
+      <h2>⏳ قريباً</h2>
+      <div class="section">
+        <button class="soon" onclick="showToast('هذه الميزة قيد التطوير للنسخة القادمة من المنصة')">
+          <span class="lock">🔒</span> محاكي المسابقة (5-Hour Contest)
+        </button>
+        <button class="soon" onclick="showToast('هذه الميزة قيد التطوير للنسخة القادمة من المنصة')">
+          <span class="lock">🔒</span> تكوين الفرق الذكي (Team Matcher)
+        </button>
+        <button class="soon" onclick="showToast('هذه الميزة قيد التطوير للنسخة القادمة من المنصة')">
+          <span class="lock">🔒</span> سبورة الرسم (Graph/Array Visualizer)
+        </button>
+        <button class="soon" onclick="showToast('هذه الميزة قيد التطوير للنسخة القادمة من المنصة')">
+          <span class="lock">🔒</span> ربط Codeforces & VJudge
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area - Side by Side -->
+    <main class="main-panel" aria-label="Main content area">
+      <!-- Panel 1: Problem & AI Assistant -->
+      <section class="problem-panel" aria-label="Problem statement and AI assistant">
+        <div class="problem-header">
+          <h1 id="problem-title">Two Sum</h1>
+          <div class="problem-tags" dir="ltr">
+            <span>Time: 1.0s</span>
+            <span>Memory: 256MB</span>
+            <span>Difficulty: 800</span>
+          </div>
+        </div>
+
+        <div style="margin: 1rem 0; line-height: 1.8;">
+          <p><strong>البيان:</strong> بالنظر إلى مصفوفة من الأعداد الصحيحة <code dir="ltr">nums</code> وعدد صحيح <code dir="ltr">target</code>، أعد فهارس العنصرين اللذين مجموعهما يساوي <code dir="ltr">target</code>.</p>
+          <p>يمكنك افتراض أن كل مدخل سيكون له <strong>حل وحيد بالضبط</strong>، ولا يمكنك استخدام نفس العنصر مرتين.</p>
+
+          <p><strong>تنسيق المدخلات:</strong></p>
+          <div class="format-box">
+            <pre id="sample-input-format"><code dir="ltr">السطر الأول: n (حجم المصفوفة)
+السطر الثاني: n أعداد صحيحة
+السطر الثالث: target</code></pre>
+          </div>
+
+          <p><strong>تنسيق المخرجات:</strong></p>
+          <div class="format-box">
+            <pre id="sample-output-format"><code dir="ltr">فهرسان (0-based) مفصولان بمسافة</code></pre>
+          </div>
+        </div>
+
+        <div style="background: #161b22; border: 1px solid #30363d; padding: 1rem; border-radius: 0.4rem; margin-bottom: 1rem;">
+          <p><strong>📝 نموذج اختبار:</strong></p>
+          <pre id="sample-input" style="font-family: 'JetBrains Mono', monospace; margin: 0.5rem 0;"><code dir="ltr">4
+2 7 11 15
+9</code></pre>
+          <p style="margin: 0.5rem 0;"><strong>المخرج المتوقع:</strong></p>
+          <pre id="sample-output" style="font-family: 'JetBrains Mono', monospace; margin: 0;"><code dir="ltr">0 1</code></pre>
+          <button class="copy-btn" onclick="copySample()">📋 نسخ المدخل النموذجي</button>
+        </div>
+
+        <!-- AI Action Bar -->
+        <div class="ai-bar" role="group" aria-label="AI Assistant Actions">
+          <button class="ai-btn" id="btn-breakdown" onclick="callAI('breakdown')">
+            🧠 فصصلي المسألة
+          </button>
+          <button class="ai-btn" id="btn-edgecases" onclick="callAI('edge-cases')">
+            🧪 اختبرني بـ Edge Cases
+          </button>
+          <button class="ai-btn" id="btn-explain" onclick="callAI('explain-error')" disabled>
+            💡 اشرحلي غلطتي
+          </button>
+        </div>
+
+        <!-- AI Response Drawer -->
+        <div class="ai-response" id="ai-response" aria-live="polite">
+          <div id="ai-content"></div>
+        </div>
+      </section>
+
+      <!-- Panel 2: Code Editor & Console -->
+      <section class="editor-panel" aria-label="Code editor and execution console">
+        <!-- Language Selector & Editor -->
+        <div style="padding: 0.5rem 1rem; background: #161b22; border-bottom: 1px solid #30363d; display: flex; align-items: center; gap: 1rem;">
+          <label style="display: flex; align-items: center; gap: 0.5rem;">💻 اللغة:
+            <select id="lang-select" style="background: #0d1117; color: #e6edf3; border: 1px solid #30363d; padding: 0.3rem 0.6rem; border-radius: 0.3rem;">
+              <option value="cpp">C++17</option>
+              <option value="python">Python 3</option>
+            </select>
+          </label>
+          <span style="margin-left: auto; color: #8b949e; font-size: 0.85rem;" id="line-col">Ln 1, Col 1</span>
+        </div>
+
+        <!-- CodeMirror Editor Container -->
+        <div class="cm-editor" id="editor-container"></div>
+
+        <!-- Footer Actions -->
+        <div class="footer" role="group" aria-label="Execution actions">
+          <button id="btn-run" onclick="runCode()">▶ تشغيل الكود (Run Sample)</button>
+          <button id="btn-submit" onclick="submitCode()" style="background: #10b981;">✅ تسليم الحل (Submit)</button>
+        </div>
+
+        <!-- Bottom Output Console -->
+        <div class="console" role="region" aria-label="Execution console">
+          <div class="console-tabs" role="tablist">
+            <button role="tab" class="active" id="tab-results" onclick="switchTab('results')">📋 Test Results</button>
+            <button role="tab" id="tab-edgecases" onclick="switchTab('edgecases')">🧪 Edge Cases Output</button>
+          </div>
+          <div class="console-output" id="console-results">
+            <div style="color: #8b949e;">النتائج ستظهر هنا بعد التشغيل...</div>
+          </div>
+          <div class="console-output" id="console-edgecases" style="display: none;">
+            <div style="color: #8b949e;">نتائج Edge Cases ستظهر هنا...</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- CodeMirror & Dependencies -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/clike/clike.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/python/python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/edit/closebrackets.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/edit/matchbrackets.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/comment/comment.min.js"></script>
+  <script src="/static/js/arena.js"></script>
+</body>
+</html>

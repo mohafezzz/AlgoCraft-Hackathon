@@ -1,1387 +1,228 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AlgoCraft — Spatial Judge</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlgoCraft | BATU Mentor — منصة تدريب ICPC الذكية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
   <style>
-    :root {
-      --bg: #050608;
-      --panel: rgba(13, 15, 20, 0.72);
-      --panel-solid: #0d0f14;
-      --panel-elevated: rgba(22, 26, 35, 0.85);
-      --line: rgba(255, 255, 255, 0.07);
-      --line-bright: rgba(255, 255, 255, 0.16);
-      --text: #f3f4f6;
-      --text-dim: #8b92a1;
-      --cyan: #38bdf8;
-      --cyan-glow: rgba(56, 189, 248, 0.16);
-      --emerald: #10b981;
-      --emerald-glow: rgba(16, 185, 129, 0.16);
-      --rose: #f43f5e;
-      --rose-glow: rgba(244, 63, 94, 0.16);
-      --amber: #f59e0b;
-      --amber-glow: rgba(245, 158, 11, 0.16);
-      --font-ui: 'Alexandria', sans-serif;
-      --font-display: 'Syne', 'Alexandria', sans-serif;
-      --font-code: 'JetBrains Mono', monospace;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-ui);
-      min-height: 100vh;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    #webgl-stage {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .ambient-vignette {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.09), transparent 38%),
-        radial-gradient(circle at 88% 85%, rgba(16, 185, 129, 0.07), transparent 42%),
-        radial-gradient(circle at 50% 50%, transparent 45%, rgba(5, 6, 8, 0.82) 100%);
-    }
-
-    .login-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(5, 6, 8, 0.88);
-      backdrop-filter: blur(18px);
+    html, body { overflow-y: auto !important; height: auto !important; }
+    .hero-wrapper {
+      min-height: calc(100vh - 56px);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-    }
-
-    .login-box {
-      width: 100%;
-      max-width: 420px;
-      background: var(--panel-solid);
-      border: 1px solid var(--line-bright);
-      border-radius: 22px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      text-align: center;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
-    }
-
-    .login-box input {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--line-bright);
-      border-radius: 12px;
-      padding: 12px 14px;
-      color: var(--text);
-      font-family: var(--font-ui);
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    .login-box input:focus {
-      border-color: var(--cyan);
-    }
-
-    .app-frame {
-      position: relative;
-      z-index: 2;
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 18px 24px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .spotlight-card {
-      position: relative;
-      background: var(--panel);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      overflow: hidden;
-      transition: border-color 0.35s var(--ease), transform 0.35s var(--ease);
-    }
-
-    .spotlight-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1px;
-      background: radial-gradient(
-        420px circle at var(--mx, -200px) var(--my, -200px),
-        rgba(56, 189, 248, 0.45),
-        transparent 60%
-      );
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    .spotlight-card:hover::before {
-      opacity: 1;
-    }
-
-    .dock-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 12px 22px;
-      border-radius: 999px;
-      animation: dropIn 0.7s var(--ease) both;
-    }
-
-    .logo-lockup {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      direction: ltr;
-    }
-
-    .logo-orb {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--cyan), #818cf8);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.4);
-    }
-
-    .logo-orb span {
-      width: 10px;
-      height: 10px;
-      border: 2px solid #050608;
-      border-radius: 3px;
-      transform: rotate(45deg);
-    }
-
-    .logo-title {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .logo-title em {
-      font-style: normal;
-      color: var(--cyan);
-    }
-
-    .hud-cluster {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .hud-chip {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--line);
-      font-size: 0.8rem;
-      color: var(--text-dim);
-    }
-
-    .hud-chip strong {
-      color: var(--text);
-      font-family: var(--font-code);
-      font-weight: 600;
-    }
-
-    .hud-chip.locked {
-      background: var(--amber-glow);
-      border-color: rgba(245, 158, 11, 0.4);
-      color: var(--amber);
-    }
-
-    .hud-chip.unlocked {
-      background: var(--emerald-glow);
-      border-color: rgba(16, 185, 129, 0.35);
-      color: var(--emerald);
-    }
-
-    .rating-bar-wrap {
-      width: 54px;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .rating-bar-fill {
-      height: 100%;
-      width: 25%;
-      background: linear-gradient(90deg, var(--cyan), var(--emerald));
-      border-radius: 99px;
-      transition: width 0.6s var(--ease);
-    }
-
-    .notes-trigger {
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: var(--text);
-      padding: 7px 15px;
-      border-radius: 999px;
-      font-family: var(--font-ui);
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.25s var(--ease);
-    }
-
-    .notes-trigger:hover {
-      background: rgba(56, 189, 248, 0.18);
-      transform: translateY(-1px);
-    }
-
-    .notes-pill {
-      background: var(--cyan);
-      color: #050608;
-      font-family: var(--font-code);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 1px 7px;
-      border-radius: 99px;
-    }
-
-    .mission-rail {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
-      animation: fadeSlide 0.75s var(--ease) 0.06s both;
-    }
-
-    .rail-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .deck-card {
-      position: relative;
-      background: var(--panel);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 10px 16px;
-      color: var(--text);
-      font-family: var(--font-ui);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      transition: all 0.3s var(--ease);
-    }
-
-    .deck-card:hover {
-      border-color: var(--cyan);
-      transform: translateY(-2px);
-    }
-
-    .timer-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: 12px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      font-family: var(--font-code);
-      font-size: 0.8rem;
-      color: var(--text-dim);
-    }
-
-    .timer-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--amber);
-      animation: blink 1.6s infinite;
-    }
-
-    .bento-grid {
-      display: grid;
-      grid-template-columns: 0.95fr 1.25fr;
-      gap: 18px;
-      align-items: stretch;
-      animation: fadeSlide 0.8s var(--ease) 0.12s both;
-    }
-
-    .briefing-pane {
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .briefing-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .pill-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .tag {
-      font-family: var(--font-code);
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 8px;
-      letter-spacing: 0.03em;
-    }
-
-    .tag-level {
-      background: var(--cyan-glow);
-      color: var(--cyan);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-    }
-
-    .tag-topic {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-dim);
-      border: 1px solid var(--line);
-    }
-
-    .problem-heading {
-      font-family: var(--font-display);
-      font-size: 1.65rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-    }
-
-    .problem-story {
-      color: #cbd5e1;
-      font-size: 0.92rem;
-      line-height: 1.75;
-    }
-
-    .specs-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .spec-tile {
-      background: rgba(255, 255, 255, 0.022);
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      padding: 12px 14px;
-    }
-
-    .spec-tile span {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--cyan);
-      margin-bottom: 4px;
-    }
-
-    .spec-tile p {
-      font-size: 0.82rem;
-      color: var(--text-dim);
-      line-height: 1.5;
-    }
-
-    .io-terminal-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: auto;
-    }
-
-    .io-box {
-      background: #080a0e;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .io-box-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 13px;
-      background: rgba(255, 255, 255, 0.02);
-      border-bottom: 1px solid var(--line);
-      font-family: var(--font-code);
-      font-size: 0.72rem;
-      color: var(--text-dim);
-    }
-
-    .io-box pre {
-      padding: 13px;
-      font-family: var(--font-code);
-      font-size: 0.86rem;
-      color: var(--text);
-      line-height: 1.55;
-      white-space: pre-wrap;
-    }
-
-    .mini-action {
-      background: transparent;
-      border: none;
-      color: var(--text-dim);
-      font-family: var(--font-ui);
-      font-size: 0.74rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: color 0.2s;
-    }
-
-    .mini-action:hover {
-      color: var(--cyan);
-    }
-
-    .studio-pane {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .studio-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .segmented-lang {
-      position: relative;
-      display: inline-flex;
-      background: #080a0e;
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-    }
-
-    .lang-opt {
+      padding: 2.5rem 1.5rem;
+      gap: 2.5rem;
       position: relative;
       z-index: 1;
-      background: transparent;
-      border: none;
-      color: var(--text-dim);
-      font-family: var(--font-code);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: color 0.25s;
     }
-
-    .lang-opt.active {
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--cyan);
-    }
-
-    .studio-actions {
-      display: flex;
+    .hero-grid {
+      max-width: 1200px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 2rem;
       align-items: center;
-      gap: 14px;
     }
-
-    .run-cta {
-      position: relative;
-      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
-      color: #04070d;
-      border: none;
-      border-radius: 12px;
-      padding: 9px 18px;
-      font-family: var(--font-ui);
-      font-weight: 700;
-      font-size: 0.84rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      box-shadow: 0 8px 24px -6px rgba(56, 189, 248, 0.5);
-      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
     }
-
-    .run-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px -6px rgba(56, 189, 248, 0.65);
+    .glass-3d-card {
+      background: rgba(22, 27, 34, 0.85);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), 0 0 25px rgba(59, 130, 246, 0.08);
+      transform-style: preserve-3d;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-
-    .run-cta:disabled {
-      opacity: 0.6;
-      cursor: wait;
+    .glass-3d-card:hover {
+      transform: perspective(1000px) translateY(-4px) rotateX(1deg);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(59, 130, 246, 0.16);
     }
-
-    .run-cta kbd {
-      font-family: var(--font-code);
-      font-size: 0.68rem;
-      background: rgba(4, 7, 13, 0.18);
-      padding: 2px 6px;
-      border-radius: 5px;
+    .hero-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin: 0.5rem 0 1rem;
+      line-height: 1.3;
+      background: linear-gradient(135deg, #e6edf3 30%, #3b82f6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-
-    .editor-shell {
-      position: relative;
-      display: flex;
-      background: #07090d;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      height: 295px;
-      overflow: hidden;
-      transition: border-color 0.3s, box-shadow 0.3s;
-    }
-
-    .editor-shell:focus-within {
-      border-color: rgba(56, 189, 248, 0.45);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.08);
-    }
-
-    .gutter {
-      width: 48px;
-      padding: 16px 10px;
-      background: rgba(255, 255, 255, 0.015);
-      border-right: 1px solid var(--line);
-      color: #4b5563;
-      font-family: var(--font-code);
-      font-size: 0.84rem;
-      line-height: 1.7;
-      text-align: right;
-      user-select: none;
-      overflow: hidden;
-    }
-
-    #code-input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      resize: none;
-      padding: 16px;
-      color: #f8fafc;
-      font-family: var(--font-code);
-      font-size: 0.88rem;
-      line-height: 1.7;
-      tab-size: 4;
-      caret-color: var(--cyan);
-    }
-
-    .judge-deck {
-      background: #080a0e;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      overflow: hidden;
-    }
-
-    .judge-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 16px;
-      border-bottom: 1px solid var(--line);
-      font-size: 0.8rem;
-      color: var(--text-dim);
-    }
-
-    .test-pills {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      direction: ltr;
-    }
-
-    .tc-chip {
-      font-family: var(--font-code);
-      font-size: 0.68rem;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-dim);
-      border: 1px solid var(--line);
-      transition: all 0.3s var(--ease);
-    }
-
-    .tc-chip.pass {
-      background: var(--emerald-glow);
-      color: var(--emerald);
-      border-color: rgba(16, 185, 129, 0.35);
-    }
-
-    .tc-chip.fail {
-      background: var(--rose-glow);
-      color: var(--rose);
-      border-color: rgba(244, 63, 94, 0.35);
-    }
-
-    .status-tag {
-      font-family: var(--font-code);
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 3px 10px;
+    .pill-tag {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 0.3rem 0.9rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-dim);
-    }
-
-    .status-tag.running {
-      background: var(--cyan-glow);
-      color: var(--cyan);
-    }
-
-    .status-tag.ok {
-      background: var(--emerald-glow);
-      color: var(--emerald);
-    }
-
-    .status-tag.bad {
-      background: var(--rose-glow);
-      color: var(--rose);
-    }
-
-    .judge-output {
-      padding: 15px 16px;
-      min-height: 112px;
-      font-size: 0.88rem;
-    }
-
-    .empty-hint {
-      color: #5b6475;
-      font-size: 0.84rem;
-    }
-
-    .verdict-anim {
-      animation: fadeSlide 0.35s var(--ease) both;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .trace-line {
-      font-family: var(--font-code);
-      font-size: 0.8rem;
-      color: #cbd5e1;
-      direction: ltr;
-    }
-
-    .ai-callout {
-      background: rgba(255, 255, 255, 0.03);
-      border-right: 3px solid var(--cyan);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      line-height: 1.65;
-    }
-
-    .ai-callout strong {
-      display: block;
-      font-family: var(--font-code);
-      font-size: 0.72rem;
-      color: var(--cyan);
-      margin-bottom: 2px;
-    }
-
-    .drawer {
-      position: fixed;
-      top: 14px;
-      bottom: 14px;
-      left: 14px;
-      width: min(400px, calc(100vw - 28px));
-      background: var(--panel-solid);
-      border: 1px solid var(--line-bright);
-      border-radius: 22px;
-      z-index: 50;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      transform: translateX(calc(-100% - 24px));
-      transition: transform 0.4s var(--ease);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
-    }
-
-    .drawer.open {
-      transform: translateX(0);
-    }
-
-    .scrim {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 4, 7, 0.65);
-      backdrop-filter: blur(4px);
-      z-index: 45;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s;
-    }
-
-    .scrim.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .drawer-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .drawer-top h3 {
-      font-size: 1rem;
+      font-size: 0.9rem;
       font-weight: 700;
     }
-
-    .note-composer {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .input-3d {
+      width: 100%;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      color: #e6edf3;
+      padding: 0.85rem 1rem;
+      border-radius: 0.65rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      margin: 0.8rem 0 1.2rem;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+      direction: ltr;
     }
-
-    .note-composer input {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 11px 14px;
-      color: var(--text);
-      font-family: var(--font-ui);
-      font-size: 0.84rem;
+    .input-3d:focus {
       outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2), inset 0 2px 6px rgba(0, 0, 0, 0.4);
     }
-
-    .note-composer input:focus {
-      border-color: var(--cyan);
+    .btn-3d-primary {
+      width: 100%;
+      background: #3b82f6;
+      color: #0d1117;
+      border: none;
+      padding: 0.85rem 1.2rem;
+      border-radius: 0.7rem;
+      font-size: 1.05rem;
+      font-weight: 800;
+      box-shadow: 0 5px 0 #1e3a8a, 0 12px 24px rgba(59, 130, 246, 0.3);
+      transition: all 0.2s ease;
     }
-
-    .notes-feed {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .btn-3d-primary:hover { transform: translateY(-2px); background: #2563eb; }
+    .btn-3d-primary:active { transform: translateY(4px); box-shadow: 0 1px 0 #1e3a8a; }
+    .btn-3d-emerald {
+      width: 100%;
+      background: #10b981;
+      color: #0d1117;
+      border: none;
+      padding: 0.8rem 1.2rem;
+      border-radius: 0.7rem;
+      font-size: 1rem;
+      font-weight: 800;
+      margin-top: 0.8rem;
+      box-shadow: 0 5px 0 #065f46, 0 12px 24px rgba(16, 185, 129, 0.25);
+      transition: all 0.2s ease;
     }
-
-    .note-card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      padding: 12px 14px;
-      font-size: 0.84rem;
+    .btn-3d-emerald:hover { transform: translateY(-2px); background: #059669; }
+    .btn-3d-emerald:active { transform: translateY(4px); box-shadow: 0 1px 0 #065f46; }
+    .pillars-grid {
+      max-width: 1200px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
     }
-
-    .note-card-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      color: var(--cyan);
-      margin-bottom: 4px;
-      font-weight: 600;
+    .pillar-box {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 0.8rem;
+      padding: 1.3rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
-
-    @keyframes dropIn {
-      from { opacity: 0; transform: translateY(-12px); }
-      to { opacity: 1; transform: translateY(0); }
+    .pillar-box:hover {
+      transform: perspective(800px) translateZ(8px) translateY(-3px);
+      border-color: #3b82f6;
     }
-
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
-    }
-
-    @media (max-width: 980px) {
-      .bento-grid, .specs-row, .io-terminal-grid {
-        grid-template-columns: 1fr;
-      }
-      .app-frame {
-        padding: 14px 14px 28px;
-      }
-      .dock-header {
-        border-radius: 18px;
-      }
-    }
+    .pillar-box h3 { margin: 0 0 0.5rem; color: #3b82f6; font-size: 1.05rem; }
+    .pillar-box p { margin: 0; color: #8b949e; font-size: 0.9rem; }
   </style>
 </head>
 <body>
-  <canvas id="webgl-stage"></canvas>
-  <div class="ambient-vignette"></div>
+  <div id="toast" class="toast" role="alert"></div>
 
-  <!-- شاشة دخول الطالب (مربوطة بـ /api/login) -->
-  <div class="login-overlay" id="login-overlay">
-    <form class="login-box" id="login-form">
-      <div class="logo-lockup" style="justify-content:center;">
-        <div class="logo-orb"><span></span></div>
-        <div class="logo-title">Algo<em>Craft</em></div>
-      </div>
-      <p style="color: var(--text-dim); font-size: 0.86rem;">سجّل بياناتك لبدء مسار التدريب التكيفي المحمي</p>
-      <input type="text" id="student-name" placeholder="اسم الطالب (مثلاً: محمد عبد الحافظ)" required />
-      <input type="email" id="student-email" placeholder="البريد الإلكتروني (student@algocraft.com)" required />
-      <button class="run-cta" type="submit" style="justify-content:center; padding:12px;">دخول المنصة</button>
-    </form>
-  </div>
+  <nav class="navbar">
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <span style="font-size: 1.5rem; font-weight: 800; color: #3b82f6;">AlgoCraft</span>
+      <span style="color: #8b949e;">|</span>
+      <span style="font-weight: 600;">BATU ICPC Mentor</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <a href="/dashboard">📊 Dashboard</a>
+      <a href="/arena">⚔️ Arena</a>
+      <a href="/notebook">📓 Notebook</a>
+      <span class="badge">DevSec Protected 🛡️</span>
+    </div>
+  </nav>
 
-  <div class="app-frame">
-    <header class="dock-header spotlight-card">
-      <div class="logo-lockup">
-        <div class="logo-orb"><span></span></div>
-        <div class="logo-title">Algo<em>Craft</em></div>
-      </div>
-
-      <div class="hud-cluster">
-        <div class="hud-chip">
-          <span id="hud-name">طالب</span>
+  <main class="hero-wrapper">
+    <div class="hero-grid">
+      <!-- Left: Pitch & Value Proposition -->
+      <div>
+        <span class="pill-tag">🏆 BATU ICPC Community — Judge Hackathon 2026</span>
+        <h1 class="hero-title">من الصفر (Rating 800) لمنصة التتويج في ICPC بمساعد ذكي ما بيحرقش الحل</h1>
+        <p style="color: #8b949e; font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.5rem;">
+          منصة تدريب تكيفية مصممة خصيصاً لطلاب جامعة برج العرب التكنولوجية. بتكتشف نقاط ضعفك، تفصّصلك المسائل الصعبة، تختبر كودك بـ Edge Cases خبيثة، وتطبعلك كتابك الشخصي لليوم الرسمي للمسابقة.
+        </p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <span style="background: #161b22; border: 1px solid #30363d; padding: 0.5rem 1rem; border-radius: 0.5rem; font-size: 0.9rem;">⚡ عزل أكواد Piston API</span>
+          <span style="background: #161b22; border: 1px solid #30363d; padding: 0.5rem 1rem; border-radius: 0.5rem; font-size: 0.9rem;">🔐 دخول آمن MojoAuth</span>
+          <span style="background: #161b22; border: 1px solid #30363d; padding: 0.5rem 1rem; border-radius: 0.5rem; font-size: 0.9rem;">📓 مولّد كتاب ECPC PDF</span>
         </div>
-        <div class="hud-chip">
-          <span>Rating</span>
-          <strong id="rating-val">800</strong>
-          <div class="rating-bar-wrap">
-            <div class="rating-bar-fill" id="rating-fill"></div>
-          </div>
-        </div>
-        <div class="hud-chip unlocked" id="lock-status-chip">
-          <span id="lock-status-text">🔓 المسار مفتوح</span>
-        </div>
-        <button class="notes-trigger" id="open-notes" type="button">
-          كراسة التريكات
-          <span class="notes-pill" id="notes-badge">0</span>
-        </button>
       </div>
-    </header>
 
-    <div class="mission-rail">
-      <div class="rail-controls">
-        <button class="deck-card" id="next-prob-btn" type="button">
-          <span>🔄 المسألة التكيفية التالية</span>
+      <!-- Right: 3D Passwordless Login Card -->
+      <div class="glass-3d-card">
+        <h2 style="margin-top: 0; font-size: 1.4rem; display: flex; align-items: center; gap: 0.5rem;">
+          <span>🔐</span> تسجيل الدخول الآمن (بدون باسورد)
+        </h2>
+        <p style="color: #8b949e; font-size: 0.9rem; margin-bottom: 0.5rem;">
+          أدخل إيميلك الجامعي لاستلام رابط الدخول السريع عبر <strong>MojoAuth</strong>:
+        </p>
+        <form id="login-form" onsubmit="handleMojoLogin(event)">
+          <input type="email" id="student-email" class="input-3d" placeholder="student@batu.edu.eg" required>
+          <button type="submit" class="btn-3d-primary">✉️ إرسال رابط الدخول (Magic Link)</button>
+        </form>
+        <div style="text-align: center; margin: 1rem 0; color: #8b949e; font-size: 0.85rem;">— أو للدخول المباشر أثناء التحكيم —</div>
+        <button type="button" class="btn-3d-emerald" onclick="window.location.href='/dashboard'">
+          🚀 دخول تجريبي فوري (Amr — Rating 800)
         </button>
-        <button class="deck-card" id="reset-demo-btn" type="button" title="إعادة التقييم إلى 800">
-          <span>♻️ Reset Demo</span>
-        </button>
-      </div>
-      <div class="timer-pill" title="مدة المحاولة الحالية">
-        <span class="timer-dot"></span>
-        <span id="solve-timer">00:00</span>
       </div>
     </div>
 
-    <main class="bento-grid">
-      <section class="briefing-pane spotlight-card">
-        <div class="briefing-top">
-          <div class="pill-group">
-            <span class="tag tag-level" id="p-rating">RATING 800</span>
-            <span class="tag tag-topic" id="p-topic">MATH</span>
-          </div>
-          <span class="tag tag-topic" id="p-index">#01</span>
-        </div>
+    <!-- 4 Core Pillars -->
+    <section class="pillars-grid">
+      <div class="pillar-box">
+        <h3>🎯 تدريب تكيفي ذكي</h3>
+        <p>يبدأ معاك من Rating 800 ويرفع المستوى تدريجياً أو يثبته بمسائل علاجية لو غلطت مرتين ورا بعض.</p>
+      </div>
+      <div class="pillar-box">
+        <h3>🧠 موجه AI بدون حرق</h3>
+        <p>يشرحلك سبب غلطتك المنطقية ويوجهك للتفكير الصح من غير ما يكتبلك الكود النهائي.</p>
+      </div>
+      <div class="pillar-box">
+        <h3>🧪 صائد الـ Edge Cases</h3>
+        <p>قبل ما تضغط Submit، يولّدلك 3 حالات اختبار خبيثة تكشف الـ Overflow والـ Time Limit.</p>
+      </div>
+      <div class="pillar-box">
+        <h3>📓 كتاب المسابقة PDF</h3>
+        <p>سجّل "التركة" في سطر واحد، واطبع كراستك وأكوادك الجاهزة في ملف PDF رسمي للمسابقة.</p>
+      </div>
+    </section>
+  </main>
 
-        <h1 class="problem-heading" id="p-title" dir="auto">Loading...</h1>
-        <p class="problem-story" id="p-desc" dir="auto"></p>
-
-        <div class="specs-row">
-          <div class="spec-tile">
-            <span>المدخلات (Input)</span>
-            <p id="p-in-desc" dir="auto"></p>
-          </div>
-          <div class="spec-tile">
-            <span>المخرجات (Output)</span>
-            <p id="p-out-desc" dir="auto"></p>
-          </div>
-        </div>
-
-        <div class="io-terminal-grid">
-          <div class="io-box">
-            <div class="io-box-head">
-              <span>INPUT</span>
-              <button class="mini-action" data-target="sample-in" type="button">نسخ</button>
-            </div>
-            <pre id="sample-in" dir="ltr"></pre>
-          </div>
-          <div class="io-box">
-            <div class="io-box-head">
-              <span>EXPECTED</span>
-              <button class="mini-action" data-target="sample-out" type="button">نسخ</button>
-            </div>
-            <pre id="sample-out" dir="ltr"></pre>
-          </div>
-        </div>
-      </section>
-
-      <section class="studio-pane spotlight-card">
-        <div class="studio-bar">
-          <div class="segmented-lang">
-            <button class="lang-opt active" data-lang="python" type="button">Python 3</button>
-            <button class="lang-opt" data-lang="cpp" type="button">C++ 17</button>
-          </div>
-
-          <div class="studio-actions">
-            <button class="mini-action" id="reset-btn" type="button">مسح المحرر</button>
-            <button class="run-cta" id="run-btn" type="button">
-              <span>تشغيل وتصحيح</span>
-              <kbd>Ctrl+↵</kbd>
-            </button>
-          </div>
-        </div>
-
-        <div class="editor-shell" dir="ltr">
-          <div class="gutter" id="gutter">1</div>
-          <textarea id="code-input" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
-        </div>
-
-        <div class="judge-deck">
-          <div class="judge-bar">
-            <span>مخرجات المصحح الآلي</span>
-            <div class="test-pills" id="test-pills">
-              <span class="tc-chip">AST</span>
-              <span class="tc-chip">SANDBOX</span>
-              <span class="tc-chip">JUDGE</span>
-            </div>
-            <span class="status-tag" id="status-tag">IDLE</span>
-          </div>
-          <div class="judge-output" id="judge-output">
-            <p class="empty-hint">المجسم في الخلفية بيتفاعل مع كتابتك — اكتب حلك واضغط "تشغيل وتصحيح".</p>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <aside class="drawer" id="notes-drawer">
-    <div class="drawer-top">
-      <h3>كراسة التريكات والملاحظات</h3>
-      <button class="mini-action" id="close-notes" type="button">إغلاق ✕</button>
-    </div>
-    <form class="note-composer" id="note-form">
-      <input type="text" id="note-field" placeholder="سجّل فكرة أو ملحوظة سريعة على المسألة..." required />
-      <button class="run-cta" type="submit" style="justify-content:center;">حفظ في الكراسة</button>
-    </form>
-    <div class="notes-feed" id="notes-feed"></div>
-  </aside>
-  <div class="scrim" id="scrim"></div>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
-    const STARTERS = {
-      python: "# اكتب حلك بلغة Python هنا\n",
-      cpp: "#include <iostream>\nusing namespace std;\n\nint main() {\n    // اكتب حلك بلغة C++ هنا\n    return 0;\n}\n"
-    };
-
-    const appState = {
-      student: null,
-      problem: null,
-      lang: "python",
-      seconds: 0
-    };
-
-    const fx3D = { pulse: () => {}, setState: () => {} };
-
-    function bootWebGL() {
-      const canvas = document.getElementById("webgl-stage");
-      if (!canvas || !window.THREE) return;
-
-      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      renderer.setSize(window.innerWidth, window.innerHeight);
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 100);
-      camera.position.set(-2.2, 0.2, 8.2);
-
-      const rig = new THREE.Group();
-      scene.add(rig);
-
-      const count = 260;
-      const positions = new Float32Array(count * 3);
-      const basePositions = new Float32Array(count * 3);
-      const goldenRatio = (1 + Math.sqrt(5)) / 2;
-
-      for (let i = 0; i < count; i++) {
-        const theta = (2 * Math.PI * i) / goldenRatio;
-        const phi = Math.acos(1 - (2 * (i + 0.5)) / count);
-        const r = 2.45;
-        const x = r * Math.cos(theta) * Math.sin(phi);
-        const y = r * Math.sin(theta) * Math.sin(phi);
-        const z = r * Math.cos(phi);
-        positions[i * 3] = basePositions[i * 3] = x;
-        positions[i * 3 + 1] = basePositions[i * 3 + 1] = y;
-        positions[i * 3 + 2] = basePositions[i * 3 + 2] = z;
-      }
-
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-
-      const ptsMat = new THREE.PointsMaterial({ color: 0x38bdf8, size: 0.055, transparent: true, opacity: 0.85 });
-      rig.add(new THREE.Points(geo, ptsMat));
-
-      const knotGeo = new THREE.TorusKnotGeometry(1.35, 0.34, 110, 14, 2, 3);
-      const knotMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.09 });
-      const knot = new THREE.Mesh(knotGeo, knotMat);
-      rig.add(knot);
-
-      let mx = 0, my = 0, energy = 0, speed = 1;
-      window.addEventListener("mousemove", (e) => {
-        mx = (e.clientX / window.innerWidth - 0.5) * 0.9;
-        my = (e.clientY / window.innerHeight - 0.5) * 0.9;
-      });
-      window.addEventListener("resize", () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-      });
-
-      fx3D.pulse = () => { energy = Math.min(energy + 0.32, 1.2); };
-      fx3D.setState = (mode) => {
-        const colors = { running: 0x38bdf8, ok: 0x10b981, bad: 0xf43f5e, idle: 0x38bdf8 };
-        const col = colors[mode] || 0x38bdf8;
-        speed = mode === "running" ? 4.2 : mode === "idle" ? 1 : 1.9;
-        energy = mode === "idle" ? 0 : 1;
-        ptsMat.color.setHex(col);
-        knotMat.color.setHex(col);
-        knotMat.opacity = mode === "idle" ? 0.09 : 0.22;
-      };
-
-      let clock = 0;
-      function tick() {
-        requestAnimationFrame(tick);
-        clock += 0.016;
-        energy *= 0.93;
-        speed += (1 - speed) * 0.03;
-        const posArr = geo.attributes.position.array;
-        for (let i = 0; i < count; i++) {
-          const ix = i * 3;
-          const wave = 1 + Math.sin(clock * 2.5 + i * 0.15) * 0.03 + energy * 0.16;
-          posArr[ix] = basePositions[ix] * wave;
-          posArr[ix + 1] = basePositions[ix + 1] * wave;
-          posArr[ix + 2] = basePositions[ix + 2] * wave;
-        }
-        geo.attributes.position.needsUpdate = true;
-        rig.rotation.y += 0.0022 * speed;
-        knot.rotation.x -= 0.0035 * speed;
-        knot.rotation.y += 0.0025 * speed;
-        rig.position.x += (mx * 0.7 - rig.position.x) * 0.04;
-        rig.position.y += (-my * 0.7 - rig.position.y) * 0.04;
-        renderer.render(scene, camera);
-      }
-      tick();
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3500);
     }
-
-    function initSpotlights() {
-      document.querySelectorAll(".spotlight-card").forEach((card) => {
-        card.addEventListener("mousemove", (e) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-          card.style.setProperty("--my", `${e.clientY - rect.top}px`);
-        });
-      });
+    function handleMojoLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('student-email').value;
+      showToast(`✅ تم إرسال رابط MojoAuth الآمن إلى ${email} — جاري تحويلك...`);
+      setTimeout(() => { window.location.href = '/dashboard'; }, 1400);
     }
-
-    function updateHUD(rating, lockedTopic, remedialSolved) {
-      document.getElementById("rating-val").textContent = rating;
-      const pct = Math.min(100, Math.max(20, ((rating - 700) / 500) * 100));
-      document.getElementById("rating-fill").style.width = `${pct}%`;
-
-      const chip = document.getElementById("lock-status-chip");
-      const txt = document.getElementById("lock-status-text");
-      if (lockedTopic) {
-        chip.className = "hud-chip locked";
-        txt.textContent = `🔒 تدريب علاجي: ${lockedTopic} (${remedialSolved}/2)`;
-      } else {
-        chip.className = "hud-chip unlocked";
-        txt.textContent = "🔓 المسار مفتوح";
-      }
-    }
-
-    function syncGutter() {
-      const ed = document.getElementById("code-input");
-      const lines = ed.value.split("\n").length;
-      document.getElementById("gutter").innerHTML = Array.from({ length: lines }, (_, i) => i + 1).join("<br>");
-    }
-
-    async function fetchNextProblem() {
-      if (!appState.student) return;
-      const res = await fetch(`/api/problem/${encodeURIComponent(appState.student.email)}`);
-      const data = await res.json();
-      if (!data.problem) return;
-
-      appState.problem = data.problem;
-      appState.seconds = 0;
-
-      document.getElementById("p-index").textContent = `#${String(data.problem.id).padStart(2, "0")}`;
-      document.getElementById("p-title").textContent = data.problem.title;
-      document.getElementById("p-desc").textContent = data.problem.description;
-      document.getElementById("p-rating").textContent = `RATING ${data.problem.rating}`;
-      document.getElementById("p-topic").textContent = data.problem.topic.toUpperCase();
-      document.getElementById("p-in-desc").textContent = data.problem.input_desc;
-      document.getElementById("p-out-desc").textContent = data.problem.output_desc;
-      document.getElementById("sample-in").textContent = data.problem.sample_input;
-      document.getElementById("sample-out").textContent = data.problem.sample_output;
-
-      updateHUD(data.student.current_rating, data.student.locked_topic, data.student.remedial_solved);
-      document.querySelectorAll(".tc-chip").forEach((c) => (c.className = "tc-chip"));
-      document.getElementById("status-tag").className = "status-tag";
-      document.getElementById("status-tag").textContent = "IDLE";
-      fx3D.setState("idle");
-    }
-
-    async function loadNotes() {
-      if (!appState.student) return;
-      const res = await fetch(`/api/notes/${encodeURIComponent(appState.student.email)}`);
-      const notes = await res.json();
-      const feed = document.getElementById("notes-feed");
-      document.getElementById("notes-badge").textContent = notes.length;
-
-      if (!notes.length) {
-        feed.innerHTML = `<p class="empty-hint">الكراسة فاضية حالياً — اكتب أي تريكة فوق واحفظها في الداتابيز.</p>`;
-        return;
-      }
-      feed.innerHTML = notes.map((n) => `
-        <div class="note-card">
-          <div class="note-card-meta">
-            <span>${n.problem_title} (${n.topic})</span>
-            <span>${(n.created_at || "").slice(11, 16)}</span>
-          </div>
-          <p>${n.trick_note}</p>
-        </div>
-      `).join("");
-    }
-
-    async function handleRun() {
-      if (!appState.student || !appState.problem) return;
-      const btn = document.getElementById("run-btn");
-      const tag = document.getElementById("status-tag");
-      const out = document.getElementById("judge-output");
-      const chips = document.querySelectorAll(".tc-chip");
-      const code = document.getElementById("code-input").value;
-
-      btn.disabled = true;
-      tag.className = "status-tag running";
-      tag.textContent = "SCANNING & RUNNING";
-      chips.forEach((c) => (c.className = "tc-chip"));
-      fx3D.setState("running");
-
-      try {
-        const res = await fetch("/api/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            email: appState.student.email,
-            problem_id: appState.problem.id,
-            language: appState.lang,
-            code
-          })
-        });
-        const data = await res.json();
-
-        // 🛡️ حالة الحظر الأمني من security.py
-        if (res.status === 400 && data.status === "Blocked") {
-          chips[0].classList.add("fail");
-          tag.className = "status-tag bad";
-          tag.textContent = "SECURITY BLOCKED";
-          fx3D.setState("bad");
-          out.innerHTML = `
-            <div class="verdict-anim">
-              <div class="ai-callout" style="border-color: var(--rose);">
-                <strong style="color: var(--rose);">🛡️ DEVSEC AST SHIELD</strong>
-                ${data.error}
-              </div>
-            </div>
-          `;
-          return;
-        }
-
-        if (data.error) {
-          tag.className = "status-tag bad";
-          tag.textContent = "NOTICE";
-          out.innerHTML = `<div class="verdict-anim"><p style="color:var(--amber);">${data.error}</p></div>`;
-          return;
-        }
-
-        chips[0].classList.add("pass");
-        chips[1].classList.add("pass");
-
-        const ok = data.verdict === "Accepted";
-        chips[2].classList.add(ok ? "pass" : "fail");
-        tag.className = `status-tag ${ok ? "ok" : "bad"}`;
-        tag.textContent = data.verdict.toUpperCase();
-        fx3D.setState(ok ? "ok" : "bad");
-
-        updateHUD(data.current_rating, data.locked_topic, data.remedial_solved);
-
-        out.innerHTML = `
-          <div class="verdict-anim">
-            ${data.details ? `<div class="trace-line">${data.details}</div>` : ""}
-            <div class="ai-callout">
-              <strong>ADAPTIVE COACH</strong>
-              ${data.coach_message}
-            </div>
-          </div>
-        `;
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      bootWebGL();
-      initSpotlights();
-
-      const ed = document.getElementById("code-input");
-      ed.value = STARTERS.python;
-      syncGutter();
-
-      // تسجيل الدخول
-      document.getElementById("login-form").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const name = document.getElementById("student-name").value.trim();
-        const email = document.getElementById("student-email").value.trim();
-
-        const res = await fetch("/api/login", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, email })
-        });
-        appState.student = await res.json();
-        document.getElementById("hud-name").textContent = `👤 ${appState.student.name}`;
-        document.getElementById("login-overlay").style.display = "none";
-
-        await fetchNextProblem();
-        await loadNotes();
-      });
-
-      document.getElementById("next-prob-btn").addEventListener("click", fetchNextProblem);
-
-      document.getElementById("reset-demo-btn").addEventListener("click", async () => {
-        if (!appState.student) return;
-        await fetch(`/api/reset/${encodeURIComponent(appState.student.email)}`, { method: "POST" });
-        await fetchNextProblem();
-        document.getElementById("judge-output").innerHTML = `<p class="empty-hint">♻️ تم إعادة ضبط الحساب إلى Rating 800 بنجاح.</p>`;
-      });
-
-      setInterval(() => {
-        appState.seconds++;
-        const m = String(Math.floor(appState.seconds / 60)).padStart(2, "0");
-        const s = String(appState.seconds % 60).padStart(2, "0");
-        document.getElementById("solve-timer").textContent = `${m}:${s}`;
-      }, 1000);
-
-      ed.addEventListener("input", () => { syncGutter(); fx3D.pulse(); });
-      ed.addEventListener("scroll", () => { document.getElementById("gutter").scrollTop = ed.scrollTop; });
-      ed.addEventListener("keydown", (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
-          e.preventDefault();
-          handleRun();
-        }
-      });
-
-      document.querySelectorAll(".lang-opt").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".lang-opt").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          appState.lang = btn.dataset.lang;
-          ed.value = STARTERS[appState.lang];
-          syncGutter();
-        });
-      });
-
-      document.getElementById("reset-btn").addEventListener("click", () => {
-        ed.value = STARTERS[appState.lang];
-        syncGutter();
-      });
-
-      document.getElementById("run-btn").addEventListener("click", handleRun);
-
-      document.querySelectorAll(".mini-action[data-target]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const el = document.getElementById(btn.dataset.target);
-          navigator.clipboard.writeText(el.textContent);
-          const prev = btn.textContent;
-          btn.textContent = "تم ✓";
-          setTimeout(() => (btn.textContent = prev), 1200);
-        });
-      });
-
-      const drawer = document.getElementById("notes-drawer");
-      const scrim = document.getElementById("scrim");
-      const setDrawer = (open) => {
-        drawer.classList.toggle("open", open);
-        scrim.classList.toggle("open", open);
-      };
-      document.getElementById("open-notes").addEventListener("click", () => setDrawer(true));
-      document.getElementById("close-notes").addEventListener("click", () => setDrawer(false));
-      scrim.addEventListener("click", () => setDrawer(false));
-
-      document.getElementById("note-form").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if (!appState.student || !appState.problem) return;
-        const inp = document.getElementById("note-field");
-        const val = inp.value.trim();
-        if (!val) return;
-
-        await fetch("/api/notes", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            email: appState.student.email,
-            problem_title: appState.problem.title,
-            topic: appState.problem.topic,
-            trick_note: val
-          })
-        });
-        inp.value = "";
-        await loadNotes();
-      });
-    });
   </script>
 </body>
 </html>

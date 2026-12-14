@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlgoCraft | BATU Mentor — كراسة المسابقة وكتاب PDF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <style>
+    html, body { overflow-y: auto !important; height: auto !important; }
+    .nb-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .nb-header-card {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(22, 27, 34, 0.95));
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+    .btn-pdf-3d {
+      background: #10b981;
+      color: #0d1117;
+      border: none;
+      padding: 0.9rem 1.6rem;
+      border-radius: 0.75rem;
+      font-size: 1.05rem;
+      font-weight: 800;
+      box-shadow: 0 5px 0 #065f46, 0 12px 24px rgba(16, 185, 129, 0.35);
+      transition: all 0.2s ease;
+    }
+    .btn-pdf-3d:hover { transform: translateY(-2px); background: #059669; }
+    .btn-pdf-3d:active { transform: translateY(4px); box-shadow: 0 1px 0 #065f46; }
+    .nb-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 950px) {
+      .nb-grid { grid-template-columns: 1fr; }
+    }
+    .card-3d {
+      background: rgba(22, 27, 34, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 0.9rem;
+      padding: 1.4rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+    .nb-input {
+      background: #0d1117;
+      border: 1px solid #30363d;
+      color: #e6edf3;
+      padding: 0.7rem 0.9rem;
+      border-radius: 0.6rem;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+    }
+    .nb-input:focus { outline: none; border-color: #3b82f6; }
+    .note-item {
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-right: 4px solid #f59e0b;
+      border-radius: 0.6rem;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.75rem;
+      transition: transform 0.2s ease;
+    }
+    .note-item:hover { transform: translateX(-3px); }
+    .tpl-box {
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 0.65rem;
+      padding: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .tpl-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+    .tpl-code {
+      margin: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: #a5d6ff;
+      overflow-x: auto;
+      direction: ltr !important;
+      text-align: left !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast" role="alert"></div>
+
+  <nav class="navbar">
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <span style="font-size: 1.5rem; font-weight: 700; color: #3b82f6;">AlgoCraft</span>
+      <span style="color: #8b949e;">|</span>
+      <span style="font-weight: 600;">BATU Mentor</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <a href="/dashboard">📊 Dashboard</a>
+      <a href="/arena">⚔️ Arena</a>
+      <a href="/notebook" class="active">📓 Notebook</a>
+      <a href="/">🚪 Logout</a>
+      <span class="badge">Rating: 800</span>
+    </div>
+  </nav>
+
+  <main class="nb-container">
+    <!-- Top Banner with PDF Export -->
+    <div class="nb-header-card">
+      <div>
+        <h1 style="margin: 0 0 0.4rem; font-size: 1.6rem;">📓 حقيبة المتسابق وكراسة الأخطاء (ICPC Reference Builder)</h1>
+        <p style="margin: 0; color: #8b949e;">
+          اكتب "التركة" في سطر واحد بعد كل مسألة، واطبع كراستك + أكوادك الجاهزة في كتاب PDF رسمي لدخول مسابقة ECPC/ICPC.
+        </p>
+      </div>
+      <button id="btn-export-pdf" class="btn-pdf-3d" onclick="downloadCompetitionPDF()">
+        📥 تحميل كتاب المسابقة (PDF)
+      </button>
+    </div>
+
+    <div class="nb-grid">
+      <!-- Column 1: Mistake Notes ("التركة في سطر") -->
+      <section class="card-3d">
+        <h2 style="margin-top: 0; color: #f59e0b;">✍️ سجّل "التركة" في سطر</h2>
+        <form onsubmit="addMistakeNote(event)" class="form-row">
+          <input type="text" id="note-problem" class="nb-input" placeholder="اسم المسألة (مثال: Two Sum / Watermelon)" required>
+          <input type="text" id="note-tag" class="nb-input" placeholder="نوع الغلطة (مثال: Integer Overflow / Off-by-one)" required>
+          <input type="text" id="note-trick" class="nb-input" placeholder="التركة في سطر: استخدم long long لو الضرب يعدي 10^9" required>
+          <button type="submit" class="ai-btn" style="font-size: 1rem;">➕ إضافة للكراسة</button>
+        </form>
+
+        <h3 style="border-bottom: 1px solid #30363d; padding-bottom: 0.4rem;">📌 ملاحظاتي المحفوظة</h3>
+        <div id="notes-list"></div>
+      </section>
+
+      <!-- Column 2: Ready ICPC Templates -->
+      <section class="card-3d">
+        <h2 style="margin-top: 0; color: #3b82f6;">🧩 قوالب الأكواد الجاهزة (Team Reference)</h2>
+
+        <div class="tpl-box">
+          <div class="tpl-header">
+            <strong style="color: #10b981;">1. C++17 Fast I/O & Competitive Header</strong>
+            <button class="copy-btn" style="margin:0;" onclick="copyTpl('tpl-cpp')">📋 نسخ</button>
+          </div>
+          <pre id="tpl-cpp" class="tpl-code">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+#define ll long long
+int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    return 0;
+}</pre>
+        </div>
+
+        <div class="tpl-box">
+          <div class="tpl-header">
+            <strong style="color: #10b981;">2. Binary Search (First True)</strong>
+            <button class="copy-btn" style="margin:0;" onclick="copyTpl('tpl-bs')">📋 نسخ</button>
+          </div>
+          <pre id="tpl-bs" class="tpl-code">ll l = 0, r = 1e18, ans = -1;
+while (l &lt;= r) {
+    ll mid = l + (r - l) / 2;
+    if (check(mid)) { ans = mid; r = mid - 1; }
+    else l = mid + 1;
+}</pre>
+        </div>
+
+        <div class="tpl-box">
+          <div class="tpl-header">
+            <strong style="color: #10b981;">3. Prefix Sum (1-Based Range Query)</strong>
+            <button class="copy-btn" style="margin:0;" onclick="copyTpl('tpl-ps')">📋 نسخ</button>
+          </div>
+          <pre id="tpl-ps" class="tpl-code">vector&lt;ll&gt; pref(n + 1, 0);
+for (int i = 1; i &lt;= n; i++) pref[i] = pref[i - 1] + a[i];
+// Sum [L, R] = pref[R] - pref[L - 1]</pre>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const defaultNotes = [
+      { problem: "Two Sum", tag: "O(N²) Time Limit", trick: "استخدم Hash Map لتقليل الزمن من O(N²) إلى O(N)." },
+      { problem: "Theatre Square", tag: "Integer Overflow", trick: "استخدم long long بدل int لما الناتج يوصل 10^18." },
+      { problem: "Array Indexing", tag: "Edge Case (N=1)", trick: "اتأكد دايماً من حالة مصفوفة فيها عنصر واحد أو أرقام سالبة." }
+    ];
+
+    let notes = JSON.parse(localStorage.getItem('algocraft_notes')) || defaultNotes;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    function renderNotes() {
+      const container = document.getElementById('notes-list');
+      container.innerHTML = notes.map((n, idx) => `
+        <div class="note-item">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="color:#3b82f6;">${n.problem}</strong>
+            <span style="background:rgba(245,158,11,0.18); color:#f59e0b; padding:0.15rem 0.5rem; border-radius:999px; font-size:0.8rem;">${n.tag}</span>
+          </div>
+          <p style="margin:0.45rem 0 0; color:#e6edf3; font-size:0.92rem;">💡 ${n.trick}</p>
+        </div>
+      `).join('');
+    }
+
+    function addMistakeNote(e) {
+      e.preventDefault();
+      const problem = document.getElementById('note-problem').value.trim();
+      const tag = document.getElementById('note-tag').value.trim();
+      const trick = document.getElementById('note-trick').value.trim();
+      notes.unshift({ problem, tag, trick });
+      localStorage.setItem('algocraft_notes', JSON.stringify(notes));
+      renderNotes();
+      e.target.reset();
+      showToast('✅ تمت إضافة التركة لكراسة المسابقة!');
+    }
+
+    function copyTpl(id) {
+      const code = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(code);
+      showToast('📋 تم نسخ القالب بنجاح!');
+    }
+
+    async function downloadCompetitionPDF() {
+      const btn = document.getElementById('btn-export-pdf');
+      btn.disabled = true;
+      btn.textContent = '⏳ جاري تجهيز الكتاب المطبوع...';
+      try {
+        const res = await fetch('/api/generate-pdf', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ student_name: 'Amr (BATU ICPC)', rating: 800, notes })
+        });
+        if (!res.ok) throw new Error('PDF generation failed');
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'AlgoCraft_BATU_ICPC_Reference.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('🎉 تم تحميل كتاب المسابقة PDF بنجاح!');
+      } catch (err) {
+        showToast('❌ حدث خطأ أثناء توليد الـ PDF — تأكد من تثبيت fpdf2');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '📥 تحميل كتاب المسابقة (PDF)';
+      }
+    }
+
+    renderNotes();
+  </script>
+</body>
+</html>
