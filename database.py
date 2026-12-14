@@ -40,6 +40,21 @@ def init_db():
     """)
 
     cur.execute("""
+        CREATE INDEX IF NOT EXISTS idx_problems_rating
+        ON problems (rating)
+    """)
+
+    cur.execute("""
+        CREATE INDEX IF NOT EXISTS idx_problems_topic
+        ON problems (topic)
+    """)
+
+    cur.execute("""
+        CREATE INDEX IF NOT EXISTS idx_problems_rating_topic
+        ON problems (rating, topic)
+    """)
+
+    cur.execute("""
         CREATE TABLE IF NOT EXISTS submissions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             student_id INTEGER NOT NULL,
@@ -67,6 +82,76 @@ def init_db():
 
     conn.commit()
     conn.close()
+
+
+def get_next_problem(student_identifier):
+    conn = get_db()
+    cur = conn.cursor()
+
+    if isinstance(student_identifier, int):
+        cur.execute("SELECT * FROM students WHERE id = ?", (student_identifier,))
+    else:
+        cur.execute(
+            "SELECT * FROM students WHERE email = ?",
+            (str(student_identifier).strip().lower(),)
+        )
+
+    student = cur.fetchone()
+    if not student:
+        conn.close()
+        return None
+
+    cur.execute(
+        "SELECT DISTINCT problem_id FROM submissions WHERE student_id = ? AND verdict = 'Accepted'",
+        (student["id"],)
+    )
+    solved_ids = [row["problem_id"] for row in cur.fetchall()]
+
+    query = "SELECT * FROM problems WHERE 1=1"
+    params = []
+
+    if student["locked_topic"]:
+        query += " AND topic = ?"
+        params.append(student["locked_topic"])
+    else:
+        query += " AND rating = ?"
+        params.append(student["current_rating"])
+
+    if solved_ids:
+        placeholders = ",".join("?" * len(solved_ids))
+        query += f" AND id NOT IN ({placeholders})"
+        params.extend(solved_ids)
+
+    query += " ORDER BY RANDOM() LIMIT 1"
+    cur.execute(query, params)
+    prob = cur.fetchone()
+
+    if not prob and student["locked_topic"]:
+        cur.execute(
+            "SELECT * FROM problems WHERE topic = ? ORDER BY RANDOM() LIMIT 1",
+            (student["locked_topic"],)
+        )
+        prob = cur.fetchone()
+
+    if not prob:
+        cur.execute(
+            "SELECT * FROM problems WHERE rating = ? ORDER BY RANDOM() LIMIT 1",
+            (student["current_rating"],)
+        )
+        prob = cur.fetchone()
+
+    conn.close()
+
+    if not prob:
+        return None
+
+    prob_dict = dict(prob)
+    prob_dict.pop("test_cases", None)
+
+    return {
+        "student": dict(student),
+        "problem": prob_dict
+    }
 
 
 def get_student_stats(student_id):
