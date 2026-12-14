@@ -1,146 +1,16 @@
 import io
-import os
-import re
 from datetime import datetime
-from urllib.request import urlretrieve
 from fpdf import FPDF
-from fpdf.enums import XPos, YPos
-
-try:
-    import arabic_reshaper
-    from bidi.algorithm import get_display
-    HAS_ARABIC_LIBS = True
-except ImportError:
-    HAS_ARABIC_LIBS = False
-
-from database import get_db, get_notes
-
-ARABIC_RE = re.compile(r"[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]")
-AMIRI_URL = "https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Regular.ttf"
-
-
-def _has_arabic(text: str) -> bool:
-    return bool(text and ARABIC_RE.search(text))
-
-
-def _resolve_arabic_font() -> str | None:
-    base_dir = os.path.dirname(os.path.abspath(__file__))
-    local_dir = os.path.join(base_dir, "fonts")
-    local_amiri = os.path.join(local_dir, "Amiri-Regular.ttf")
-
-    candidates = [
-        local_amiri,
-        os.path.join(local_dir, "NotoNaskhArabic-Regular.ttf"),
-        r"C:\Windows\Fonts\arial.ttf",
-        r"C:\Windows\Fonts\tahoma.ttf",
-        "/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf",
-        "/usr/share/fonts/truetype/amiri/Amiri-Regular.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-    ]
-
-    for path in candidates:
-        if os.path.exists(path):
-            return path
-
-    try:
-        os.makedirs(local_dir, exist_ok=True)
-        urlretrieve(AMIRI_URL, local_amiri)
-        if os.path.exists(local_amiri) and os.path.getsize(local_amiri) > 10000:
-            return local_amiri
-    except Exception:
-        pass
-
-    return None
-
-
-def _shape_line(line: str) -> str:
-    if not line:
-        return ""
-    if _has_arabic(line) and HAS_ARABIC_LIBS:
-        reshaped = arabic_reshaper.reshape(line)
-        return get_display(reshaped)
-    return line
-
-
-def _wrap_text(pdf: FPDF, text: str, max_width: float, use_unicode: bool) -> list[str]:
-    if not text:
-        return [""]
-
-    clean = str(text).replace("\r\n", "\n").replace("\r", "\n")
-    if not use_unicode:
-        clean = clean.encode("latin-1", errors="ignore").decode("latin-1")
-
-    wrapped_lines = []
-    for raw_para in clean.split("\n"):
-        if not raw_para.strip():
-            wrapped_lines.append("")
-            continue
-
-        is_rtl = _has_arabic(raw_para) and HAS_ARABIC_LIBS and use_unicode
-        words = raw_para.split(" ")
-        current = ""
-
-        for word in words:
-            candidate = f"{current} {word}".strip() if current else word
-            test_render = _shape_line(candidate) if is_rtl else candidate
-            if pdf.get_string_width(test_render) <= max_width:
-                current = candidate
-            else:
-                if current:
-                    wrapped_lines.append(_shape_line(current) if is_rtl else current)
-                    current = ""
-
-                single_render = _shape_line(word) if is_rtl else word
-                if pdf.get_string_width(single_render) <= max_width:
-                    current = word
-                else:
-                    chunk = ""
-                    for ch in word:
-                        next_chunk = chunk + ch
-                        chunk_render = _shape_line(next_chunk) if is_rtl else next_chunk
-                        if pdf.get_string_width(chunk_render) <= max_width:
-                            chunk = next_chunk
-                        else:
-                            if chunk:
-                                wrapped_lines.append(_shape_line(chunk) if is_rtl else chunk)
-                            chunk = ch
-                    current = chunk
-
-        if current:
-            wrapped_lines.append(_shape_line(current) if is_rtl else current)
-
-    return wrapped_lines or [""]
 
 
 class AlgoCraftBookPDF(FPDF):
-    def __init__(self):
-        super().__init__()
-        self.font_path = _resolve_arabic_font()
-        self.has_unicode = False
-        if self.font_path:
-            self.add_font("AlgoFont", "", self.font_path)
-            self.add_font("AlgoFont", "B", self.font_path)
-            self.has_unicode = True
-
-    def set_body_font(self, style: str = "", size: int = 10):
-        if self.has_unicode:
-            self.set_font("AlgoFont", style, size)
-        else:
-            self.set_font("Helvetica", style, size)
-
     def header(self):
         self.set_fill_color(13, 17, 23)
         self.rect(0, 0, 210, 18, "F")
         self.set_text_color(59, 130, 246)
         self.set_font("Helvetica", "B", 11)
-        self.cell(
-            0, 10,
-            "AlgoCraft | BATU ICPC Team Reference Document",
-            align="C",
-            new_x=XPos.LMARGIN,
-            new_y=YPos.NEXT
-        )
-        self.ln(4)
+        self.cell(0, 10, "AlgoCraft | BATU ICPC Team Reference Document", align="C")
+        self.ln(14)
 
     def footer(self):
         self.set_y(-15)
@@ -149,97 +19,19 @@ class AlgoCraftBookPDF(FPDF):
         self.cell(0, 10, f"Generated by AlgoCraft BATU Mentor  |  Page {self.page_no()}", align="C")
 
 
-def _draw_table_header(pdf: AlgoCraftBookPDF, widths: list[float]):
-    pdf.set_fill_color(59, 130, 246)
-    pdf.set_text_color(255, 255, 255)
-    pdf.set_font("Helvetica", "B", 10)
-    headers = ["Problem", "Error Category", "Key Takeaway / Trick"]
-    for i, title in enumerate(headers):
-        is_last = i == len(headers) - 1
-        pdf.cell(
-            widths[i], 9, title, border=1, fill=True,
-            new_x=XPos.LMARGIN if is_last else XPos.RIGHT,
-            new_y=YPos.NEXT if is_last else YPos.TOP
-        )
+def _safe_latin(text: str) -> str:
+    """تنظيف النص ليطبع بسلاسة في خط الطباعة القياسي دون أي أخطاء ترميز."""
+    if not text:
+        return ""
+    return text.encode("latin-1", errors="ignore").decode("latin-1").strip()
 
 
-def _draw_wrapped_row(pdf: AlgoCraftBookPDF, widths: list[float], values: list[str], raw_values: list[str]):
-    pdf.set_body_font("", 9)
-    line_h = 5.5
-    pad_x = 2.0
-    pad_y = 2.0
-
-    col_lines = [
-        _wrap_text(pdf, values[i], widths[i] - (pad_x * 2), pdf.has_unicode)
-        for i in range(len(widths))
-    ]
-    max_lines = max(1, max(len(lines) for lines in col_lines))
-    row_h = max_lines * line_h + (pad_y * 2)
-
-    if pdf.get_y() + row_h > pdf.page_break_trigger:
-        pdf.add_page()
-        _draw_table_header(pdf, widths)
-        pdf.set_body_font("", 9)
-
-    start_x = pdf.get_x()
-    start_y = pdf.get_y()
-    pdf.set_text_color(20, 20, 20)
-
-    curr_x = start_x
-    for i in range(len(widths)):
-        pdf.rect(curr_x, start_y, widths[i], row_h)
-        align = "R" if _has_arabic(raw_values[i]) else "L"
-        for line_idx, line_txt in enumerate(col_lines[i]):
-            pdf.set_xy(curr_x + pad_x, start_y + pad_y + (line_idx * line_h))
-            pdf.cell(widths[i] - (pad_x * 2), line_h, line_txt, align=align)
-        curr_x += widths[i]
-
-    pdf.set_xy(start_x, start_y + row_h)
-
-
-def _load_student_data(student_id: int | None, student_name: str | None, rating: int | None, notes: list | None):
-    resolved_name = student_name
-    resolved_rating = rating
-    resolved_notes = notes
-
-    if student_id is not None:
-        conn = get_db()
-        cur = conn.cursor()
-        cur.execute("SELECT name, display_name, current_rating FROM students WHERE id = ?", (student_id,))
-        row = cur.fetchone()
-        conn.close()
-        if row:
-            if not resolved_name:
-                resolved_name = row["display_name"] or row["name"]
-            if resolved_rating is None:
-                resolved_rating = row["current_rating"]
-        if resolved_notes is None:
-            resolved_notes = get_notes(student_id)
-
-    return (
-        resolved_name or "BATU Competitor",
-        800 if resolved_rating is None else resolved_rating,
-        resolved_notes or []
-    )
-
-
-def build_competition_pdf(
-    student_name: str = None,
-    rating: int = None,
-    notes: list = None,
-    student_id: int = None
-) -> io.BytesIO:
-    final_name, final_rating, final_notes = _load_student_data(
-        student_id=student_id,
-        student_name=student_name,
-        rating=rating,
-        notes=notes
-    )
-
+def build_competition_pdf(student_name: str = "Amr (BATU ICPC)", rating: int = 800, notes: list = None) -> io.BytesIO:
+    notes = notes or []
     pdf = AlgoCraftBookPDF()
     pdf.set_auto_page_break(auto=True, margin=18)
 
-    # Page 1: Cover & Mistake Tricks
+    # --- Page 1: Cover & Mistake Tricks ---
     pdf.add_page()
     pdf.set_fill_color(22, 27, 34)
     pdf.rect(12, 24, 186, 42, "F")
@@ -247,69 +39,44 @@ def build_competition_pdf(
     pdf.set_y(30)
     pdf.set_text_color(255, 255, 255)
     pdf.set_font("Helvetica", "B", 20)
-    pdf.cell(
-        0, 10,
-        "ICPC / ECPC OFFICIAL CONTEST NOTEBOOK",
-        align="C",
-        new_x=XPos.LMARGIN,
-        new_y=YPos.NEXT
-    )
+    pdf.cell(0, 10, "ICPC / ECPC OFFICIAL CONTEST NOTEBOOK", align="C", ln=True)
 
-    pdf.set_body_font("", 11)
+    pdf.set_font("Helvetica", "", 11)
     pdf.set_text_color(16, 185, 129)
+    safe_name = _safe_latin(student_name) or "BATU Competitor"
     date_str = datetime.now().strftime("%Y-%m-%d")
-    header_meta = f"Competitor: {final_name}   |   Current Rating: {final_rating}   |   Date: {date_str}"
-    if _has_arabic(final_name) and pdf.has_unicode:
-        header_meta = _shape_line(header_meta)
-    elif not pdf.has_unicode:
-        header_meta = header_meta.encode("latin-1", errors="ignore").decode("latin-1")
-
-    pdf.cell(
-        0, 8,
-        header_meta,
-        align="C",
-        new_x=XPos.LMARGIN,
-        new_y=YPos.NEXT
-    )
+    pdf.cell(0, 8, f"Competitor: {safe_name}   |   Current Rating: {rating}   |   Date: {date_str}", align="C", ln=True)
 
     pdf.ln(16)
     pdf.set_text_color(30, 58, 138)
     pdf.set_font("Helvetica", "B", 14)
-    pdf.cell(
-        0, 10,
-        "1. Personal Pitfalls & Quick Tricks Cheatsheet",
-        new_x=XPos.LMARGIN,
-        new_y=YPos.NEXT
-    )
+    pdf.cell(0, 10, "1. Personal Pitfalls & Quick Tricks Cheatsheet", ln=True)
     pdf.ln(2)
 
-    col_widths = [48, 42, 100]
-    _draw_table_header(pdf, col_widths)
+    # Table Header
+    pdf.set_fill_color(59, 130, 246)
+    pdf.set_text_color(255, 255, 255)
+    pdf.set_font("Helvetica", "B", 10)
+    pdf.cell(55, 9, "Problem", border=1, fill=True)
+    pdf.cell(55, 9, "Error Category", border=1, fill=True)
+    pdf.cell(80, 9, "Key Takeaway / Trick", border=1, fill=True, ln=True)
 
-    if not final_notes:
-        _draw_wrapped_row(
-            pdf,
-            col_widths,
-            ["General", "Reminder", "Always check integer overflow (long long) and edge cases."],
-            ["General", "Reminder", "Always check integer overflow (long long) and edge cases."]
-        )
-    else:
-        for item in final_notes:
-            prob = str(item.get("problem_title") or item.get("problem") or "Problem").strip()
-            tag = str(item.get("topic") or item.get("tag") or "Logic").strip()
-            trick = str(item.get("trick_note") or item.get("trick") or "Check edge cases").strip()
-            _draw_wrapped_row(pdf, col_widths, [prob, tag, trick], [prob, tag, trick])
+    # Table Rows
+    pdf.set_text_color(20, 20, 20)
+    pdf.set_font("Helvetica", "", 9)
+    for item in notes:
+        prob = _safe_latin(item.get("problem", "Problem")) or "Problem"
+        tag = _safe_latin(item.get("tag", "Logic")) or "Logic"
+        trick = _safe_latin(item.get("trick", "Check constraints & edge cases")) or "Check constraints & edge cases"
+        pdf.cell(55, 8, prob[:28], border=1)
+        pdf.cell(55, 8, tag[:28], border=1)
+        pdf.cell(80, 8, trick[:44], border=1, ln=True)
 
-    # Page 2: Standard C++17 Competitive Templates
+    # --- Page 2: Standard C++17 Competitive Templates ---
     pdf.add_page()
     pdf.set_text_color(30, 58, 138)
     pdf.set_font("Helvetica", "B", 14)
-    pdf.cell(
-        0, 10,
-        "2. Verified C++17 Competition Templates",
-        new_x=XPos.LMARGIN,
-        new_y=YPos.NEXT
-    )
+    pdf.cell(0, 10, "2. Verified C++17 Competition Templates", ln=True)
     pdf.ln(3)
 
     templates = [
@@ -355,16 +122,12 @@ def build_competition_pdf(
     for title, code in templates:
         pdf.set_font("Helvetica", "B", 11)
         pdf.set_text_color(16, 120, 80)
-        pdf.cell(0, 8, title, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+        pdf.cell(0, 8, title, ln=True)
 
         pdf.set_fill_color(243, 244, 246)
         pdf.set_text_color(15, 23, 42)
         pdf.set_font("Courier", "", 9)
-        pdf.multi_cell(
-            0, 5.5, code, border=1, fill=True,
-            new_x=XPos.LMARGIN,
-            new_y=YPos.NEXT
-        )
+        pdf.multi_cell(0, 5.5, code, border=1, fill=True)
         pdf.ln(5)
 
     buffer = io.BytesIO()

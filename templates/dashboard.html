@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AlgoCraft | BATU Mentor — Dashboard</title>
+  <title>ALGOCRAFT | BATU Mentor — Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -14,237 +14,475 @@
     .dash-container {
       max-width: 1400px;
       margin: 0 auto;
-      padding: 1.5rem;
+      padding: 1.6rem 1.5rem 2.5rem;
       display: flex;
       flex-direction: column;
       gap: 1.5rem;
       position: relative;
       z-index: 1;
     }
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.2rem;
-    }
-    .kpi-card {
-      background: rgba(22, 27, 34, 0.9);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-top: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 0.9rem;
-      padding: 1.3rem;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .kpi-card:hover {
-      transform: perspective(900px) translateZ(8px) translateY(-3px);
-      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.5), 0 0 18px rgba(59, 130, 246, 0.15);
-    }
-    .kpi-value {
-      font-size: 2rem;
-      font-weight: 800;
-      font-family: 'JetBrains Mono', monospace;
-      margin: 0.4rem 0;
-    }
-    .charts-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 1.5rem;
-    }
-    @media (max-width: 950px) {
-      .charts-grid { grid-template-columns: 1fr; }
-    }
-    .panel-3d {
-      background: rgba(22, 27, 34, 0.9);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 0.9rem;
-      padding: 1.5rem;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
-    }
-    .remediation-banner {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(22, 27, 34, 0.95));
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      border-radius: 0.9rem;
-      padding: 1.4rem 1.6rem;
+
+    .welcome-hero {
+      background: linear-gradient(135deg, rgba(13, 21, 36, 0.88) 0%, rgba(14, 116, 144, 0.22) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 1.1rem;
+      padding: 1.6rem 1.8rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      gap: 1.2rem;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.55), 0 0 30px rgba(56, 189, 248, 0.1);
     }
-    .cta-3d {
-      background: #10b981;
-      color: #0d1117;
-      text-decoration: none;
-      padding: 0.75rem 1.4rem;
-      border-radius: 0.65rem;
+
+    .session-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #38bdf8;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 10px #34d399;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 1.15rem;
       font-weight: 800;
-      box-shadow: 0 5px 0 #065f46, 0 10px 20px rgba(16, 185, 129, 0.3);
-      transition: all 0.2s ease;
-      display: inline-block;
+      color: #f8fafc;
     }
-    .cta-3d:hover { transform: translateY(-2px); background: #059669; }
-    .cta-3d:active { transform: translateY(4px); box-shadow: 0 1px 0 #065f46; }
+
+    .action-hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.3rem;
+    }
+
+    .hub-card-3d {
+      background: rgba(13, 21, 36, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 1.05rem;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.1rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .hub-card-3d:hover {
+      transform: translateY(-4px);
+      border-color: #38bdf8;
+      box-shadow: 0 26px 55px rgba(0, 0, 0, 0.7), 0 0 25px rgba(56, 189, 248, 0.2);
+    }
+
+    .hub-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hub-card-3d h3 {
+      margin: 0.75rem 0 0.35rem;
+      font-size: 1.12rem;
+      color: #ffffff;
+    }
+
+    .hub-card-3d p {
+      margin: 0;
+      color: #94a3b8;
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .hub-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.72rem 1rem;
+      border-radius: 0.6rem;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      background: linear-gradient(180deg, rgba(14, 116, 144, 0.45) 0%, rgba(12, 74, 110, 0.65) 100%);
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: all 0.2s ease;
+    }
+
+    .hub-btn:hover {
+      background: linear-gradient(180deg, rgba(2, 132, 199, 0.65) 0%, rgba(3, 105, 161, 0.85) 100%);
+      color: #ffffff;
+      border-color: #7dd3fc;
+    }
+
+    .hub-btn.emerald {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.45) 0%, rgba(5, 150, 105, 0.65) 100%);
+      color: #ecfdf5;
+      border-color: rgba(52, 211, 153, 0.55);
+    }
+
+    .hub-btn.emerald:hover {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.68) 0%, rgba(4, 120, 87, 0.88) 100%);
+      color: #ffffff;
+    }
+
+    .hub-btn.outline {
+      background: rgba(15, 23, 42, 0.85);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .hub-btn.outline:hover {
+      background: rgba(56, 189, 248, 0.16);
+      color: #ffffff;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .kpi-card {
+      background: rgba(13, 21, 36, 0.76);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 0.95rem;
+      padding: 1.25rem;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .kpi-value {
+      font-size: 1.9rem;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      margin: 0.3rem 0;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.4rem;
+    }
+
+    @media (max-width: 950px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel-3d {
+      background: rgba(13, 21, 36, 0.78);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 0.95rem;
+      padding: 1.45rem;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.5);
+    }
+
     .level-track {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 1rem;
       margin-top: 1rem;
     }
+
     .level-step {
-      background: #0d1117;
-      border: 1px solid #30363d;
-      border-radius: 0.7rem;
+      background: rgba(6, 11, 20, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 0.75rem;
       padding: 1rem;
     }
+
     .level-step.active {
-      border-color: #10b981;
-      box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+      border-color: #38bdf8;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
     }
   </style>
 </head>
 <body>
+  <canvas id="bg-3d-canvas"></canvas>
+  <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
   <nav class="navbar">
-    <div style="display: flex; align-items: center; gap: 1rem;">
-      <span style="font-size: 1.5rem; font-weight: 700; color: #3b82f6;">AlgoCraft</span>
-      <span style="color: #8b949e;">|</span>
-      <span style="font-weight: 600;">BATU Mentor</span>
+    <div class="brand-group">
+      <div class="brand-logo-box">
+        <svg class="svg-icon" viewBox="0 0 24 24">
+          <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+          <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
+        </svg>
+      </div>
+      <span class="brand-title">ALGOCRAFT</span>
+      <span style="color: #334155;">|</span>
+      <span style="font-weight: 700; color: #94a3b8; font-size: 0.9rem;">BATU Mentor</span>
     </div>
-    <div style="display: flex; align-items: center; gap: 1rem;">
-      <a href="/dashboard" class="active">📊 Dashboard</a>
-      <a href="/arena">⚔️ Arena</a>
-      <a href="/notebook">📓 Notebook</a>
-      <a href="/">🚪 Logout</a>
-      <span class="badge">Rating: 800</span>
+    <div class="nav-links">
+      <a href="/dashboard" class="active" data-i18n="nav_dashboard">Dashboard</a>
+      <a href="/arena" data-i18n="nav_arena">Arena</a>
+      <a href="/notebook" data-i18n="nav_pdf">الكتاب PDF</a>
+      <button type="button" class="lang-switch-btn" onclick="toggleLanguage()">
+        <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+        <span class="lang-switch-label">EN</span>
+      </button>
+      <span class="badge" id="header-rating">800 Rating</span>
+      <a href="/logout" data-i18n="nav_logout">خروج</a>
     </div>
   </nav>
 
   <main class="dash-container">
-    <!-- Adaptive Engine Alert -->
-    <div class="remediation-banner">
+    <!-- 1. Welcome Banner -->
+    <section class="welcome-hero">
       <div>
-        <div style="color: #f59e0b; font-weight: 800; font-size: 1.1rem; margin-bottom: 0.3rem;">
-          🎯 حالة محرك التدريب التكيفي: المستوى 1 (Rating 800 — أساسيات المصفوفات والحلقات)
+        <div class="session-pill">
+          <span class="pulse-dot"></span>
+          <span id="session-role-tag">ACTIVE SESSION | PROTECTED SANDBOX</span>
         </div>
-        <div style="color: #e6edf3; font-size: 0.95rem;">
-          متبقي لك <strong>مسألة واحدة مقبولة (Accepted)</strong> للانتقال تلقائياً إلى <strong>Rating 900</strong>! تم رصد ملاحظة متكررة في <code dir="ltr">Time Complexity O(N²)</code>.
-        </div>
+        <h1 style="margin: 0 0 0.35rem; font-size: 1.65rem; color: #ffffff;">
+          <span data-i18n="dash_welcome">مرحباً،</span> <span id="welcome-username" style="color: #38bdf8;">Amr</span>
+        </h1>
+        <p style="margin: 0; color: #cbd5e1; font-size: 0.95rem;" data-i18n="dash_subtitle">
+          مسارك التكيفي جاهز على Rating 800. اختر وجهتك التالية من مركز التحكم بالأسفل لبدء التدريب أو إدارة كتاب المسابقة.
+        </p>
       </div>
-      <a href="/arena" class="cta-3d">⚔️ استكمل التدريب في Arena</a>
-    </div>
-
-    <!-- 4 KPI Cards -->
-    <section class="kpi-grid">
-      <div class="kpi-card">
-        <div style="color: #8b949e; font-size: 0.9rem;">التقييم الحالي (Current Rating)</div>
-        <div class="kpi-value" style="color: #10b981;">800</div>
-        <div style="color: #10b981; font-size: 0.85rem;">▲ +50 نقطة هذا الأسبوع</div>
-      </div>
-      <div class="kpi-card">
-        <div style="color: #8b949e; font-size: 0.9rem;">المسائل المحلولة (Solved)</div>
-        <div class="kpi-value" style="color: #3b82f6;">14 / 20</div>
-        <div style="color: #8b949e; font-size: 0.85rem;">نسبة القبول من أول مرة: 72%</div>
-      </div>
-      <div class="kpi-card">
-        <div style="color: #8b949e; font-size: 0.9rem;">أكثر نقطة ضعف تم رصدها</div>
-        <div class="kpi-value" style="color: #f59e0b; font-size: 1.35rem;">Nested Loops TLE</div>
-        <div style="color: #8b949e; font-size: 0.85rem;">تم حل مسألتين علاجيتين بنجاح</div>
-      </div>
-      <div class="kpi-card">
-        <div style="color: #8b949e; font-size: 0.9rem;">ملاحظات كراسة المسابقة</div>
-        <div class="kpi-value" style="color: #e6edf3;">6 ملاحظات</div>
-        <a href="/notebook" style="color: #3b82f6; font-size: 0.85rem; text-decoration: none;">📓 افتح الكراسة واطبع PDF ←</a>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: #94a3b8;">
+        <div>ACCOUNT: <span id="welcome-email" style="color:#e2e8f0;">student@batu.edu.eg</span></div>
+        <div style="margin-top:0.25rem;">NEXT MILESTONE: <span style="color:#34d399;">1 SOLVE TO RATING 900</span></div>
       </div>
     </section>
 
-    <!-- Charts -->
+    <!-- 2. Decision Hub -->
+    <section>
+      <div class="section-heading">
+        <h2 data-i18n="dash_hub_title">مركز التحكم — اختر وجهتك الآن</h2>
+        <span style="font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:#38bdf8;">SELECT WORKSPACE MODULE</span>
+      </div>
+
+      <div class="action-hub-grid">
+        <div class="hub-card-3d">
+          <div>
+            <div class="hub-icon-wrap">
+              <svg class="svg-icon" style="width:22px;height:22px;" viewBox="0 0 24 24">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3 data-i18n="dash_card1_title">غرفة التدريب والتنفيذ (Coding Arena)</h3>
+            <p data-i18n="dash_card1_desc">
+              ابدأ حل المسائل المناسبة لمستواك مع محرر C++17 و Python 3، مساعد الذكاء الاصطناعي بدون حرق الحل، واختبارات Edge Cases الفورية.
+            </p>
+          </div>
+          <a href="/arena" class="hub-btn">
+            <span data-i18n="dash_card1_btn">الدخول إلى Arena</span>
+          </a>
+        </div>
+
+        <div class="hub-card-3d">
+          <div>
+            <div class="hub-icon-wrap" style="color:#34d399; border-color:rgba(52,211,153,0.45); background:rgba(16,185,129,0.14);">
+              <svg class="svg-icon" style="width:22px;height:22px;" viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+            </div>
+            <h3 data-i18n="dash_card2_title">كراسة التريكات وكتاب المسابقة (PDF)</h3>
+            <p data-i18n="dash_card2_desc">
+              سجّل ملاحظاتك وأخطاءك الشائعة في سطر واحد، انسخ قوالب الأكواد الجاهزة، واطبع ملف PDF منسق لدخول مسابقة ECPC/ICPC.
+            </p>
+          </div>
+          <a href="/notebook" class="hub-btn emerald">
+            <span data-i18n="dash_card2_btn">فتح الكراسة وتصدير PDF</span>
+          </a>
+        </div>
+
+        <div class="hub-card-3d">
+          <div>
+            <div class="hub-icon-wrap" style="color:#f59e0b; border-color:rgba(245,158,11,0.45); background:rgba(245,158,11,0.14);">
+              <svg class="svg-icon" style="width:22px;height:22px;" viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="dash_card3_title">المسار العلاجي ونقاط الضعف</h3>
+            <p data-i18n="dash_card3_desc">
+              تم رصد حاجة لتحسين التعامل مع Time Complexity O(N^2). تدرب على مسألة موجهة لتجاوز نقطة الضعف.
+            </p>
+          </div>
+          <a href="/arena" class="hub-btn outline">
+            <span data-i18n="dash_card3_btn">بدء التمرين العلاجي</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KPI Metrics -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div style="color: #94a3b8; font-size: 0.88rem;" data-i18n="dash_kpi1_label">التقييم الحالي (Current Rating)</div>
+        <div class="kpi-value" style="color: #38bdf8;">800</div>
+        <div style="color: #34d399; font-size: 0.84rem;" data-i18n="dash_kpi1_sub">+50 نقطة خلال الجلسات الأخيرة</div>
+      </div>
+      <div class="kpi-card">
+        <div style="color: #94a3b8; font-size: 0.88rem;" data-i18n="dash_kpi2_label">المسائل المحلولة (Solved)</div>
+        <div class="kpi-value" style="color: #f8fafc;">14 / 20</div>
+        <div style="color: #94a3b8; font-size: 0.84rem;" data-i18n="dash_kpi2_sub">نسبة القبول من المحاولة الأولى: 72%</div>
+      </div>
+      <div class="kpi-card">
+        <div style="color: #94a3b8; font-size: 0.88rem;" data-i18n="dash_kpi3_label">أبرز نقطة ضعف مرصودة</div>
+        <div class="kpi-value" style="color: #f59e0b; font-size: 1.28rem;">Nested Loops TLE</div>
+        <div style="color: #94a3b8; font-size: 0.84rem;" data-i18n="dash_kpi3_sub">الحل المقترح: Hash Map O(N)</div>
+      </div>
+      <div class="kpi-card">
+        <div style="color: #94a3b8; font-size: 0.88rem;" data-i18n="dash_kpi4_label">ملاحظات كراسة المسابقة</div>
+        <div class="kpi-value" style="color: #34d399;" id="kpi-notes-count">3</div>
+        <a href="/notebook" style="color: #38bdf8; font-size: 0.84rem; text-decoration: none;" data-i18n="dash_kpi4_sub">جاهزة للطباعة بصيغة PDF</a>
+      </div>
+    </section>
+
+    <!-- 4. Analytics Charts -->
     <section class="charts-grid">
       <div class="panel-3d">
-        <h3 style="margin-top: 0; color: #e6edf3;">📈 منحنى تطور الـ Rating في مسار BATU</h3>
+        <h3 style="margin-top: 0; color: #f8fafc;" data-i18n="dash_chart1">منحنى تطور التقييم في مسار BATU</h3>
         <canvas id="ratingChart" height="140"></canvas>
       </div>
       <div class="panel-3d">
-        <h3 style="margin-top: 0; color: #e6edf3;">🧠 تحليل المهارات ونقاط الضعف</h3>
+        <h3 style="margin-top: 0; color: #f8fafc;" data-i18n="dash_chart2">تحليل المهارات ونقاط القوة</h3>
         <canvas id="skillsChart" height="185"></canvas>
       </div>
     </section>
 
-    <!-- Roadmap Levels -->
+    <!-- 5. Adaptive Progression Roadmap -->
     <section class="panel-3d">
-      <h3 style="margin-top: 0;">🗺️ خارطة الصعود التكيفية (Adaptive Progression Roadmap)</h3>
+      <h3 style="margin-top: 0;" data-i18n="dash_roadmap_title">خارطة الصعود التكيفية (Adaptive Progression Roadmap)</h3>
       <div class="level-track">
         <div class="level-step active">
-          <div style="color: #10b981; font-weight: 800;">🔓 Level 1 — Rating 800 (نشط)</div>
-          <p style="color: #8b949e; font-size: 0.85rem; margin: 0.4rem 0 0;">الحلقات، الشروط، المصفوفات البسيطة</p>
+          <div style="color: #38bdf8; font-weight: 800;">LEVEL 01 — Rating 800</div>
+          <p style="color: #94a3b8; font-size: 0.85rem; margin: 0.4rem 0 0;">Loops, Conditionals, Basic Arrays</p>
         </div>
         <div class="level-step">
-          <div style="color: #8b949e; font-weight: 800;">🔒 Level 2 — Rating 900</div>
-          <p style="color: #8b949e; font-size: 0.85rem; margin: 0.4rem 0 0;">Strings, Sorting, Time Complexity</p>
+          <div style="color: #94a3b8; font-weight: 800;">LEVEL 02 — Rating 900</div>
+          <p style="color: #64748b; font-size: 0.85rem; margin: 0.4rem 0 0;">Strings, Sorting, Time Complexity</p>
         </div>
         <div class="level-step">
-          <div style="color: #8b949e; font-weight: 800;">🔒 Level 3 — Rating 1000</div>
-          <p style="color: #8b949e; font-size: 0.85rem; margin: 0.4rem 0 0;">Prefix Sums, Frequency Arrays, Hashing</p>
+          <div style="color: #94a3b8; font-weight: 800;">LEVEL 03 — Rating 1000</div>
+          <p style="color: #64748b; font-size: 0.85rem; margin: 0.4rem 0 0;">Prefix Sums, Frequency Arrays, Hashing</p>
         </div>
         <div class="level-step">
-          <div style="color: #8b949e; font-weight: 800;">🔒 Level 4 — Rating 1200</div>
-          <p style="color: #8b949e; font-size: 0.85rem; margin: 0.4rem 0 0;">Binary Search, Two Pointers, Greedy</p>
+          <div style="color: #94a3b8; font-weight: 800;">LEVEL 04 — Rating 1200</div>
+          <p style="color: #64748b; font-size: 0.85rem; margin: 0.4rem 0 0;">Binary Search, Two Pointers, Greedy</p>
         </div>
       </div>
     </section>
   </main>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="/static/js/scene3d.js"></script>
+  <script src="/static/js/i18n.js"></script>
   <script>
-    // Rating Progression Chart
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    (function hydrateUserSession() {
+      const savedUser = JSON.parse(localStorage.getItem('algocraft_user'));
+      if (savedUser) {
+        document.getElementById('welcome-username').textContent = savedUser.name || 'Amr';
+        document.getElementById('welcome-email').textContent = savedUser.email || 'student@batu.edu.eg';
+        if (savedUser.role === 'Guest') {
+          document.getElementById('session-role-tag').textContent = 'GUEST PREVIEW SESSION | SANDBOX READY';
+        }
+      }
+      const savedNotes = JSON.parse(localStorage.getItem('algocraft_notes'));
+      if (savedNotes && Array.isArray(savedNotes)) {
+        document.getElementById('kpi-notes-count').textContent = savedNotes.length;
+      }
+    })();
+
     new Chart(document.getElementById('ratingChart'), {
       type: 'line',
       data: {
-        labels: ['بداية', 'مسألة 3', 'مسألة 6', 'مسألة 9', 'مسألة 12', 'الآن'],
+        labels: ['Start', 'P3', 'P6', 'P9', 'P12', 'Now'],
         datasets: [{
           label: 'BATU Rating',
           data: [650, 680, 710, 740, 775, 800],
-          borderColor: '#3b82f6',
-          backgroundColor: 'rgba(59, 130, 246, 0.18)',
+          borderColor: '#38bdf8',
+          backgroundColor: 'rgba(56, 189, 248, 0.16)',
           borderWidth: 3,
           fill: true,
           tension: 0.35,
-          pointBackgroundColor: '#10b981',
+          pointBackgroundColor: '#34d399',
           pointRadius: 5
         }]
       },
       options: {
         responsive: true,
-        plugins: { legend: { labels: { color: '#e6edf3' } } },
+        plugins: { legend: { labels: { color: '#e2e8f0' } } },
         scales: {
-          x: { ticks: { color: '#8b949e' }, grid: { color: 'rgba(48,54,61,0.4)' } },
-          y: { ticks: { color: '#8b949e' }, grid: { color: 'rgba(48,54,61,0.4)' }, min: 600, max: 1000 }
+          x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(56,189,248,0.1)' } },
+          y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(56,189,248,0.1)' }, min: 600, max: 1000 }
         }
       }
     });
 
-    // Skills Radar Chart
     new Chart(document.getElementById('skillsChart'), {
       type: 'radar',
       data: {
-        labels: ['Arrays', 'Loops', 'Math', 'Edge Cases', 'Time Complexity'],
+        labels: ['Arrays', 'Loops', 'Math', 'Edge Cases', 'Complexity'],
         datasets: [{
-          label: 'مستوى الإتقان %',
+          label: 'Mastery %',
           data: [85, 90, 75, 60, 55],
-          borderColor: '#10b981',
-          backgroundColor: 'rgba(16, 185, 129, 0.2)',
-          pointBackgroundColor: '#3b82f6'
+          borderColor: '#34d399',
+          backgroundColor: 'rgba(52, 211, 153, 0.18)',
+          pointBackgroundColor: '#38bdf8'
         }]
       },
       options: {
         responsive: true,
-        plugins: { legend: { labels: { color: '#e6edf3' } } },
+        plugins: { legend: { labels: { color: '#e2e8f0' } } },
         scales: {
           r: {
-            angleLines: { color: 'rgba(48,54,61,0.6)' },
-            grid: { color: 'rgba(48,54,61,0.6)' },
-            pointLabels: { color: '#e6edf3', font: { size: 12 } },
+            angleLines: { color: 'rgba(56,189,248,0.18)' },
+            grid: { color: 'rgba(56,189,248,0.18)' },
+            pointLabels: { color: '#e2e8f0', font: { size: 12 } },
             ticks: { display: false },
             min: 0,
             max: 100
@@ -253,5 +491,7 @@
       }
     });
   </script>
+  <script src="/static/js/ai_agent.js"></script>
+  <script src="/static/js/enhancements.js"></script>
 </body>
 </html>

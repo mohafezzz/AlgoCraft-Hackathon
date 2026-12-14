@@ -3,161 +3,407 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AlgoCraft | BATU Mentor - Arena</title>
+  <title>ALGOCRAFT | BATU Mentor — Arena</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/css/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/dracula.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/eclipse.min.css">
+  <style>
+    .autosave-pill {
+      font-family: 'JetBrains Mono', 'Cairo', sans-serif;
+      font-size: 0.74rem;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .shortcuts-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.32rem 0.95rem;
+      background: rgba(15, 23, 42, 0.75);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+      font-family: 'JetBrains Mono', sans-serif;
+      font-size: 0.72rem;
+      color: #94a3b8;
+    }
+    html[data-theme="light"] .shortcuts-strip {
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .kbd-tag {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #38bdf8;
+      padding: 0.06rem 0.38rem;
+      border-radius: 0.3rem;
+      font-weight: 700;
+    }
+
+    /* Attempt Diff Comparison Modal */
+    .diff-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.82);
+      backdrop-filter: blur(10px);
+      z-index: 150;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+    }
+    .diff-modal-backdrop.open { display: flex; }
+    .diff-modal {
+      width: 100%;
+      max-width: 1120px;
+      max-height: 88vh;
+      background: rgba(11, 19, 34, 0.97);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 1rem;
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.85);
+    }
+    html[data-theme="light"] .diff-modal {
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .diff-selectors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .diff-select {
+      width: 100%;
+      background: rgba(6, 11, 20, 0.9);
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.55rem;
+      font-family: 'JetBrains Mono', 'Cairo', sans-serif;
+      font-size: 0.84rem;
+    }
+    html[data-theme="light"] .diff-select {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .diff-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      overflow-y: auto;
+      flex: 1;
+      direction: ltr;
+    }
+    .diff-pane {
+      background: rgba(6, 11, 20, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 0.65rem;
+      padding: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      overflow-x: auto;
+    }
+    html[data-theme="light"] .diff-pane {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .diff-line {
+      padding: 0.14rem 0.45rem;
+      border-radius: 0.25rem;
+      white-space: pre;
+    }
+    .diff-line.removed {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+    }
+    .diff-line.added {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+    html[data-theme="light"] .diff-line.removed { color: #b91c1c; }
+    html[data-theme="light"] .diff-line.added { color: #047857; }
+  </style>
 </head>
 <body>
-  <!-- Toast Container -->
+  <canvas id="bg-3d-canvas"></canvas>
   <div id="toast" class="toast" role="alert" aria-live="polite"></div>
 
   <!-- Top Navbar -->
   <nav class="navbar" role="navigation" aria-label="Main navigation">
-    <div style="display: flex; align-items: center; gap: 1rem;">
-      <span style="font-size: 1.5rem; font-weight: 700; color: #3b82f6;">AlgoCraft</span>
-      <span style="color: #8b949e;">|</span>
-      <span style="font-weight: 600;">BATU Mentor</span>
+    <div class="brand-group">
+      <div class="brand-logo-box">
+        <svg class="svg-icon" viewBox="0 0 24 24">
+          <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+          <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
+        </svg>
+      </div>
+      <span class="brand-title">ALGOCRAFT</span>
+      <span style="color: #334155;">|</span>
+      <span style="font-weight: 700; color: #94a3b8; font-size: 0.9rem;">BATU Mentor</span>
     </div>
-    <div style="display: flex; align-items: center; gap: 1rem;">
-      <a href="/dashboard">📊 Dashboard</a>
-      <a href="/arena" class="active">⚔️ Arena</a>
-      <a href="/notebook">📓 Notebook</a>
-      <a href="/logout">🚪 Logout</a>
-      <span class="badge">Rating: 800</span>
+
+    <div class="nav-links">
+      <a href="/dashboard">
+        <svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        <span data-i18n="nav_dashboard">Dashboard</span>
+      </a>
+      <a href="/arena" class="active">
+        <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+        <span data-i18n="nav_arena">Arena</span>
+      </a>
+      <button type="button" class="nav-drawer-btn" onclick="toggleTricksDrawer()">
+        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        <span data-i18n="nav_tricks">كراسة التريكات</span>
+      </button>
+      <a href="/notebook">
+        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+        <span data-i18n="nav_pdf">الكتاب PDF</span>
+      </a>
+      <button type="button" class="lang-switch-btn" onclick="toggleLanguage()" title="Switch Language">
+        <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+        <span class="lang-switch-label">EN</span>
+      </button>
+      <span class="badge" id="nav-rating-badge">800 Rating</span>
+      <a href="/logout" title="Logout">
+        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+      </a>
     </div>
   </nav>
 
+  <!-- Attempt Comparison Modal -->
+  <div id="diff-modal-backdrop" class="diff-modal-backdrop" onclick="closeDiffModal()">
+    <div class="diff-modal" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(56,189,248,0.25); padding-bottom:0.65rem;">
+        <strong style="color:#38bdf8; font-size:1.05rem;">مقارنة محاولات المسألة (Attempt Diff Comparison)</strong>
+        <button type="button" class="clear-editor-btn" onclick="closeDiffModal()">إغلاق ✕</button>
+      </div>
+      <div class="diff-selectors">
+        <div>
+          <label style="font-size:0.8rem; color:#94a3b8; display:block; margin-bottom:0.3rem;">المحاولة السابقة (Attempt A):</label>
+          <select id="diff-select-a" class="diff-select" onchange="renderAttemptDiff()"></select>
+        </div>
+        <div>
+          <label style="font-size:0.8rem; color:#94a3b8; display:block; margin-bottom:0.3rem;">المحاولة الأحدث (Attempt B):</label>
+          <select id="diff-select-b" class="diff-select" onchange="renderAttemptDiff()"></select>
+        </div>
+      </div>
+      <div class="diff-columns">
+        <div class="diff-pane" id="diff-pane-a"></div>
+        <div class="diff-pane" id="diff-pane-b"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Tricks Notebook Drawer with Quick Search -->
+  <aside id="tricks-drawer" class="tricks-drawer" aria-label="Tricks Drawer">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(56,189,248,0.2); padding-bottom:0.7rem;">
+      <strong style="font-size:1.05rem; color:#38bdf8;" data-i18n="drawer_title">كراسة التريكات والملخص</strong>
+      <button type="button" class="clear-editor-btn" onclick="toggleTricksDrawer()" data-i18n="drawer_close">إغلاق</button>
+    </div>
+    <input type="text" id="drawer-search-input" class="drawer-input" placeholder="بحث سريع في التريكات..." oninput="renderQuickTricks()">
+    <form onsubmit="saveQuickTrick(event)" style="display:flex; flex-direction:column; gap:0.6rem;">
+      <input type="text" id="quick-trick-input" class="drawer-input" data-i18n-ph="drawer_ph" placeholder="سجل فكرة أو تركة جديدة في سطر..." required>
+      <button type="submit" class="ai-btn" style="width:100%;" data-i18n="drawer_save">حفظ في الكراسة</button>
+    </form>
+    <div id="quick-tricks-list" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:0.6rem;"></div>
+    <a href="/notebook" class="ai-btn" style="text-decoration:none;" data-i18n="drawer_open_full">
+      فتح صفحة الكتاب الكاملة وتصدير PDF
+    </a>
+  </aside>
+
   <!-- Main Split View -->
   <div class="split-view">
-    <!-- Left Sidebar (Future Features) -->
-    <aside class="sidebar" aria-label="Future features">
-      <h2>🚀 مسار التدريب الحالي</h2>
+    <aside class="sidebar" aria-label="Training Path">
+      <h2>
+        <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+        <span data-i18n="arena_path_title">مسار التدريب الحالي</span>
+      </h2>
       <div class="section">
-        <span class="label">Rating 800 — أساسي</span>
-        <span style="color: #8b949e; font-size: 0.9rem;">التركيز: الحلقات، الشروط، المصفوفات</span>
+        <span class="label" data-i18n="arena_path_level">Rating 800 — المستوى الأول</span>
+        <span style="color: #94a3b8; font-size: 0.84rem;" data-i18n="arena_path_focus">التركيز: الحلقات، الشروط، المصفوفات</span>
       </div>
 
-      <h2>⏳ قريباً</h2>
+      <h2>
+        <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <span data-i18n="arena_soon_title">وحدات قيد التطوير</span>
+      </h2>
       <div class="section">
-        <button class="soon" onclick="showToast('هذه الميزة قيد التطوير للنسخة القادمة من المنصة')">
-          <span class="lock">🔒</span> محاكي المسابقة (5-Hour Contest)
+        <button class="soon" onclick="showToast('5-Hour Contest Simulator — Coming Soon')">
+          <svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          <span data-i18n="arena_soon_1">محاكي المسابقة (5-Hour Contest)</span>
         </button>
-        <button class="soon" onclick="showToast('هذه الميزة قيد التطوير للنسخة القادمة من المنصة')">
-          <span class="lock">🔒</span> تكوين الفرق الذكي (Team Matcher)
+        <button class="soon" onclick="showToast('Smart Team Matcher — Coming Soon')">
+          <svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          <span data-i18n="arena_soon_2">تكوين الفرق الذكي (Team Matcher)</span>
         </button>
-        <button class="soon" onclick="showToast('هذه الميزة قيد التطوير للنسخة القادمة من المنصة')">
-          <span class="lock">🔒</span> سبورة الرسم (Graph/Array Visualizer)
+        <button class="soon" onclick="showToast('Graph Visualizer — Coming Soon')">
+          <svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          <span data-i18n="arena_soon_3">سبورة الرسم (Graph Visualizer)</span>
         </button>
-        <button class="soon" onclick="showToast('هذه الميزة قيد التطوير للنسخة القادمة من المنصة')">
-          <span class="lock">🔒</span> ربط Codeforces & VJudge
+        <button class="soon" onclick="showToast('Codeforces & VJudge Sync — Coming Soon')">
+          <svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          <span data-i18n="arena_soon_4">ربط Codeforces & VJudge</span>
         </button>
       </div>
     </aside>
 
-    <!-- Main Content Area - Side by Side -->
     <main class="main-panel" aria-label="Main content area">
-      <!-- Panel 1: Problem & AI Assistant -->
+      <!-- Panel 1: Problem Statement & AI Mentor -->
       <section class="problem-panel" aria-label="Problem statement and AI assistant">
         <div class="problem-header">
-          <h1 id="problem-title">Two Sum</h1>
+          <div>
+            <span class="problem-index-tag">#01 | RATING 800</span>
+            <h1 id="problem-title">Two Sum</h1>
+          </div>
           <div class="problem-tags" dir="ltr">
             <span>Time: 1.0s</span>
             <span>Memory: 256MB</span>
-            <span>Difficulty: 800</span>
+            <span>Level: 800</span>
           </div>
         </div>
 
-        <div style="margin: 1rem 0; line-height: 1.8;">
-          <p><strong>البيان:</strong> بالنظر إلى مصفوفة من الأعداد الصحيحة <code dir="ltr">nums</code> وعدد صحيح <code dir="ltr">target</code>، أعد فهارس العنصرين اللذين مجموعهما يساوي <code dir="ltr">target</code>.</p>
-          <p>يمكنك افتراض أن كل مدخل سيكون له <strong>حل وحيد بالضبط</strong>، ولا يمكنك استخدام نفس العنصر مرتين.</p>
+        <div style="margin: 1rem 0; line-height: 1.8; font-size: 0.94rem;">
+          <p><strong data-i18n="arena_stmt_label">البيان:</strong> <span data-i18n="arena_stmt_body">بالنظر إلى مصفوفة من الأعداد الصحيحة nums وعدد صحيح target، أعد فهارس العنصرين اللذين مجموعهما يساوي target.</span></p>
+          <p style="color:#cbd5e1;" data-i18n="arena_stmt_note">يمكنك افتراض أن كل مدخل سيكون له حل وحيد بالضبط، ولا يمكنك استخدام نفس العنصر مرتين.</p>
 
-          <p><strong>تنسيق المدخلات:</strong></p>
-          <div class="format-box">
-            <pre id="sample-input-format"><code dir="ltr">السطر الأول: n (حجم المصفوفة)
-السطر الثاني: n أعداد صحيحة
-السطر الثالث: target</code></pre>
-          </div>
-
-          <p><strong>تنسيق المخرجات:</strong></p>
-          <div class="format-box">
-            <pre id="sample-output-format"><code dir="ltr">فهرسان (0-based) مفصولان بمسافة</code></pre>
+          <div class="io-grid">
+            <div class="format-box">
+              <span class="format-box-title" data-i18n="arena_in_fmt">تنسيق المدخلات (Input)</span>
+              <pre id="sample-input-format"><code dir="ltr">n (array size)
+n space-separated integers
+target integer</code></pre>
+            </div>
+            <div class="format-box">
+              <span class="format-box-title" data-i18n="arena_out_fmt">تنسيق المخرجات (Output)</span>
+              <pre id="sample-output-format"><code dir="ltr">Two 0-based indices separated by space</code></pre>
+            </div>
           </div>
         </div>
 
-        <div style="background: #161b22; border: 1px solid #30363d; padding: 1rem; border-radius: 0.4rem; margin-bottom: 1rem;">
-          <p><strong>📝 نموذج اختبار:</strong></p>
-          <pre id="sample-input" style="font-family: 'JetBrains Mono', monospace; margin: 0.5rem 0;"><code dir="ltr">4
+        <div class="sample-card">
+          <div class="io-grid" style="margin:0;">
+            <div class="format-box">
+              <span class="format-box-title">INPUT</span>
+              <pre id="sample-input"><code dir="ltr">4
 2 7 11 15
 9</code></pre>
-          <p style="margin: 0.5rem 0;"><strong>المخرج المتوقع:</strong></p>
-          <pre id="sample-output" style="font-family: 'JetBrains Mono', monospace; margin: 0;"><code dir="ltr">0 1</code></pre>
-          <button class="copy-btn" onclick="copySample()">📋 نسخ المدخل النموذجي</button>
+            </div>
+            <div class="format-box">
+              <span class="format-box-title">EXPECTED</span>
+              <pre id="sample-output"><code dir="ltr">0 1</code></pre>
+            </div>
+          </div>
+          <button class="copy-btn" onclick="copySample()">
+            <svg class="svg-icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span data-i18n="arena_copy_sample">نسخ المدخل النموذجي</span>
+          </button>
         </div>
 
-        <!-- AI Action Bar -->
         <div class="ai-bar" role="group" aria-label="AI Assistant Actions">
           <button class="ai-btn" id="btn-breakdown" onclick="callAI('breakdown')">
-            🧠 فصصلي المسألة
+            <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            <span data-i18n="arena_ai_breakdown">فصصلي المسألة</span>
           </button>
           <button class="ai-btn" id="btn-edgecases" onclick="callAI('edge-cases')">
-            🧪 اختبرني بـ Edge Cases
+            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <span data-i18n="arena_ai_edge">اختبرني بـ Edge Cases</span>
           </button>
           <button class="ai-btn" id="btn-explain" onclick="callAI('explain-error')" disabled>
-            💡 اشرحلي غلطتي
+            <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <span data-i18n="arena_ai_explain">اشرحلي غلطتي</span>
           </button>
         </div>
 
-        <!-- AI Response Drawer -->
         <div class="ai-response" id="ai-response" aria-live="polite">
           <div id="ai-content"></div>
         </div>
       </section>
 
-      <!-- Panel 2: Code Editor & Console -->
+      <!-- Panel 2: Code Editor & Judge Console -->
       <section class="editor-panel" aria-label="Code editor and execution console">
-        <!-- Language Selector & Editor -->
-        <div style="padding: 0.5rem 1rem; background: #161b22; border-bottom: 1px solid #30363d; display: flex; align-items: center; gap: 1rem;">
-          <label style="display: flex; align-items: center; gap: 0.5rem;">💻 اللغة:
-            <select id="lang-select" style="background: #0d1117; color: #e6edf3; border: 1px solid #30363d; padding: 0.3rem 0.6rem; border-radius: 0.3rem;">
+        <div class="editor-topbar">
+          <div class="lang-pills">
+            <button type="button" class="lang-pill active" id="pill-cpp" onclick="selectLangPill('cpp')">C++ 17</button>
+            <button type="button" class="lang-pill" id="pill-python" onclick="selectLangPill('python')">Python 3</button>
+            <button type="button" class="lang-pill" id="pill-java" onclick="selectLangPill('java')">Java 17</button>
+            <select id="lang-select" style="display:none;">
               <option value="cpp">C++17</option>
               <option value="python">Python 3</option>
+              <option value="java">Java 17</option>
             </select>
-          </label>
-          <span style="margin-left: auto; color: #8b949e; font-size: 0.85rem;" id="line-col">Ln 1, Col 1</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.55rem;">
+            <span class="autosave-pill" id="autosave-status">Auto-Saved</span>
+            <button type="button" class="clear-editor-btn" onclick="openDiffModal()">مقارنة المحاولات</button>
+            <button type="button" class="clear-editor-btn" onclick="clearCodeEditor()" data-i18n="arena_clear_btn">مسح المحرر</button>
+          </div>
         </div>
 
-        <!-- CodeMirror Editor Container -->
+        <!-- Keyboard Shortcuts Strip -->
+        <div class="shortcuts-strip" dir="ltr">
+          <div>
+            <span class="kbd-tag">Ctrl+Enter</span> Run &nbsp;|&nbsp;
+            <span class="kbd-tag">Ctrl+Shift+Enter</span> Submit &nbsp;|&nbsp;
+            <span class="kbd-tag">Ctrl+/</span> Comment &nbsp;|&nbsp;
+            <span class="kbd-tag">Ctrl+S</span> Snapshot
+          </div>
+          <span id="line-col">Ln 1, Col 1</span>
+        </div>
+
         <div class="cm-editor" id="editor-container"></div>
 
-        <!-- Footer Actions -->
         <div class="footer" role="group" aria-label="Execution actions">
-          <button id="btn-run" onclick="runCode()">▶ تشغيل الكود (Run Sample)</button>
-          <button id="btn-submit" onclick="submitCode()" style="background: #10b981;">✅ تسليم الحل (Submit)</button>
+          <div class="footer-actions">
+            <button id="btn-run" onclick="triggerRun()">
+              <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <span data-i18n="arena_run_btn">تشغيل الكود</span>
+            </button>
+            <button id="btn-submit" class="btn-submit-glow" onclick="triggerSubmit()">
+              <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="arena_submit_btn">تسليم الحل</span>
+            </button>
+          </div>
+          <span class="runtime-tag">C++17 / PY3 / JAVA17</span>
         </div>
 
-        <!-- Bottom Output Console -->
         <div class="console" role="region" aria-label="Execution console">
-          <div class="console-tabs" role="tablist">
-            <button role="tab" class="active" id="tab-results" onclick="switchTab('results')">📋 Test Results</button>
-            <button role="tab" id="tab-edgecases" onclick="switchTab('edgecases')">🧪 Edge Cases Output</button>
+          <div class="console-header-bar">
+            <div class="pipeline-badges">
+              <span class="pipe-badge" id="badge-ast">AST</span>
+              <span class="pipe-badge" id="badge-sandbox">SANDBOX</span>
+              <span class="pipe-badge" id="badge-judge">JUDGE</span>
+            </div>
+            <div class="console-tabs" role="tablist">
+              <button role="tab" class="active" id="tab-results" onclick="switchTab('results')" data-i18n="arena_tab_results">مخرجات المصحح الآلي</button>
+              <button role="tab" id="tab-edgecases" onclick="switchTab('edgecases')" data-i18n="arena_tab_edge">اختبارات Edge Cases</button>
+            </div>
           </div>
           <div class="console-output" id="console-results">
-            <div style="color: #8b949e;">النتائج ستظهر هنا بعد التشغيل...</div>
+            <div style="color: #94a3b8;" data-i18n="arena_console_idle">المصحح في الخلفية يتفاعل مع كتابتك — اكتب حلك واضغط "تشغيل الكود"...</div>
           </div>
           <div class="console-output" id="console-edgecases" style="display: none;">
-            <div style="color: #8b949e;">نتائج Edge Cases ستظهر هنا...</div>
+            <div style="color: #94a3b8;" data-i18n="arena_edge_idle">نتائج اختبارات الحالات الحدية ستظهر هنا...</div>
           </div>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- CodeMirror & Dependencies -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="/static/js/scene3d.js"></script>
+  <script src="/static/js/i18n.js"></script>
+  <script src="/static/js/enhancements.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/clike/clike.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/python/python.min.js"></script>
@@ -165,5 +411,279 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/edit/matchbrackets.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/comment/comment.min.js"></script>
   <script src="/static/js/arena.js"></script>
+  <script>
+    const STARTER_TEMPLATES = {
+      cpp: `#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, target;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; i++) cin >> nums[i];\n    cin >> target;\n    // TODO: print two 0-based indices\n    return 0;\n}`,
+      python: `n = int(input())\nnums = list(map(int, input().split()))\ntarget = int(input())\n\n# TODO: print two 0-based indices\n`,
+      java: `import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        int[] nums = new int[n];\n        for (int i = 0; i < n; i++) nums[i] = sc.nextInt();\n        int target = sc.nextInt();\n        // TODO: print two 0-based indices\n    }\n}`
+    };
+
+    function getProblemKey() {
+      return (document.getElementById('problem-title')?.innerText || 'Two Sum').trim();
+    }
+
+    function getAutoSaveKey(lang) {
+      return `algocraft_autosave_${getProblemKey()}_${lang}`;
+    }
+
+    function getCM() {
+      const wrapper = document.querySelector('.CodeMirror');
+      return wrapper && wrapper.CodeMirror ? wrapper.CodeMirror : null;
+    }
+
+    // Language Switching (C++ 17, Python 3, Java 17) + Auto-Save Restore
+    function selectLangPill(lang) {
+      ['cpp', 'python', 'java'].forEach(l => {
+        document.getElementById(`pill-${l}`)?.classList.toggle('active', l === lang);
+      });
+      const sel = document.getElementById('lang-select');
+      sel.value = lang;
+
+      const cm = getCM();
+      if (cm) {
+        const modeMap = { cpp: 'text/x-c++src', python: 'python', java: 'text/x-java' };
+        cm.setOption('mode', modeMap[lang] || 'text/x-c++src');
+        const saved = localStorage.getItem(getAutoSaveKey(lang));
+        cm.setValue(saved && saved.trim() ? saved : STARTER_TEMPLATES[lang]);
+      }
+    }
+
+    function clearCodeEditor() {
+      const cm = getCM();
+      const lang = document.getElementById('lang-select').value;
+      if (cm) {
+        cm.setValue(STARTER_TEMPLATES[lang] || '');
+        localStorage.removeItem(getAutoSaveKey(lang));
+      }
+    }
+
+    // Save Attempt Snapshot for Diff Comparison
+    function recordAttemptSnapshot(verdictLabel, passed) {
+      const cm = getCM();
+      if (!cm) return;
+      const code = cm.getValue();
+      const lang = document.getElementById('lang-select').value.toUpperCase();
+      const storageKey = `algocraft_attempts_${getProblemKey()}`;
+      const attempts = JSON.parse(localStorage.getItem(storageKey)) || [];
+      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      attempts.unshift({
+        id: Date.now(),
+        time: now,
+        lang,
+        verdict: verdictLabel,
+        passed,
+        code
+      });
+      localStorage.setItem(storageKey, JSON.stringify(attempts.slice(0, 15)));
+    }
+
+    // Attempt Diff Comparison Modal
+    function openDiffModal() {
+      const storageKey = `algocraft_attempts_${getProblemKey()}`;
+      let attempts = JSON.parse(localStorage.getItem(storageKey)) || [];
+      if (attempts.length === 0) {
+        attempts = [
+          { id: 2, time: 'Current', lang: 'CPP', verdict: 'Draft', code: getCM()?.getValue() || STARTER_TEMPLATES.cpp },
+          { id: 1, time: 'Initial', lang: 'CPP', verdict: 'Template', code: STARTER_TEMPLATES.cpp }
+        ];
+      } else if (attempts.length === 1) {
+        attempts.push({ id: 0, time: 'Initial', lang: 'CPP', verdict: 'Template', code: STARTER_TEMPLATES.cpp });
+      }
+
+      const selA = document.getElementById('diff-select-a');
+      const selB = document.getElementById('diff-select-b');
+      const optionsHtml = attempts.map((a, idx) =>
+        `<option value="${idx}">#${attempts.length - idx} [${a.time}] (${a.lang}) — ${a.verdict}</option>`
+      ).join('');
+
+      selA.innerHTML = optionsHtml;
+      selB.innerHTML = optionsHtml;
+      selA.selectedIndex = Math.min(1, attempts.length - 1);
+      selB.selectedIndex = 0;
+
+      window._currentAttemptsCache = attempts;
+      document.getElementById('diff-modal-backdrop').classList.add('open');
+      renderAttemptDiff();
+    }
+
+    function closeDiffModal() {
+      document.getElementById('diff-modal-backdrop').classList.remove('open');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderAttemptDiff() {
+      const attempts = window._currentAttemptsCache || [];
+      const a = attempts[document.getElementById('diff-select-a').value];
+      const b = attempts[document.getElementById('diff-select-b').value];
+      if (!a || !b) return;
+
+      const linesA = a.code.split('\n');
+      const linesB = b.code.split('\n');
+      const maxLen = Math.max(linesA.length, linesB.length);
+
+      let htmlA = '';
+      let htmlB = '';
+      for (let i = 0; i < maxLen; i++) {
+        const la = linesA[i] !== undefined ? linesA[i] : '';
+        const lb = linesB[i] !== undefined ? linesB[i] : '';
+        const diff = la !== lb;
+        htmlA += `<div class="diff-line ${diff && la ? 'removed' : ''}">${i + 1} | ${escapeHtml(la)}</div>`;
+        htmlB += `<div class="diff-line ${diff && lb ? 'added' : ''}">${i + 1} | ${escapeHtml(lb)}</div>`;
+      }
+      document.getElementById('diff-pane-a').innerHTML = htmlA;
+      document.getElementById('diff-pane-b').innerHTML = htmlB;
+    }
+
+    function animatePipeline(state) {
+      const badges = ['badge-ast', 'badge-sandbox', 'badge-judge'];
+      badges.forEach((id, i) => {
+        const el = document.getElementById(id);
+        el.classList.remove('active-scan', 'danger-alert');
+        setTimeout(() => {
+          el.classList.add(state === 'danger' ? 'danger-alert' : 'active-scan');
+        }, i * 140);
+      });
+      if (window.setScene3DState) window.setScene3DState(state);
+    }
+
+    async function executeJavaFallbackOrApi(endpoint) {
+      const cm = getCM();
+      const code = cm ? cm.getValue() : '';
+      const outEl = document.getElementById('console-results');
+      outEl.innerHTML = '<div style="color:#38bdf8;">Running Java 17 on Piston Sandbox...</div>';
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code, language: 'java' })
+      });
+      const data = await res.json();
+      const color = data.passed ? '#34d399' : '#f87171';
+      outEl.innerHTML = `<div style="color:${color}; font-weight:700;">${data.verdict}</div><pre style="margin-top:0.4rem;">${escapeHtml(data.output || '')}</pre>`;
+      recordAttemptSnapshot(data.status || 'Java Run', !!data.passed);
+    }
+
+    function triggerRun() {
+      const cm = getCM();
+      const code = cm ? cm.getValue() : '';
+      const lang = document.getElementById('lang-select').value;
+
+      if (/while\s*\(\s*true\s*\)|while\s*\(\s*1\s*\)|__subclasses__|os\.system|Runtime\.getRuntime/i.test(code)) {
+        animatePipeline('danger');
+        document.getElementById('console-results').innerHTML =
+          '<div style="border:1px solid #ef4444; background:rgba(239,68,68,0.14); padding:0.65rem; border-radius:0.5rem; color:#fca5a5;">' +
+          '<strong>DEVSEC AST SHIELD:</strong> Blocked infinite loop or sandbox violation before execution.' +
+          '</div>';
+        document.getElementById('btn-explain').disabled = false;
+        recordAttemptSnapshot('Security Blocked', false);
+        return;
+      }
+
+      animatePipeline('success');
+      if (lang === 'java') {
+        executeJavaFallbackOrApi('/api/run');
+      } else {
+        recordAttemptSnapshot('Sample Run', true);
+        if (typeof runCode === 'function') runCode();
+      }
+    }
+
+    function triggerSubmit() {
+      const lang = document.getElementById('lang-select').value;
+      animatePipeline('success');
+      if (lang === 'java') {
+        executeJavaFallbackOrApi('/api/submit');
+      } else {
+        recordAttemptSnapshot('Full Submit', true);
+        if (typeof submitCode === 'function') submitCode();
+      }
+    }
+
+    function toggleTricksDrawer() {
+      document.getElementById('tricks-drawer').classList.toggle('open');
+      renderQuickTricks();
+    }
+
+    function renderQuickTricks() {
+      const list = document.getElementById('quick-tricks-list');
+      const q = (document.getElementById('drawer-search-input')?.value || '').trim().toLowerCase();
+      const notes = JSON.parse(localStorage.getItem('algocraft_notes')) || [
+        { problem: 'Two Sum', tag: 'O(N)', trick: 'Use Hash Map to optimize time from O(N^2) to O(N).' }
+      ];
+      const filtered = notes.filter(n =>
+        !q || `${n.problem} ${n.tag} ${n.trick}`.toLowerCase().includes(q)
+      );
+      list.innerHTML = filtered.map(n => `
+        <div style="background:rgba(13,21,36,0.9); border:1px solid rgba(56,189,248,0.22); border-inline-start:3px solid #38bdf8; padding:0.7rem; border-radius:0.55rem;">
+          <div style="font-size:0.82rem; color:#38bdf8; font-weight:700;">${n.problem}</div>
+          <div style="font-size:0.86rem; color:#e2e8f0; margin-top:0.25rem;">${n.trick}</div>
+        </div>
+      `).join('');
+    }
+
+    function saveQuickTrick(e) {
+      e.preventDefault();
+      const input = document.getElementById('quick-trick-input');
+      const trick = input.value.trim();
+      if (!trick) return;
+      const notes = JSON.parse(localStorage.getItem('algocraft_notes')) || [];
+      notes.unshift({ problem: getProblemKey(), tag: 'Quick Note', trick });
+      localStorage.setItem('algocraft_notes', JSON.stringify(notes));
+      input.value = '';
+      renderQuickTricks();
+      showToast(window.getCurrentLang() === 'en' ? 'Takeaway saved to notebook' : 'تم حفظ التركة في كراستك بنجاح');
+    }
+
+    // Bind Auto-Save + Keyboard Shortcuts to CodeMirror once initialized
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const cm = getCM();
+        if (!cm) return;
+
+        // Restore saved C++ code if available
+        const initialSaved = localStorage.getItem(getAutoSaveKey('cpp'));
+        if (initialSaved && initialSaved.trim()) {
+          cm.setValue(initialSaved);
+        }
+
+        // Apply active Dark/Light theme to CodeMirror
+        if (typeof window.getTheme === 'function') {
+          cm.setOption('theme', window.getTheme() === 'light' ? 'eclipse' : 'dracula');
+        }
+
+        // Keyboard Shortcuts inside Editor
+        cm.setOption('extraKeys', {
+          'Ctrl-Enter': () => triggerRun(),
+          'Cmd-Enter': () => triggerRun(),
+          'Ctrl-Shift-Enter': () => triggerSubmit(),
+          'Cmd-Shift-Enter': () => triggerSubmit(),
+          'Ctrl-/': 'toggleComment',
+          'Cmd-/': 'toggleComment',
+          'Ctrl-S': () => {
+            const lang = document.getElementById('lang-select').value;
+            localStorage.setItem(getAutoSaveKey(lang), cm.getValue());
+            recordAttemptSnapshot('Manual Snapshot', true);
+            showToast(window.getCurrentLang() === 'en' ? 'Snapshot saved!' : 'تم حفظ لقطة الكود بنجاح');
+          }
+        });
+
+        // Debounced Auto-Save while typing
+        let saveTimer = null;
+        cm.on('change', () => {
+          const pill = document.getElementById('autosave-status');
+          if (pill) pill.textContent = 'Saving...';
+          clearTimeout(saveTimer);
+          saveTimer = setTimeout(() => {
+            const lang = document.getElementById('lang-select').value;
+            localStorage.setItem(getAutoSaveKey(lang), cm.getValue());
+            if (pill) pill.textContent = 'Auto-Saved';
+          }, 400);
+        });
+      }, 150);
+    });
+  </script>
+  <script src="/static/js/ai_agent.js"></script>
 </body>
 </html>

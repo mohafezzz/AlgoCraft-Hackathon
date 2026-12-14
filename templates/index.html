@@ -3,335 +3,355 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AlgoCraft | BATU Mentor — سجّل وابدأ رحلتك في ICPC</title>
+  <title>ALGOCRAFT | Adaptive Competitive Training</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/css/style.css">
   <style>
-    html, body { overflow-y: auto !important; height: auto !important; }
-    .hero-wrapper {
-      min-height: calc(100vh - 56px);
+    .top-floating-lang {
+      position: fixed;
+      top: 1.2rem;
+      right: 1.4rem;
+      z-index: 20;
+    }
+
+    .login-stage {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 2rem 1.5rem 3rem;
-      gap: 3rem;
-      position: relative;
-      z-index: 1;
+      padding: 1.5rem;
     }
-    .hero-grid {
-      max-width: 1200px;
+
+    .login-glass-box {
       width: 100%;
-      display: grid;
-      grid-template-columns: 1.15fr 0.95fr;
-      gap: 2.5rem;
+      max-width: 455px;
+      background: rgba(11, 19, 34, 0.8);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 1.2rem;
+      padding: 2.3rem 2rem;
+      box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.75),
+        0 0 40px rgba(56, 189, 248, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      text-align: center;
+      transform: perspective(1000px) rotateX(1deg);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .login-glass-box:hover {
+      transform: perspective(1000px) translateY(-4px) rotateX(0deg);
+    }
+
+    .logo-header {
+      display: inline-flex;
       align-items: center;
-    }
-    @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; }
-    }
-    .glass-3d-card {
-      background: rgba(22, 27, 34, 0.88);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-top: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 1.1rem;
-      padding: 1.8rem;
-      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.5), 0 0 28px rgba(59, 130, 246, 0.1);
-      transform-style: preserve-3d;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    .glass-3d-card:hover {
-      transform: perspective(1000px) translateY(-3px) rotateX(0.8deg);
-      box-shadow: 0 26px 55px rgba(0, 0, 0, 0.6), 0 0 35px rgba(59, 130, 246, 0.16);
-    }
-    .hero-title {
-      font-size: 2.35rem;
-      font-weight: 800;
-      margin: 0.6rem 0 1rem;
-      line-height: 1.35;
-      background: linear-gradient(135deg, #e6edf3 30%, #3b82f6 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .pill-tag {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.15);
-      color: #10b981;
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      padding: 0.3rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 700;
+      justify-content: center;
+      gap: 0.7rem;
+      margin-bottom: 0.5rem;
     }
 
-    /* Auth Tabs (Sign Up / Sign In) */
-    .auth-tabs {
+    .logo-icon-3d {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(14, 165, 233, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
       display: flex;
-      background: #0d1117;
-      padding: 0.35rem;
-      border-radius: 0.75rem;
-      border: 1px solid #30363d;
-      margin-bottom: 1.3rem;
-      gap: 0.4rem;
-    }
-    .auth-tab {
-      flex: 1;
-      background: transparent;
-      color: #8b949e;
-      border: none;
-      padding: 0.6rem 0.8rem;
-      border-radius: 0.55rem;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 700;
-      transition: all 0.25s ease;
-    }
-    .auth-tab.active {
-      background: #3b82f6;
-      color: #0d1117;
-      box-shadow: 0 3px 0 #1e3a8a, 0 6px 14px rgba(59, 130, 246, 0.3);
+      align-items: center;
+      justify-content: center;
+      color: #38bdf8;
     }
 
-    .field-group {
-      margin-bottom: 0.9rem;
+    .logo-wordmark {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      color: #ffffff;
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
     }
-    .field-label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #e6edf3;
-      margin-bottom: 0.35rem;
+
+    .login-subtitle {
+      color: #94a3b8;
+      font-size: 0.92rem;
+      margin: 0 0 1.6rem;
     }
-    .input-3d {
+
+    .cyber-input {
       width: 100%;
-      background: #0d1117;
-      border: 1px solid #30363d;
-      color: #e6edf3;
-      padding: 0.75rem 0.95rem;
+      background: rgba(6, 11, 20, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #ffffff;
+      padding: 0.85rem 1rem;
       border-radius: 0.65rem;
       font-family: 'Cairo', 'JetBrains Mono', sans-serif;
       font-size: 0.95rem;
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      margin-bottom: 0.95rem;
+      text-align: center;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
+      transition: all 0.25s ease;
     }
-    .input-3d.ltr-input {
-      font-family: 'JetBrains Mono', monospace;
-      direction: ltr;
-      text-align: left;
+
+    .cyber-input::placeholder {
+      color: #64748b;
     }
-    .input-3d:focus {
+
+    .cyber-input:focus {
       outline: none;
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2), inset 0 2px 6px rgba(0, 0, 0, 0.45);
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22), inset 0 2px 8px rgba(0, 0, 0, 0.55);
     }
 
-    .btn-3d-primary {
+    /* Upgraded 3D Architectural Primary Button */
+    .btn-enter-pro {
+      position: relative;
+      overflow: hidden;
       width: 100%;
-      background: #3b82f6;
-      color: #0d1117;
-      border: none;
-      padding: 0.85rem 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 48%, #0369a1 100%);
+      color: #ffffff;
+      border: 1px solid rgba(125, 211, 252, 0.6);
+      border-top: 1px solid rgba(255, 255, 255, 0.72);
+      border-bottom: 1px solid rgba(7, 89, 133, 0.95);
+      padding: 0.88rem 1.25rem;
       border-radius: 0.7rem;
-      font-size: 1.02rem;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.03rem;
       font-weight: 800;
-      margin-top: 0.4rem;
-      box-shadow: 0 5px 0 #1e3a8a, 0 12px 24px rgba(59, 130, 246, 0.3);
-      transition: all 0.2s ease;
+      letter-spacing: 0.3px;
+      margin-top: 0.25rem;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+      box-shadow:
+        0 3px 0 rgba(7, 89, 133, 0.95),
+        0 10px 20px -3px rgba(0, 0, 0, 0.75),
+        0 14px 28px -4px rgba(14, 165, 233, 0.38),
+        inset 0 1px 1px rgba(255, 255, 255, 0.55),
+        inset 0 -3px 8px rgba(3, 105, 161, 0.65);
+      transform: perspective(600px) translateY(0) rotateX(0deg);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease;
     }
-    .btn-3d-primary:hover { transform: translateY(-2px); background: #2563eb; }
-    .btn-3d-primary:active { transform: translateY(4px); box-shadow: 0 1px 0 #1e3a8a; }
 
-    .btn-3d-emerald {
+    /* Specular Glass Light Sweep */
+    .btn-enter-pro::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(
+        110deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.34) 50%,
+        transparent 100%
+      );
+      transform: skewX(-22deg);
+      transition: left 0.6s ease;
+      pointer-events: none;
+    }
+
+    .btn-enter-pro:hover::after {
+      left: 150%;
+    }
+
+    .btn-enter-pro:hover {
+      transform: perspective(600px) translateY(-3px) rotateX(4deg);
+      filter: brightness(1.06);
+      box-shadow:
+        0 6px 0 rgba(7, 89, 133, 0.95),
+        0 16px 28px -3px rgba(0, 0, 0, 0.82),
+        0 20px 36px -4px rgba(56, 189, 248, 0.52),
+        inset 0 1px 1px rgba(255, 255, 255, 0.7),
+        inset 0 -3px 8px rgba(3, 105, 161, 0.65);
+    }
+
+    .btn-enter-pro:active {
+      transform: perspective(600px) translateY(2px) rotateX(-2deg);
+      box-shadow:
+        0 1px 0 rgba(7, 89, 133, 0.95),
+        0 5px 12px rgba(0, 0, 0, 0.75),
+        0 0 16px rgba(56, 189, 248, 0.35),
+        inset 0 2px 5px rgba(3, 105, 161, 0.8);
+    }
+
+    /* Subtle Divider */
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0.95rem 0 0.85rem;
+      color: #64748b;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.25), transparent);
+    }
+
+    /* Upgraded 3D Smoked-Glass Secondary Button */
+    .btn-guest-glass {
       width: 100%;
-      background: #10b981;
-      color: #0d1117;
-      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.88) 0%, rgba(15, 23, 42, 0.96) 100%);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-top: 1px solid rgba(186, 230, 253, 0.32);
+      border-bottom: 1px solid rgba(2, 6, 23, 0.95);
       padding: 0.78rem 1.2rem;
       border-radius: 0.7rem;
-      font-size: 0.98rem;
-      font-weight: 800;
-      box-shadow: 0 5px 0 #065f46, 0 12px 24px rgba(16, 185, 129, 0.25);
-      transition: all 0.2s ease;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      box-shadow:
+        0 3px 0 rgba(2, 6, 23, 0.95),
+        0 8px 18px rgba(0, 0, 0, 0.65),
+        inset 0 1px 1px rgba(255, 255, 255, 0.16),
+        inset 0 -2px 6px rgba(0, 0, 0, 0.55);
+      transform: perspective(600px) translateY(0);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
-    .btn-3d-emerald:hover { transform: translateY(-2px); background: #059669; }
-    .btn-3d-emerald:active { transform: translateY(4px); box-shadow: 0 1px 0 #065f46; }
 
-    .pillars-grid {
-      max-width: 1200px;
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.2rem;
+    .btn-guest-glass:hover {
+      transform: perspective(600px) translateY(-2px);
+      color: #ffffff;
+      border-color: #38bdf8;
+      background: linear-gradient(145deg, rgba(30, 58, 95, 0.9) 0%, rgba(15, 23, 42, 0.98) 100%);
+      box-shadow:
+        0 5px 0 rgba(2, 6, 23, 0.95),
+        0 14px 24px rgba(0, 0, 0, 0.75),
+        0 0 18px rgba(56, 189, 248, 0.24),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25);
     }
-    .pillar-box {
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 0.85rem;
-      padding: 1.3rem;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-      transition: transform 0.25s ease, border-color 0.25s ease;
+
+    .btn-guest-glass:active {
+      transform: perspective(600px) translateY(2px);
+      box-shadow:
+        0 1px 0 rgba(2, 6, 23, 0.95),
+        0 4px 10px rgba(0, 0, 0, 0.65),
+        inset 0 2px 5px rgba(0, 0, 0, 0.75);
     }
-    .pillar-box:hover {
-      transform: perspective(800px) translateZ(8px) translateY(-3px);
-      border-color: #3b82f6;
+
+    .security-footer {
+      margin-top: 1.4rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(56, 189, 248, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: #64748b;
     }
-    .pillar-box h3 { margin: 0 0 0.5rem; color: #3b82f6; font-size: 1.05rem; }
-    .pillar-box p { margin: 0; color: #8b949e; font-size: 0.9rem; }
   </style>
 </head>
 <body>
+  <canvas id="bg-3d-canvas"></canvas>
   <div id="toast" class="toast" role="alert"></div>
 
-  <!-- Clean Landing Navbar -->
-  <nav class="navbar">
-    <div style="display: flex; align-items: center; gap: 1rem;">
-      <span style="font-size: 1.5rem; font-weight: 800; color: #3b82f6;">AlgoCraft</span>
-      <span style="color: #8b949e;">|</span>
-      <span style="font-weight: 600;">BATU ICPC Mentor</span>
-    </div>
-    <div style="display: flex; align-items: center; gap: 1rem;">
-      <a href="#features">مميزات المنصة</a>
-      <a href="/dashboard" class="active" style="font-weight: 700;">🚀 دخول سريع</a>
-      <span class="badge">DevSec 🛡️</span>
-    </div>
-  </nav>
+  <div class="top-floating-lang">
+    <button type="button" class="lang-switch-btn" onclick="toggleLanguage()">
+      <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+      <span class="lang-switch-label">EN</span>
+    </button>
+  </div>
 
-  <main class="hero-wrapper">
-    <div class="hero-grid">
-      <!-- Right: Value Proposition -->
-      <div>
-        <span class="pill-tag">🏆 BATU ICPC Community — Judge Hackathon 2026</span>
-        <h1 class="hero-title">ابدأ رحلتك في عالم البرمجة التنافسية مع موجه ذكي يبني مستواك خطوة بخطوة</h1>
-        <p style="color: #8b949e; font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.5rem;">
-          سجّل حسابك الآن وابدأ من مستواك الحقيقي (Rating 800). المنصة بتحلل أخطاءك بدون حرق الحل، تفصّصلك المسائل الصعبة، تختبر كودك بـ Edge Cases، وتجهّزلك كتابك المطبوع ليوم مسابقة ECPC/ICPC.
-        </p>
-        <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
-          <span style="background: #161b22; border: 1px solid #30363d; padding: 0.45rem 0.9rem; border-radius: 0.5rem; font-size: 0.88rem;">⚡ Piston Sandbox</span>
-          <span style="background: #161b22; border: 1px solid #30363d; padding: 0.45rem 0.9rem; border-radius: 0.5rem; font-size: 0.88rem;">🔐 MojoAuth Passwordless</span>
-          <span style="background: #161b22; border: 1px solid #30363d; padding: 0.45rem 0.9rem; border-radius: 0.5rem; font-size: 0.88rem;">📓 ECPC PDF Builder</span>
+  <main class="login-stage">
+    <div class="login-glass-box">
+      <div class="logo-header">
+        <div class="logo-icon-3d">
+          <svg class="svg-icon" style="width:22px;height:22px;" viewBox="0 0 24 24">
+            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+            <line x1="12" y1="22" x2="12" y2="15.5"></line>
+            <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
+          </svg>
         </div>
+        <span class="logo-wordmark">ALGOCRAFT</span>
       </div>
 
-      <!-- Left: 3D Auth Card (Register & Login Tabs) -->
-      <div class="glass-3d-card">
-        <div class="auth-tabs" role="tablist">
-          <button type="button" id="tab-register" class="auth-tab active" onclick="switchAuthTab('register')">
-            ✨ إنشاء حساب جديد
-          </button>
-          <button type="button" id="tab-login" class="auth-tab" onclick="switchAuthTab('login')">
-            🔐 تسجيل الدخول
-          </button>
-        </div>
+      <p class="login-subtitle" data-i18n="login_subtitle">سجل بياناتك للدخول إلى لوحة التحكم وبدء مسار التدريب</p>
 
-        <!-- Form 1: Sign Up (Default First View) -->
-        <form id="form-register" onsubmit="handleRegister(event)">
-          <div class="field-group">
-            <label class="field-label" for="reg-name">الاسم الكامل</label>
-            <input type="text" id="reg-name" class="input-3d" placeholder="مثال: عمرو أحمد" required>
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="reg-email">الإيميل الجامعي (BATU Email)</label>
-            <input type="email" id="reg-email" class="input-3d ltr-input" placeholder="student@batu.edu.eg" required>
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="reg-level">مستواك الحالي في Problem Solving</label>
-            <select id="reg-level" class="input-3d">
-              <option value="800">مبتدئ من الصفر — Rating 800</option>
-              <option value="900">أعرف الأساسيات — Rating 900</option>
-              <option value="1000">متوسط — Rating 1000</option>
-            </select>
-          </div>
-          <button type="submit" class="btn-3d-primary">🚀 إنشاء حسابي وبدء التدريب</button>
-        </form>
-
-        <!-- Form 2: Sign In (MojoAuth Magic Link) -->
-        <form id="form-login" onsubmit="handleMojoLogin(event)" style="display: none;">
-          <p style="color: #8b949e; font-size: 0.9rem; margin-top: 0;">
-            أدخل إيميلك الجامعي المسجل لاستلام رابط الدخول الآمن بدون كلمة مرور عبر <strong>MojoAuth</strong>:
-          </p>
-          <div class="field-group">
-            <label class="field-label" for="login-email">الإيميل الجامعي</label>
-            <input type="email" id="login-email" class="input-3d ltr-input" placeholder="student@batu.edu.eg" required>
-          </div>
-          <button type="submit" class="btn-3d-primary">✉️ إرسال رابط الدخول السريع</button>
-        </form>
-
-        <div style="text-align: center; margin: 1rem 0 0.75rem; color: #8b949e; font-size: 0.85rem;">
-          — أو للمعاينة الفورية بدون تسجيل —
-        </div>
-        <button type="button" class="btn-3d-emerald" onclick="window.location.href='/dashboard'">
-          ⚡ دخول تجريبي فوري (Amr — Rating 800)
+      <form onsubmit="enterPlatform(event)">
+        <input type="text" id="user-fullname" class="cyber-input" data-i18n-ph="login_name_ph" placeholder="أدخل اسم الطالب (مثال: عمرو أحمد)" required>
+        <input type="email" id="user-email" class="cyber-input" dir="ltr" placeholder="student@algocraft.com" required>
+        <button type="submit" class="btn-enter-pro">
+          <svg class="svg-icon" viewBox="0 0 24 24">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+            <polyline points="10 17 15 12 10 7"></polyline>
+            <line x1="15" y1="12" x2="3" y2="12"></line>
+          </svg>
+          <span data-i18n="login_enter_btn">دخول المنصة</span>
         </button>
+      </form>
+
+      <div class="auth-divider">OR</div>
+
+      <button type="button" class="btn-guest-glass" onclick="enterAsGuest()">
+        <svg class="svg-icon" viewBox="0 0 24 24">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        <span data-i18n="login_guest_btn">الدخول السريع كزائر (Guest Mode)</span>
+      </button>
+
+      <div class="security-footer">
+        <span>AST SHIELD</span>
+        <span>|</span>
+        <span>PISTON SANDBOX</span>
+        <span>|</span>
+        <span>MOJOAUTH</span>
       </div>
     </div>
-
-    <!-- 4 Core Pillars -->
-    <section id="features" class="pillars-grid">
-      <div class="pillar-box">
-        <h3>🎯 تدريب تكيفي ذكي</h3>
-        <p>يبدأ معاك من Rating 800 ويرفع المستوى تدريجياً أو يثبته بمسائل علاجية لو غلطت مرتين ورا بعض.</p>
-      </div>
-      <div class="pillar-box">
-        <h3>🧠 موجه AI بدون حرق</h3>
-        <p>يشرحلك سبب غلطتك المنطقية ويوجهك للتفكير الصح من غير ما يكتبلك الكود النهائي.</p>
-      </div>
-      <div class="pillar-box">
-        <h3>🧪 صائد الـ Edge Cases</h3>
-        <p>قبل ما تضغط Submit، يولّدلك حالات اختبار خبيثة تكشف الـ Overflow والـ Time Limit.</p>
-      </div>
-      <div class="pillar-box">
-        <h3>📓 كتاب المسابقة PDF</h3>
-        <p>سجّل "التركة" في سطر واحد، واطبع كراستك وأكوادك الجاهزة في ملف PDF رسمي للمسابقة.</p>
-      </div>
-    </section>
   </main>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="/static/js/scene3d.js"></script>
+  <script src="/static/js/i18n.js"></script>
   <script>
-    function showToast(msg) {
+    function enterPlatform(e) {
+      e.preventDefault();
+      const name = document.getElementById('user-fullname').value.trim();
+      const email = document.getElementById('user-email').value.trim();
+      localStorage.setItem('algocraft_user', JSON.stringify({ name, email, role: 'Student', rating: 800 }));
       const t = document.getElementById('toast');
-      t.textContent = msg;
+      t.textContent = window.getCurrentLang() === 'en'
+        ? `Session activated for ${name} — Opening Dashboard...`
+        : `تم تفعيل الجلسة الآمنة للطالب ${name} — جاري فتح لوحة التحكم...`;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 3200);
+      setTimeout(() => { window.location.href = '/dashboard'; }, 900);
     }
 
-    function switchAuthTab(tab) {
-      const regForm = document.getElementById('form-register');
-      const logForm = document.getElementById('form-login');
-      const tabReg = document.getElementById('tab-register');
-      const tabLog = document.getElementById('tab-login');
-
-      if (tab === 'register') {
-        regForm.style.display = 'block';
-        logForm.style.display = 'none';
-        tabReg.classList.add('active');
-        tabLog.classList.remove('active');
-      } else {
-        regForm.style.display = 'none';
-        logForm.style.display = 'block';
-        tabLog.classList.add('active');
-        tabReg.classList.remove('active');
-      }
-    }
-
-    function handleRegister(e) {
-      e.preventDefault();
-      const name = document.getElementById('reg-name').value.trim();
-      const email = document.getElementById('reg-email').value.trim();
-      const level = document.getElementById('reg-level').value;
-      localStorage.setItem('algocraft_user', JSON.stringify({ name, email, rating: level }));
-      showToast(`🎉 أهلاً بك يا ${name}! تم إنشاء حسابك على Rating ${level}...`);
-      setTimeout(() => { window.location.href = '/dashboard'; }, 1200);
-    }
-
-    function handleMojoLogin(e) {
-      e.preventDefault();
-      const email = document.getElementById('login-email').value.trim();
-      showToast(`✅ تم إرسال رابط MojoAuth الآمن إلى ${email} — جاري تحويلك...`);
-      setTimeout(() => { window.location.href = '/dashboard'; }, 1200);
+    function enterAsGuest() {
+      localStorage.setItem('algocraft_user', JSON.stringify({
+        name: 'Guest Competitor',
+        email: 'guest@batu.edu.eg',
+        role: 'Guest',
+        rating: 800
+      }));
+      const t = document.getElementById('toast');
+      t.textContent = window.getCurrentLang() === 'en'
+        ? 'Guest Mode activated — Opening Dashboard...'
+        : 'تم الدخول بوضع الزائر (Guest Mode) — جاري فتح لوحة التحكم...';
+      t.classList.add('show');
+      setTimeout(() => { window.location.href = '/dashboard'; }, 800);
     }
   </script>
 </body>
