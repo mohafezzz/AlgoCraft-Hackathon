@@ -178,4 +178,117 @@ problems_data = [
         "Sereja and Dima play a game taking turns picking either the leftmost or rightmost card from a row of N cards. Both play greedily picking the larger available card. Print their final scores.",
         "Integer N followed by N distinct card values", "Two integers: Sereja's score and Dima's score",
         "4\n4 1 2 10", "12 5",
-        json.dumps
+        json.dumps([{"in": "4\n4 1 2 10", "out": "12 5"}, {"in": "7\n1 2 3 4 5 6 7", "out": "16 12"}])
+    )
+]
+
+
+def is_clean_for_db(item):
+    desc = item.get("description", "")
+    inp = item.get("input_desc", "")
+    out = item.get("output_desc", "")
+    s_in = item.get("sample_input", "")
+    s_out = item.get("sample_output", "")
+
+    if not (30 <= len(desc) <= 1200):
+        return False
+    if len(inp) > 500 or len(out) > 500:
+        return False
+    if not s_in or not s_out or len(s_in) > 300 or len(s_out) > 300:
+        return False
+
+    bad_tokens = ["\\", "$$", "<html", "<div", "<table"]
+    combined = f"{desc} {inp} {out}".lower()
+    if any(tok in combined for tok in bad_tokens):
+        return False
+
+    try:
+        tests = json.loads(item.get("test_cases", "[]"))
+        if not tests:
+            return False
+        for tc in tests:
+            if len(tc.get("in", "")) > 2000 or len(tc.get("out", "")) > 2000:
+                return False
+    except Exception:
+        return False
+
+    return True
+
+
+def filter_verified_problems(candidates, limit=100, existing_titles=None):
+    seen = {t.lower() for t in (existing_titles or set())}
+    by_rating = {r: [] for r in RATINGS}
+
+    for item in candidates:
+        title = item.get("title", "").strip()
+        rating = item.get("rating")
+        if not title or title.lower() in seen or rating not in by_rating:
+            continue
+        if not is_clean_for_db(item):
+            continue
+        seen.add(title.lower())
+        by_rating[rating].append(item)
+
+    selected = []
+    idx = 0
+    while len(selected) < limit:
+        added_in_round = False
+        for r in RATINGS:
+            if idx < len(by_rating[r]):
+                selected.append(by_rating[r][idx])
+                added_in_round = True
+                if len(selected) == limit:
+                    break
+        if not added_in_round:
+            break
+        idx += 1
+
+    return selected
+
+
+def seed(extra_limit=100):
+    init_db()
+    conn = get_db()
+    cur = conn.cursor()
+
+    existing = {row[0] for row in cur.execute("SELECT title FROM problems").fetchall()}
+    added = 0
+
+    for item in problems_data:
+        if item[0] not in existing:
+            cur.execute("""
+                INSERT INTO problems (
+                    title, topic, rating, description,
+                    input_desc, output_desc, sample_input, sample_output, test_cases
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, item)
+            existing.add(item[0])
+            added += 1
+
+    if extra_limit > 0:
+        try:
+            raw_candidates = get_clean_candidates(limit=1080)
+            verified = filter_verified_problems(raw_candidates, limit=extra_limit, existing_titles=existing)
+            for p in verified:
+                cur.execute("""
+                    INSERT INTO problems (
+                        title, topic, rating, description,
+                        input_desc, output_desc, sample_input, sample_output, test_cases
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """, (
+                    p["title"], p["topic"], p["rating"], p["description"],
+                    p["input_desc"], p["output_desc"], p["sample_input"],
+                    p["sample_output"], p["test_cases"]
+                ))
+                existing.add(p["title"])
+                added += 1
+        except Exception as e:
+            print("Skipped remote fetch:", e)
+
+    conn.commit()
+    conn.close()
+    print(f"Seeded {added} new problems (total: {len(existing)}).")
+
+
+if __name__ == "__main__":
+    seed()
