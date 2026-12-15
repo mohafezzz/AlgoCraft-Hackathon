@@ -1,358 +1,207 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" data-bs-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ALGOCRAFT | Adaptive Competitive Training</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/css/style.css">
-  <style>
-    .top-floating-lang {
-      position: fixed;
-      top: 1.2rem;
-      right: 1.4rem;
-      z-index: 20;
-    }
-
-    .login-stage {
-      position: relative;
-      z-index: 2;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-    }
-
-    .login-glass-box {
-      width: 100%;
-      max-width: 455px;
-      background: rgba(11, 19, 34, 0.8);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      border-top: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 1.2rem;
-      padding: 2.3rem 2rem;
-      box-shadow:
-        0 30px 60px rgba(0, 0, 0, 0.75),
-        0 0 40px rgba(56, 189, 248, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      text-align: center;
-      transform: perspective(1000px) rotateX(1deg);
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
-    }
-
-    .login-glass-box:hover {
-      transform: perspective(1000px) translateY(-4px) rotateX(0deg);
-    }
-
-    .logo-header {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.7rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .logo-icon-3d {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(14, 165, 233, 0.08));
-      border: 1px solid rgba(56, 189, 248, 0.65);
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #38bdf8;
-    }
-
-    .logo-wordmark {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.65rem;
-      font-weight: 800;
-      letter-spacing: 2.5px;
-      color: #ffffff;
-      text-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
-    }
-
-    .login-subtitle {
-      color: #94a3b8;
-      font-size: 0.92rem;
-      margin: 0 0 1.6rem;
-    }
-
-    .cyber-input {
-      width: 100%;
-      background: rgba(6, 11, 20, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      color: #ffffff;
-      padding: 0.85rem 1rem;
-      border-radius: 0.65rem;
-      font-family: 'Cairo', 'JetBrains Mono', sans-serif;
-      font-size: 0.95rem;
-      margin-bottom: 0.95rem;
-      text-align: center;
-      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
-      transition: all 0.25s ease;
-    }
-
-    .cyber-input::placeholder {
-      color: #64748b;
-    }
-
-    .cyber-input:focus {
-      outline: none;
-      border-color: #38bdf8;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22), inset 0 2px 8px rgba(0, 0, 0, 0.55);
-    }
-
-    /* Upgraded 3D Architectural Primary Button */
-    .btn-enter-pro {
-      position: relative;
-      overflow: hidden;
-      width: 100%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.55rem;
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 48%, #0369a1 100%);
-      color: #ffffff;
-      border: 1px solid rgba(125, 211, 252, 0.6);
-      border-top: 1px solid rgba(255, 255, 255, 0.72);
-      border-bottom: 1px solid rgba(7, 89, 133, 0.95);
-      padding: 0.88rem 1.25rem;
-      border-radius: 0.7rem;
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.03rem;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      margin-top: 0.25rem;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-      box-shadow:
-        0 3px 0 rgba(7, 89, 133, 0.95),
-        0 10px 20px -3px rgba(0, 0, 0, 0.75),
-        0 14px 28px -4px rgba(14, 165, 233, 0.38),
-        inset 0 1px 1px rgba(255, 255, 255, 0.55),
-        inset 0 -3px 8px rgba(3, 105, 161, 0.65);
-      transform: perspective(600px) translateY(0) rotateX(0deg);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease;
-    }
-
-    /* Specular Glass Light Sweep */
-    .btn-enter-pro::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 70%;
-      height: 100%;
-      background: linear-gradient(
-        110deg,
-        transparent 0%,
-        rgba(255, 255, 255, 0.34) 50%,
-        transparent 100%
-      );
-      transform: skewX(-22deg);
-      transition: left 0.6s ease;
-      pointer-events: none;
-    }
-
-    .btn-enter-pro:hover::after {
-      left: 150%;
-    }
-
-    .btn-enter-pro:hover {
-      transform: perspective(600px) translateY(-3px) rotateX(4deg);
-      filter: brightness(1.06);
-      box-shadow:
-        0 6px 0 rgba(7, 89, 133, 0.95),
-        0 16px 28px -3px rgba(0, 0, 0, 0.82),
-        0 20px 36px -4px rgba(56, 189, 248, 0.52),
-        inset 0 1px 1px rgba(255, 255, 255, 0.7),
-        inset 0 -3px 8px rgba(3, 105, 161, 0.65);
-    }
-
-    .btn-enter-pro:active {
-      transform: perspective(600px) translateY(2px) rotateX(-2deg);
-      box-shadow:
-        0 1px 0 rgba(7, 89, 133, 0.95),
-        0 5px 12px rgba(0, 0, 0, 0.75),
-        0 0 16px rgba(56, 189, 248, 0.35),
-        inset 0 2px 5px rgba(3, 105, 161, 0.8);
-    }
-
-    /* Subtle Divider */
-    .auth-divider {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin: 0.95rem 0 0.85rem;
-      color: #64748b;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .auth-divider::before,
-    .auth-divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.25), transparent);
-    }
-
-    /* Upgraded 3D Smoked-Glass Secondary Button */
-    .btn-guest-glass {
-      width: 100%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.88) 0%, rgba(15, 23, 42, 0.96) 100%);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.38);
-      border-top: 1px solid rgba(186, 230, 253, 0.32);
-      border-bottom: 1px solid rgba(2, 6, 23, 0.95);
-      padding: 0.78rem 1.2rem;
-      border-radius: 0.7rem;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.94rem;
-      font-weight: 700;
-      box-shadow:
-        0 3px 0 rgba(2, 6, 23, 0.95),
-        0 8px 18px rgba(0, 0, 0, 0.65),
-        inset 0 1px 1px rgba(255, 255, 255, 0.16),
-        inset 0 -2px 6px rgba(0, 0, 0, 0.55);
-      transform: perspective(600px) translateY(0);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .btn-guest-glass:hover {
-      transform: perspective(600px) translateY(-2px);
-      color: #ffffff;
-      border-color: #38bdf8;
-      background: linear-gradient(145deg, rgba(30, 58, 95, 0.9) 0%, rgba(15, 23, 42, 0.98) 100%);
-      box-shadow:
-        0 5px 0 rgba(2, 6, 23, 0.95),
-        0 14px 24px rgba(0, 0, 0, 0.75),
-        0 0 18px rgba(56, 189, 248, 0.24),
-        inset 0 1px 1px rgba(255, 255, 255, 0.25);
-    }
-
-    .btn-guest-glass:active {
-      transform: perspective(600px) translateY(2px);
-      box-shadow:
-        0 1px 0 rgba(2, 6, 23, 0.95),
-        0 4px 10px rgba(0, 0, 0, 0.65),
-        inset 0 2px 5px rgba(0, 0, 0, 0.75);
-    }
-
-    .security-footer {
-      margin-top: 1.4rem;
-      padding-top: 1rem;
-      border-top: 1px solid rgba(56, 189, 248, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: #64748b;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoCraft | AI Competitive Programming Mentor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #0b0f19; color: #e2e8f0; font-family: 'Segoe UI', sans-serif; }
+        .navbar { background-color: #111827; border-bottom: 1px solid #1f2937; }
+        .glass-card { background-color: #111827; border: 1px solid #1f2937; border-radius: 14px; }
+        pre { background-color: #05080f; border: 1px solid #1e293b; border-radius: 8px; padding: 14px; color: #38bdf8; }
+    </style>
 </head>
 <body>
-  <canvas id="bg-3d-canvas"></canvas>
-  <div id="toast" class="toast" role="alert"></div>
 
-  <div class="top-floating-lang">
-    <button type="button" class="lang-switch-btn" onclick="toggleLanguage()">
-      <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-      <span class="lang-switch-label">EN</span>
-    </button>
-  </div>
-
-  <main class="login-stage">
-    <div class="login-glass-box">
-      <div class="logo-header">
-        <div class="logo-icon-3d">
-          <svg class="svg-icon" style="width:22px;height:22px;" viewBox="0 0 24 24">
-            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
-            <line x1="12" y1="22" x2="12" y2="15.5"></line>
-            <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
-          </svg>
-        </div>
-        <span class="logo-wordmark">ALGOCRAFT</span>
-      </div>
-
-      <p class="login-subtitle" data-i18n="login_subtitle">سجل بياناتك للدخول إلى لوحة التحكم وبدء مسار التدريب</p>
-
-      <form onsubmit="enterPlatform(event)">
-        <input type="text" id="user-fullname" class="cyber-input" data-i18n-ph="login_name_ph" placeholder="أدخل اسم الطالب (مثال: عمرو أحمد)" required>
-        <input type="email" id="user-email" class="cyber-input" dir="ltr" placeholder="student@algocraft.com" required>
-        <button type="submit" class="btn-enter-pro">
-          <svg class="svg-icon" viewBox="0 0 24 24">
-            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
-            <polyline points="10 17 15 12 10 7"></polyline>
-            <line x1="15" y1="12" x2="3" y2="12"></line>
-          </svg>
-          <span data-i18n="login_enter_btn">دخول المنصة</span>
-        </button>
-      </form>
-
-      <div class="auth-divider">OR</div>
-
-      <button type="button" class="btn-guest-glass" onclick="enterAsGuest()">
-        <svg class="svg-icon" viewBox="0 0 24 24">
-          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-        </svg>
-        <span data-i18n="login_guest_btn">الدخول السريع كزائر (Guest Mode)</span>
-      </button>
-
-      <div class="security-footer">
-        <span>AST SHIELD</span>
-        <span>|</span>
-        <span>PISTON SANDBOX</span>
-        <span>|</span>
-        <span>MOJOAUTH</span>
-      </div>
+<nav class="navbar navbar-expand-lg px-4 py-2">
+    <a class="navbar-brand fw-bold text-info" href="/"><i class="fas fa-microchip me-2"></i>AlgoCraft</a>
+    <div class="ms-auto d-flex gap-2 align-items-center">
+        {% if user %}
+            <a href="/arena" class="btn btn-sm btn-outline-success">Arena</a>
+            <a href="/dashboard" class="btn btn-sm btn-outline-info">Dashboard</a>
+            <a href="/notebook" class="btn btn-sm btn-outline-warning">Notebook</a>
+            <a href="/logout" class="btn btn-sm btn-outline-danger">Logout</a>
+        {% else %}
+            <button class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#authModal">Login / Register</button>
+            <button class="btn btn-sm btn-info fw-bold" onclick="demoLogin()">Instant Demo Login</button>
+        {% endif %}
     </div>
-  </main>
+</nav>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="/static/js/scene3d.js"></script>
-  <script src="/static/js/i18n.js"></script>
-  <script>
-    function enterPlatform(e) {
-      e.preventDefault();
-      const name = document.getElementById('user-fullname').value.trim();
-      const email = document.getElementById('user-email').value.trim();
-      localStorage.setItem('algocraft_user', JSON.stringify({ name, email, role: 'Student', rating: 800 }));
-      const t = document.getElementById('toast');
-      t.textContent = window.getCurrentLang() === 'en'
-        ? `Session activated for ${name} — Opening Dashboard...`
-        : `تم تفعيل الجلسة الآمنة للطالب ${name} — جاري فتح لوحة التحكم...`;
-      t.classList.add('show');
-      setTimeout(() => { window.location.href = '/dashboard'; }, 900);
-    }
+<div class="container py-4">
+    <div class="text-center mb-4">
+        <h1 class="fw-bold text-white">Your AI Competitive Programming Mentor</h1>
+        <p class="text-secondary">Paste a problem or upload a screenshot — get step-by-step hints, optimal C++/Python code, and complexity analysis.</p>
+    </div>
 
-    function enterAsGuest() {
-      localStorage.setItem('algocraft_user', JSON.stringify({
-        name: 'Guest Competitor',
-        email: 'guest@batu.edu.eg',
-        role: 'Guest',
-        rating: 800
-      }));
-      const t = document.getElementById('toast');
-      t.textContent = window.getCurrentLang() === 'en'
-        ? 'Guest Mode activated — Opening Dashboard...'
-        : 'تم الدخول بوضع الزائر (Guest Mode) — جاري فتح لوحة التحكم...';
-      t.classList.add('show');
-      setTimeout(() => { window.location.href = '/dashboard'; }, 800);
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="glass-card p-4 mb-4">
+                <form id="solveForm">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-info">Problem Description or Question</label>
+                        <textarea id="problemText" name="problem_text" rows="4" class="form-control bg-black text-light border-secondary" placeholder="Paste the problem statement here..."></textarea>
+                    </div>
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-5">
+                            <label class="form-label small text-secondary">Or Upload Problem Screenshot</label>
+                            <input type="file" id="problemImage" name="problem_image" accept="image/*" class="form-control form-control-sm bg-black text-light border-secondary">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label small text-secondary">Explanation Language</label>
+                            <select name="language" class="form-select form-select-sm bg-black text-light border-secondary">
+                                <option value="Arabic">Arabic (العربية)</option>
+                                <option value="English">English</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <button type="submit" id="solveBtn" class="btn btn-info w-100 fw-bold">
+                                <i class="fas fa-wand-magic-sparkles me-1"></i> Analyze & Solve
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Solution Result Box -->
+            <div id="solutionContainer" class="d-none glass-card p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <h3 id="solTitle" class="text-white fw-bold mb-1"></h3>
+                        <span id="solTopic" class="badge bg-info text-dark me-1"></span>
+                        <span id="solDiff" class="badge bg-secondary"></span>
+                    </div>
+                    {% if user %}
+                    <button class="btn btn-sm btn-warning fw-bold" onclick="saveSolutionToNotebook()">
+                        <i class="fas fa-bookmark me-1"></i> Save to Notebook
+                    </button>
+                    {% endif %}
+                </div>
+
+                <div id="solImageBox" class="mb-3"></div>
+
+                <h6 class="text-info fw-bold mt-3">Problem Breakdown</h6>
+                <p id="solUnderstanding" class="text-light small"></p>
+
+                <h6 class="text-warning fw-bold mt-3">Step-by-Step Hints</h6>
+                <ul id="solHints" class="small text-light"></ul>
+
+                <h6 class="text-success fw-bold mt-3">Optimal Approach & Complexity</h6>
+                <p id="solApproach" class="small text-light mb-1"></p>
+                <div class="small text-info mb-3">
+                    Time: <strong id="solTime"></strong> | Space: <strong id="solSpace"></strong>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <h6 class="text-secondary small fw-bold">Python 3 Solution</h6>
+                        <pre id="solPython" class="small"></pre>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-secondary small fw-bold">C++ 17 Solution</h6>
+                        <pre id="solCpp" class="small"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Auth Modal -->
+<div class="modal fade" id="authModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content bg-dark border-secondary">
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title text-info">Student Account</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="authUser" class="form-control bg-black text-light border-secondary mb-2" placeholder="Username">
+                <input type="password" id="authPass" class="form-control bg-black text-light border-secondary mb-3" placeholder="Password">
+                <div class="d-flex gap-2">
+                    <button class="btn btn-info w-50 fw-bold" onclick="authAction('/api/login')">Login</button>
+                    <button class="btn btn-outline-light w-50" onclick="authAction('/api/register')">Register</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+let lastSolution = null;
+
+document.getElementById('solveForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('solveBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Analyzing...';
+
+    const formData = new FormData(e.target);
+    try {
+        const res = await fetch('/api/solve', { method: 'POST', body: formData });
+        const data = await res.json();
+        lastSolution = data;
+
+        document.getElementById('solutionContainer').classList.remove('d-none');
+        document.getElementById('solTitle').innerText = data.title || 'Solution';
+        document.getElementById('solTopic').innerText = data.topic || 'General';
+        document.getElementById('solDiff').innerText = data.difficulty || 'Easy';
+        document.getElementById('solUnderstanding').innerText = data.understanding || '';
+        document.getElementById('solApproach').innerText = data.approach || '';
+        document.getElementById('solTime').innerText = data.complexity?.time || 'O(N)';
+        document.getElementById('solSpace').innerText = data.complexity?.space || 'O(1)';
+        document.getElementById('solPython').innerText = data.python_code || '';
+        document.getElementById('solCpp').innerText = data.cpp_code || '';
+
+        const hintsUl = document.getElementById('solHints');
+        hintsUl.innerHTML = (data.hints || []).map(h => `<li>${h}</li>`).join('');
+
+        const imgBox = document.getElementById('solImageBox');
+        imgBox.innerHTML = data.uploaded_image ? `<img src="${data.uploaded_image}" class="img-fluid rounded border border-secondary" style="max-height:220px;">` : '';
+    } catch (err) {
+        alert('Error analyzing problem.');
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-wand-magic-sparkles me-1"></i> Analyze & Solve';
     }
-  </script>
+});
+
+async function saveSolutionToNotebook() {
+    if (!lastSolution) return;
+    const res = await fetch('/api/notes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            title: lastSolution.title,
+            topic: lastSolution.topic,
+            content: lastSolution.approach,
+            code_snippet: lastSolution.python_code
+        })
+    });
+    if (res.ok) alert('Saved to your Smart Notebook!');
+}
+
+async function authAction(url) {
+    const username = document.getElementById('authUser').value;
+    const password = document.getElementById('authPass').value;
+    const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+    });
+    const data = await res.json();
+    if (data.status === 'success') window.location.href = data.redirect;
+    else alert(data.message || 'Authentication failed');
+}
+
+async function demoLogin() {
+    const res = await fetch('/api/demo_login', { method: 'POST' });
+    const data = await res.json();
+    if (data.status === 'success') window.location.href = data.redirect;
+}
+</script>
 </body>
 </html>
