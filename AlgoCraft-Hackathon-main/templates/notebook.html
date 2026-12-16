@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALGOCRAFT | Contest Reference Notebook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <style>
+    html, body { overflow-y: auto !important; height: auto !important; }
+    .nb-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+      position: relative;
+      z-index: 1;
+    }
+    .nb-header-card {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(13, 21, 36, 0.88));
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    }
+    .btn-pdf-pro {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.45) 0%, rgba(5, 150, 105, 0.68) 100%);
+      color: #ecfdf5;
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      border-top: 1px solid rgba(167, 243, 208, 0.45);
+      padding: 0.72rem 1.35rem;
+      border-radius: 0.6rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: all 0.2s ease;
+    }
+    .btn-pdf-pro:hover {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.68) 0%, rgba(4, 120, 87, 0.88) 100%);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .nb-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4rem;
+    }
+    @media (max-width: 950px) {
+      .nb-grid { grid-template-columns: 1fr; }
+    }
+    .card-3d {
+      background: rgba(13, 21, 36, 0.8);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 0.95rem;
+      padding: 1.4rem;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.5);
+    }
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+    .nb-input {
+      background: rgba(6, 11, 20, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #f8fafc;
+      padding: 0.72rem 0.9rem;
+      border-radius: 0.55rem;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+    }
+    .nb-input:focus { outline: none; border-color: #38bdf8; }
+    .search-bar-wrap {
+      display: flex;
+      gap: 0.5rem;
+      margin: 0.85rem 0;
+    }
+    .search-bar-wrap input {
+      flex: 1;
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .note-item {
+      background: rgba(6, 11, 20, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-inline-start: 4px solid #38bdf8;
+      border-radius: 0.6rem;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .tpl-box {
+      background: rgba(6, 11, 20, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 0.6rem;
+      padding: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .tpl-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+    .tpl-code {
+      margin: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: #7dd3fc;
+      overflow-x: auto;
+      direction: ltr !important;
+      text-align: left !important;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-3d-canvas"></canvas>
+  <div id="toast" class="toast" role="alert"></div>
+
+  <nav class="navbar">
+    <div class="brand-group">
+      <div class="brand-logo-box">
+        <svg class="svg-icon" viewBox="0 0 24 24">
+          <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+          <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
+        </svg>
+      </div>
+      <span class="brand-title">ALGOCRAFT</span>
+      <span style="color: #334155;">|</span>
+      <span style="font-weight: 700; color: #94a3b8; font-size: 0.9rem;">BATU Mentor</span>
+    </div>
+    <div class="nav-links">
+      <a href="/dashboard" data-i18n="nav_dashboard">Dashboard</a>
+      <a href="/arena" data-i18n="nav_arena">Arena</a>
+      <a href="/notebook" class="active" data-i18n="nav_pdf">الكتاب PDF</a>
+      <button type="button" class="lang-switch-btn" onclick="toggleLanguage()">
+        <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+        <span class="lang-switch-label">EN</span>
+      </button>
+      <span class="badge">800 Rating</span>
+      <a href="/logout" data-i18n="nav_logout">خروج</a>
+    </div>
+  </nav>
+
+  <main class="nb-container">
+    <div class="nb-header-card">
+      <div>
+        <h1 style="margin: 0 0 0.4rem; font-size: 1.5rem;" data-i18n="nb_title">حقيبة المتسابق وكراسة الأخطاء (ICPC Reference Builder)</h1>
+        <p style="margin: 0; color: #94a3b8;" data-i18n="nb_subtitle">
+          سجل التركة في سطر واحد بعد كل مسألة، واطبع كراستك وأكوادك الجاهزة في ملف PDF رسمي لدخول مسابقة ECPC/ICPC.
+        </p>
+      </div>
+      <button id="btn-export-pdf" class="btn-pdf-pro" onclick="downloadCompetitionPDF()" data-i18n="nb_export_btn">
+        تحميل كتاب المسابقة (PDF)
+      </button>
+    </div>
+
+    <div class="nb-grid">
+      <section class="card-3d">
+        <h2 style="margin-top: 0; color: #38bdf8;" data-i18n="nb_add_title">سجل التركة في سطر</h2>
+        <form onsubmit="addMistakeNote(event)" class="form-row">
+          <input type="text" id="note-problem" class="nb-input" data-i18n-ph="nb_prob_ph" placeholder="اسم المسألة (مثال: Two Sum)" required>
+          <input type="text" id="note-tag" class="nb-input" data-i18n-ph="nb_tag_ph" placeholder="نوع الخطأ (مثال: Integer Overflow / Off-by-one)" required>
+          <input type="text" id="note-trick" class="nb-input" data-i18n-ph="nb_trick_ph" placeholder="التركة في سطر: استخدم long long لو الضرب يعدي 10^9" required>
+          <button type="submit" class="ai-btn" style="font-size: 0.94rem;" data-i18n="nb_add_btn">إضافة للكراسة</button>
+        </form>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid rgba(56,189,248,0.2); padding-bottom: 0.4rem;">
+          <h3 style="margin:0;" data-i18n="nb_saved_title">ملاحظاتي المحفوظة</h3>
+          <span id="notes-match-count" style="font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:#38bdf8;"></span>
+        </div>
+
+        <!-- Quick Search Bar for Tricks -->
+        <div class="search-bar-wrap">
+          <input type="text" id="notebook-search-input" class="nb-input" placeholder="ابحث باسم المسألة، نوع الخطأ، أو الكلمة المفتاحية..." oninput="renderNotes()">
+          <button type="button" class="clear-editor-btn" onclick="document.getElementById('notebook-search-input').value=''; renderNotes();">مسح</button>
+        </div>
+
+        <div id="notes-list"></div>
+      </section>
+
+      <section class="card-3d">
+        <h2 style="margin-top: 0; color: #34d399;" data-i18n="nb_tpl_title">قوالب الأكواد الجاهزة (Team Reference)</h2>
+
+        <div class="tpl-box">
+          <div class="tpl-header">
+            <strong style="color: #38bdf8;">1. C++17 Fast I/O & Competitive Header</strong>
+            <button class="copy-btn" style="margin:0;" onclick="copyTpl('tpl-cpp')" data-i18n="nb_copy_btn">نسخ</button>
+          </div>
+          <pre id="tpl-cpp" class="tpl-code">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+#define ll long long
+int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    return 0;
+}</pre>
+        </div>
+
+        <div class="tpl-box">
+          <div class="tpl-header">
+            <strong style="color: #38bdf8;">2. Java 17 Fast I/O (BufferedReader)</strong>
+            <button class="copy-btn" style="margin:0;" onclick="copyTpl('tpl-java')" data-i18n="nb_copy_btn">نسخ</button>
+          </div>
+          <pre id="tpl-java" class="tpl-code">import java.io.*;
+import java.util.*;
+public class Main {
+    public static void main(String[] args) throws Exception {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer st = new StringTokenizer(br.readLine());
+    }
+}</pre>
+        </div>
+
+        <div class="tpl-box">
+          <div class="tpl-header">
+            <strong style="color: #38bdf8;">3. Binary Search (First True)</strong>
+            <button class="copy-btn" style="margin:0;" onclick="copyTpl('tpl-bs')" data-i18n="nb_copy_btn">نسخ</button>
+          </div>
+          <pre id="tpl-bs" class="tpl-code">ll l = 0, r = 1e18, ans = -1;
+while (l &lt;= r) {
+    ll mid = l + (r - l) / 2;
+    if (check(mid)) { ans = mid; r = mid - 1; }
+    else l = mid + 1;
+}</pre>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="/static/js/scene3d.js"></script>
+  <script src="/static/js/i18n.js"></script>
+  <script src="/static/js/enhancements.js"></script>
+  <script>
+    const defaultNotes = [
+      { problem: "Two Sum", tag: "O(N^2) Time Limit", trick: "استخدم Hash Map لتقليل الزمن من O(N^2) إلى O(N)." },
+      { problem: "Theatre Square", tag: "Integer Overflow", trick: "استخدم long long في C++ أو long في Java لما الناتج يوصل 10^18." },
+      { problem: "Array Indexing", tag: "Edge Case (N=1)", trick: "تأكد دائماً من حالة مصفوفة فيها عنصر واحد أو أرقام سالبة." }
+    ];
+
+    let notes = JSON.parse(localStorage.getItem('algocraft_notes')) || defaultNotes;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    function renderNotes() {
+      const container = document.getElementById('notes-list');
+      const countEl = document.getElementById('notes-match-count');
+      const query = (document.getElementById('notebook-search-input')?.value || '').trim().toLowerCase();
+
+      const filtered = notes.filter(n =>
+        !query || `${n.problem} ${n.tag} ${n.trick}`.toLowerCase().includes(query)
+      );
+
+      if (countEl) {
+        countEl.textContent = `${filtered.length} / ${notes.length}`;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div style="color:#94a3b8; text-align:center; padding:1rem;">لا توجد ملاحظات مطابقة لـ "${query}"</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(n => `
+        <div class="note-item">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="color:#38bdf8;">${n.problem}</strong>
+            <span style="background:rgba(56,189,248,0.16); color:#7dd3fc; padding:0.15rem 0.55rem; border-radius:999px; font-size:0.78rem;">${n.tag}</span>
+          </div>
+          <p style="margin:0.45rem 0 0; color:#e2e8f0; font-size:0.92rem;">${n.trick}</p>
+        </div>
+      `).join('');
+    }
+
+    function addMistakeNote(e) {
+      e.preventDefault();
+      const problem = document.getElementById('note-problem').value.trim();
+      const tag = document.getElementById('note-tag').value.trim();
+      const trick = document.getElementById('note-trick').value.trim();
+      notes.unshift({ problem, tag, trick });
+      localStorage.setItem('algocraft_notes', JSON.stringify(notes));
+      renderNotes();
+      e.target.reset();
+      showToast(window.getCurrentLang() === 'en' ? 'Note added to notebook' : 'تمت إضافة التركة لكراسة المسابقة');
+    }
+
+    function copyTpl(id) {
+      const code = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(code);
+      showToast(window.getCurrentLang() === 'en' ? 'Template copied' : 'تم نسخ القالب بنجاح');
+    }
+
+    async function downloadCompetitionPDF() {
+      const btn = document.getElementById('btn-export-pdf');
+      const isEn = window.getCurrentLang() === 'en';
+      btn.disabled = true;
+      btn.textContent = isEn ? 'Generating PDF Book...' : 'جاري تجهيز الكتاب المطبوع...';
+      try {
+        const res = await fetch('/api/generate-pdf', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ student_name: 'Amr (BATU ICPC)', rating: 800, notes })
+        });
+        if (!res.ok) throw new Error('PDF generation failed');
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'AlgoCraft_BATU_ICPC_Reference.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast(isEn ? 'Contest PDF downloaded successfully' : 'تم تحميل كتاب المسابقة PDF بنجاح');
+      } catch (err) {
+        showToast(isEn ? 'Error generating PDF' : 'حدث خطأ أثناء توليد ملف PDF');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = isEn ? 'Download Contest Book (PDF)' : 'تحميل كتاب المسابقة (PDF)';
+      }
+    }
+
+    renderNotes();
+  </script>
+</body>
+</html>

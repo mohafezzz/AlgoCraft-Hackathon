@@ -1,0 +1,1047 @@
+[
+  {
+    "title": "First Occurrence",
+    "topic": "Binary Search",
+    "rating": 800,
+    "description": "Given a sorted array of N integers and Q queries, for each query value X print the 1-based index of its first occurrence in the array, or -1 if not found.",
+    "input_desc": "N and Q, followed by N sorted integers, then Q query integers",
+    "output_desc": "Q lines with the 1-based index or -1",
+    "sample_input": "5 3\n1 2 2 4 7\n2\n5\n7",
+    "sample_output": "2\n-1\n5",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "5 3\n1 2 2 4 7\n2\n5\n7", "out": "2\n-1\n5", "is_sample": true},
+      {"in": "1 2\n10\n10\n5", "out": "1\n-1", "is_sample": false},
+      {"in": "4 2\n3 3 3 3\n3\n4", "out": "1\n-1", "is_sample": false},
+      {"in": "3 2\n-5 0 5\n-5\n0", "out": "1\n2", "is_sample": false},
+      {"in": "2 1\n100 200\n50", "out": "-1", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Pair Sum Check",
+    "topic": "Two Pointers",
+    "rating": 800,
+    "description": "Given a sorted array of N distinct integers and a target K, print YES if there exist two distinct elements whose sum equals K, otherwise print NO.",
+    "input_desc": "Integers N and K, followed by N sorted integers",
+    "output_desc": "YES or NO",
+    "sample_input": "5 9\n1 2 4 7 11",
+    "sample_output": "YES",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "5 9\n1 2 4 7 11", "out": "YES", "is_sample": true},
+      {"in": "4 10\n1 2 3 4", "out": "NO", "is_sample": false},
+      {"in": "2 5\n2 3", "out": "YES", "is_sample": false},
+      {"in": "1 4\n4", "out": "NO", "is_sample": false},
+      {"in": "4 0\n-3 -1 1 5", "out": "YES", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Valid Brackets",
+    "topic": "Data Structures",
+    "rating": 800,
+    "description": "Given a string consisting only of characters '(', ')', '{', '}', '[' and ']', determine if the brackets are properly balanced. Print YES or NO.",
+    "input_desc": "Single bracket string S",
+    "output_desc": "YES or NO",
+    "sample_input": "({[]})",
+    "sample_output": "YES",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "({[]})", "out": "YES", "is_sample": true},
+      {"in": "([)]", "out": "NO", "is_sample": false},
+      {"in": "(((", "out": "NO", "is_sample": false},
+      {"in": "()[]{}", "out": "YES", "is_sample": false},
+      {"in": "]", "out": "NO", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Climbing Stairs",
+    "topic": "Dynamic Programming",
+    "rating": 800,
+    "description": "You are climbing a staircase with N steps. Each time you can climb either 1 or 2 steps. Print the number of distinct ways to reach the top.",
+    "input_desc": "Single integer N (1 <= N <= 40)",
+    "output_desc": "Number of distinct ways",
+    "sample_input": "4",
+    "sample_output": "5",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "4", "out": "5", "is_sample": true},
+      {"in": "1", "out": "1", "is_sample": false},
+      {"in": "2", "out": "2", "is_sample": false},
+      {"in": "5", "out": "8", "is_sample": false},
+      {"in": "10", "out": "89", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Count Less Than X",
+    "topic": "Binary Search",
+    "rating": 900,
+    "description": "Given a sorted array of N integers and Q queries, for each query value X print how many elements in the array are strictly less than X.",
+    "input_desc": "N and Q, N sorted integers, then Q integers",
+    "output_desc": "Q lines with counts",
+    "sample_input": "5 3\n1 3 3 6 9\n3\n1\n10",
+    "sample_output": "1\n0\n5",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "5 3\n1 3 3 6 9\n3\n1\n10", "out": "1\n0\n5", "is_sample": true},
+      {"in": "1 2\n5\n5\n6", "out": "0\n1", "is_sample": false},
+      {"in": "3 2\n2 2 2\n2\n3", "out": "0\n3", "is_sample": false},
+      {"in": "4 1\n-10 -5 0 5\n0", "out": "2", "is_sample": false},
+      {"in": "2 1\n7 8\n1", "out": "0", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Reverse Words",
+    "topic": "Two Pointers",
+    "rating": 900,
+    "description": "Given a line containing N words separated by single spaces, print the words in reverse order separated by a single space.",
+    "input_desc": "Integer N followed by a line of N words",
+    "output_desc": "Words in reversed order",
+    "sample_input": "4\nalgo craft is fun",
+    "sample_output": "fun is craft algo",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "4\nalgo craft is fun", "out": "fun is craft algo", "is_sample": true},
+      {"in": "1\nhello", "out": "hello", "is_sample": false},
+      {"in": "2\nfirst second", "out": "second first", "is_sample": false},
+      {"in": "3\na b c", "out": "c b a", "is_sample": false},
+      {"in": "5\n1 2 3 4 5", "out": "5 4 3 2 1", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Next Greater Element",
+    "topic": "Data Structures",
+    "rating": 900,
+    "description": "Given an array of N integers, for each element print the first element strictly greater than it to its right, or -1 if none exists.",
+    "input_desc": "Integer N followed by N integers",
+    "output_desc": "N space-separated integers",
+    "sample_input": "4\n4 5 2 25",
+    "sample_output": "5 25 25 -1",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "4\n4 5 2 25", "out": "5 25 25 -1", "is_sample": true},
+      {"in": "4\n13 7 6 12", "out": "-1 12 12 -1", "is_sample": false},
+      {"in": "1\n9", "out": "-1", "is_sample": false},
+      {"in": "3\n3 2 1", "out": "-1 -1 -1", "is_sample": false},
+      {"in": "3\n1 2 3", "out": "2 3 -1", "is_sample": false}
+    ]
+  },
+  {
+    "title": "House Robber",
+    "topic": "Dynamic Programming",
+    "rating": 900,
+    "description": "Given N houses arranged in a line each containing some non-negative amount of money, find the maximum amount you can collect without taking from two adjacent houses.",
+    "input_desc": "Integer N followed by N integers",
+    "output_desc": "Maximum possible sum",
+    "sample_input": "5\n2 7 9 3 1",
+    "sample_output": "12",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "5\n2 7 9 3 1", "out": "12", "is_sample": true},
+      {"in": "4\n1 2 3 1", "out": "4", "is_sample": false},
+      {"in": "1\n10", "out": "10", "is_sample": false},
+      {"in": "2\n5 8", "out": "8", "is_sample": false},
+      {"in": "4\n4 1 1 4", "out": "8", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Integer Square Root",
+    "topic": "Binary Search",
+    "rating": 1000,
+    "description": "Given a non-negative integer N, find the largest integer X such that X * X <= N.",
+    "input_desc": "Single integer N (0 <= N <= 10^16)",
+    "output_desc": "Floor of square root of N",
+    "sample_input": "27",
+    "sample_output": "5",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "27", "out": "5", "is_sample": true},
+      {"in": "0", "out": "0", "is_sample": false},
+      {"in": "1", "out": "1", "is_sample": false},
+      {"in": "1000000000000", "out": "1000000", "is_sample": false},
+      {"in": "99", "out": "9", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Unique Count in Sorted Array",
+    "topic": "Two Pointers",
+    "rating": 1000,
+    "description": "Given a non-decreasing array of N integers, find the number of distinct values in the array.",
+    "input_desc": "Integer N followed by N sorted integers",
+    "output_desc": "Count of distinct elements",
+    "sample_input": "7\n1 1 2 3 3 3 5",
+    "sample_output": "4",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "7\n1 1 2 3 3 3 5", "out": "4", "is_sample": true},
+      {"in": "1\n42", "out": "1", "is_sample": false},
+      {"in": "4\n5 5 5 5", "out": "1", "is_sample": false},
+      {"in": "5\n1 2 3 4 5", "out": "5", "is_sample": false},
+      {"in": "3\n-2 -2 0", "out": "2", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Majority Element",
+    "topic": "Data Structures",
+    "rating": 1000,
+    "description": "Given N integers, print the value that appears strictly more than N / 2 times, or -1 if no such element exists.",
+    "input_desc": "Integer N followed by N integers",
+    "output_desc": "Majority element or -1",
+    "sample_input": "7\n2 2 1 1 1 2 2",
+    "sample_output": "2",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "7\n2 2 1 1 1 2 2", "out": "2", "is_sample": true},
+      {"in": "4\n1 2 3 4", "out": "-1", "is_sample": false},
+      {"in": "1\n9", "out": "9", "is_sample": false},
+      {"in": "2\n5 5", "out": "5", "is_sample": false},
+      {"in": "4\n3 3 2 2", "out": "-1", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Minimum Cost Stairs",
+    "topic": "Dynamic Programming",
+    "rating": 1000,
+    "description": "Given N step costs, once you pay the cost at step i you can climb 1 or 2 steps. You can start from index 0 or index 1. Find the minimum cost to reach past the last step.",
+    "input_desc": "Integer N followed by N non-negative costs",
+    "output_desc": "Minimum total cost",
+    "sample_input": "3\n10 15 20",
+    "sample_output": "15",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "3\n10 15 20", "out": "15", "is_sample": true},
+      {"in": "10\n1 100 1 1 1 100 1 1 100 1", "out": "6", "is_sample": false},
+      {"in": "2\n5 3", "out": "3", "is_sample": false},
+      {"in": "1\n7", "out": "0", "is_sample": false},
+      {"in": "4\n2 4 1 3", "out": "3", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Anagram Check",
+    "topic": "Strings",
+    "rating": 1100,
+    "description": "Given two lowercase strings A and B, print YES if A and B are anagrams of each other (contain the exact same character frequencies), otherwise NO.",
+    "input_desc": "Two lowercase strings A and B on separate lines",
+    "output_desc": "YES or NO",
+    "sample_input": "listen\nsilent",
+    "sample_output": "YES",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "listen\nsilent", "out": "YES", "is_sample": true},
+      {"in": "rat\ncar", "out": "NO", "is_sample": false},
+      {"in": "a\na", "out": "YES", "is_sample": false},
+      {"in": "ab\nabc", "out": "NO", "is_sample": false},
+      {"in": "aabb\nabab", "out": "YES", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Upper Bound Index",
+    "topic": "Binary Search",
+    "rating": 1100,
+    "description": "Given a sorted array of N integers and Q queries, for each query value X print the 1-based index of the first element strictly greater than X, or -1 if none exists.",
+    "input_desc": "N and Q, N sorted integers, then Q query integers",
+    "output_desc": "Q lines with 1-based index or -1",
+    "sample_input": "5 3\n2 4 4 7 10\n4\n10\n1",
+    "sample_output": "4\n-1\n1",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "5 3\n2 4 4 7 10\n4\n10\n1", "out": "4\n-1\n1", "is_sample": true},
+      {"in": "1 2\n5\n4\n5", "out": "1\n-1", "is_sample": false},
+      {"in": "3 2\n3 3 3\n2\n3", "out": "1\n-1", "is_sample": false},
+      {"in": "4 1\n1 5 9 12\n8", "out": "3", "is_sample": false},
+      {"in": "2 1\n-5 -2\n-5", "out": "2", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Merge Two Sorted Arrays",
+    "topic": "Two Pointers",
+    "rating": 1100,
+    "description": "Given two non-decreasing arrays of lengths N and M, merge them into a single sorted array of length N + M.",
+    "input_desc": "N and M, N sorted integers, then M sorted integers",
+    "output_desc": "N + M sorted integers",
+    "sample_input": "3 4\n1 4 9\n2 3 4 10",
+    "sample_output": "1 2 3 4 4 9 10",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "3 4\n1 4 9\n2 3 4 10", "out": "1 2 3 4 4 9 10", "is_sample": true},
+      {"in": "1 1\n5\n2", "out": "2 5", "is_sample": false},
+      {"in": "2 2\n1 2\n3 4", "out": "1 2 3 4", "is_sample": false},
+      {"in": "3 1\n2 2 2\n2", "out": "2 2 2 2", "is_sample": false},
+      {"in": "2 3\n-5 0\n-3 -1 4", "out": "-5 -3 -1 0 4", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Sliding Window Maximum",
+    "topic": "Data Structures",
+    "rating": 1100,
+    "description": "Given an array of N integers and an integer K, find the maximum element in every contiguous subarray of size K.",
+    "input_desc": "Integers N and K, followed by N integers",
+    "output_desc": "N - K + 1 space-separated maximums",
+    "sample_input": "8 3\n1 3 -1 -3 5 3 6 7",
+    "sample_output": "3 3 5 5 6 7",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "8 3\n1 3 -1 -3 5 3 6 7", "out": "3 3 5 5 6 7", "is_sample": true},
+      {"in": "1 1\n5", "out": "5", "is_sample": false},
+      {"in": "4 4\n2 9 4 1", "out": "9", "is_sample": false},
+      {"in": "5 2\n5 4 3 2 1", "out": "5 4 3 2", "is_sample": false},
+      {"in": "4 2\n1 2 3 4", "out": "2 3 4", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Maximum Subarray Sum",
+    "topic": "Dynamic Programming",
+    "rating": 1100,
+    "description": "Given an array of N integers (which may include negative numbers), find the largest possible sum of a non-empty contiguous subarray.",
+    "input_desc": "Integer N followed by N integers",
+    "output_desc": "Maximum subarray sum",
+    "sample_input": "9\n-2 1 -3 4 -1 2 1 -5 4",
+    "sample_output": "6",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "9\n-2 1 -3 4 -1 2 1 -5 4", "out": "6", "is_sample": true},
+      {"in": "1\n5", "out": "5", "is_sample": false},
+      {"in": "3\n-5 -2 -9", "out": "-2", "is_sample": false},
+      {"in": "5\n5 4 -1 7 8", "out": "23", "is_sample": false},
+      {"in": "4\n-1 3 -2 4", "out": "5", "is_sample": false}
+    ]
+  },
+  {
+    "title": "GCD and LCM",
+    "topic": "Math",
+    "rating": 1200,
+    "description": "Given two positive integers A and B, compute their greatest common divisor (GCD) and least common multiple (LCM).",
+    "input_desc": "Two positive integers A and B (1 <= A, B <= 10^9)",
+    "output_desc": "Two space-separated integers: GCD and LCM",
+    "sample_input": "12 18",
+    "sample_output": "6 36",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "12 18", "out": "6 36", "is_sample": true},
+      {"in": "7 13", "out": "1 91", "is_sample": false},
+      {"in": "1 1", "out": "1 1", "is_sample": false},
+      {"in": "1000000000 1000000000", "out": "1000000000 1000000000", "is_sample": false},
+      {"in": "24 36", "out": "12 72", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Longest Palindromic Substring Length",
+    "topic": "Strings",
+    "rating": 1200,
+    "description": "Given a lowercase string S, find the maximum length of a contiguous substring of S that reads the same forwards and backwards.",
+    "input_desc": "Single lowercase string S (1 <= |S| <= 500)",
+    "output_desc": "Maximum palindrome length",
+    "sample_input": "babad",
+    "sample_output": "3",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "babad", "out": "3", "is_sample": true},
+      {"in": "cbbd", "out": "2", "is_sample": false},
+      {"in": "a", "out": "1", "is_sample": false},
+      {"in": "racecar", "out": "7", "is_sample": false},
+      {"in": "abcd", "out": "1", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Activity Selection",
+    "topic": "Greedy",
+    "rating": 1200,
+    "description": "Given N activities with start and end times [L, R], find the maximum number of activities that can be performed without overlapping (touching endpoints L2 >= R1 is allowed).",
+    "input_desc": "Integer N followed by N pairs L R",
+    "output_desc": "Maximum number of compatible activities",
+    "sample_input": "4\n1 3\n2 5\n3 6\n5 7",
+    "sample_output": "3",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "4\n1 3\n2 5\n3 6\n5 7", "out": "3", "is_sample": true},
+      {"in": "1\n0 10", "out": "1", "is_sample": false},
+      {"in": "3\n1 10\n2 3\n4 5", "out": "2", "is_sample": false},
+      {"in": "3\n1 5\n1 5\n1 5", "out": "1", "is_sample": false},
+      {"in": "4\n6 8\n1 2\n2 4\n4 6", "out": "4", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Subarray Sum Equals K",
+    "topic": "Arrays",
+    "rating": 1200,
+    "description": "Given an array of N integers and an integer K, count the total number of contiguous subarrays whose sum equals K.",
+    "input_desc": "Integers N and K, followed by N integers",
+    "output_desc": "Number of subarrays with sum K",
+    "sample_input": "5 3\n1 2 1 2 1",
+    "sample_output": "4",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "5 3\n1 2 1 2 1", "out": "4", "is_sample": true},
+      {"in": "3 0\n0 0 0", "out": "6", "is_sample": false},
+      {"in": "1 5\n5", "out": "1", "is_sample": false},
+      {"in": "3 2\n1 -1 2", "out": "2", "is_sample": false},
+      {"in": "2 10\n1 2", "out": "0", "is_sample": false}
+    ]
+  },
+  {
+    "title": "K-th Largest Element",
+    "topic": "Data Structures",
+    "rating": 1200,
+    "description": "Given an array of N integers and an integer K (1 <= K <= N), find the K-th largest element in sorted order (not distinct).",
+    "input_desc": "Integers N and K, followed by N integers",
+    "output_desc": "The K-th largest integer",
+    "sample_input": "6 2\n3 2 1 5 6 4",
+    "sample_output": "5",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "6 2\n3 2 1 5 6 4", "out": "5", "is_sample": true},
+      {"in": "9 4\n3 2 3 1 2 4 5 5 6", "out": "4", "is_sample": false},
+      {"in": "1 1\n7", "out": "7", "is_sample": false},
+      {"in": "3 3\n10 20 30", "out": "10", "is_sample": false},
+      {"in": "4 1\n-5 -1 -9 -3", "out": "-1", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Coin Change Minimum",
+    "topic": "Dynamic Programming",
+    "rating": 1200,
+    "description": "Given N coin denominations and a target amount S, find the minimum number of coins needed to make S, or -1 if it is impossible.",
+    "input_desc": "Integers N and S, followed by N coin values",
+    "output_desc": "Minimum coins or -1",
+    "sample_input": "3 11\n1 2 5",
+    "sample_output": "3",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "3 11\n1 2 5", "out": "3", "is_sample": true},
+      {"in": "1 3\n2", "out": "-1", "is_sample": false},
+      {"in": "1 0\n1", "out": "0", "is_sample": false},
+      {"in": "4 6\n1 3 4 5", "out": "2", "is_sample": false},
+      {"in": "3 7\n2 4 6", "out": "-1", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Prime Factors Count",
+    "topic": "Math",
+    "rating": 1300,
+    "description": "Given an integer N >= 2, print the total number of prime factors in its prime factorization counted with multiplicity.",
+    "input_desc": "Single integer N (2 <= N <= 10^12)",
+    "output_desc": "Total number of prime factors",
+    "sample_input": "12",
+    "sample_output": "3",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "12", "out": "3", "is_sample": true},
+      {"in": "17", "out": "1", "is_sample": false},
+      {"in": "64", "out": "6", "is_sample": false},
+      {"in": "1000000007", "out": "1", "is_sample": false},
+      {"in": "360", "out": "6", "is_sample": false}
+    ]
+  },
+  {
+    "title": "First Unique Character",
+    "topic": "Strings",
+    "rating": 1300,
+    "description": "Given a lowercase string S, print the 1-based index of the first character that appears exactly once in S, or -1 if every character repeats.",
+    "input_desc": "Single lowercase string S",
+    "output_desc": "1-based index or -1",
+    "sample_input": "loveleetcode",
+    "sample_output": "3",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "loveleetcode", "out": "3", "is_sample": true},
+      {"in": "aabb", "out": "-1", "is_sample": false},
+      {"in": "z", "out": "1", "is_sample": false},
+      {"in": "ababac", "out": "6", "is_sample": false},
+      {"in": "leetcode", "out": "1", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Minimum Platforms",
+    "topic": "Greedy",
+    "rating": 1300,
+    "description": "Given arrival and departure times of N trains at a station, find the minimum number of platforms required so that no train waits (if a train arrives at the exact time another departs, two platforms are needed).",
+    "input_desc": "Integer N, N arrival times, then N departure times",
+    "output_desc": "Minimum number of platforms",
+    "sample_input": "6\n900 940 950 1100 1500 1800\n910 1200 1120 1130 1900 2000",
+    "sample_output": "3",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "6\n900 940 950 1100 1500 1800\n910 1200 1120 1130 1900 2000", "out": "3", "is_sample": true},
+      {"in": "3\n900 1100 1235\n1000 1200 1240", "out": "1", "is_sample": false},
+      {"in": "1\n500\n600", "out": "1", "is_sample": false},
+      {"in": "2\n100 200\n200 300", "out": "2", "is_sample": false},
+      {"in": "4\n100 100 100 100\n500 500 500 500", "out": "4", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Rotate Array Right",
+    "topic": "Arrays",
+    "rating": 1300,
+    "description": "Given an array of N integers and a non-negative integer K, rotate the array to the right by K steps and print the result.",
+    "input_desc": "Integers N and K, followed by N integers",
+    "output_desc": "N space-separated integers after rotation",
+    "sample_input": "7 3\n1 2 3 4 5 6 7",
+    "sample_output": "5 6 7 1 2 3 4",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "7 3\n1 2 3 4 5 6 7", "out": "5 6 7 1 2 3 4", "is_sample": true},
+      {"in": "4 0\n10 20 30 40", "out": "10 20 30 40", "is_sample": false},
+      {"in": "3 7\n1 2 3", "out": "3 1 2", "is_sample": false},
+      {"in": "1 5\n9", "out": "9", "is_sample": false},
+      {"in": "4 4\n5 6 7 8", "out": "5 6 7 8", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Peak Element Index",
+    "topic": "Binary Search",
+    "rating": 1300,
+    "description": "Given a bitonic array of N distinct integers (strictly increasing then strictly decreasing), find the 1-based index of the unique peak element.",
+    "input_desc": "Integer N followed by N integers",
+    "output_desc": "1-based index of the peak",
+    "sample_input": "5\n1 3 8 6 2",
+    "sample_output": "3",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "5\n1 3 8 6 2", "out": "3", "is_sample": true},
+      {"in": "4\n10 7 4 1", "out": "1", "is_sample": false},
+      {"in": "4\n1 4 7 10", "out": "4", "is_sample": false},
+      {"in": "1\n5", "out": "1", "is_sample": false},
+      {"in": "6\n2 5 9 14 11 3", "out": "4", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Container With Most Water",
+    "topic": "Two Pointers",
+    "rating": 1300,
+    "description": "Given N non-negative integers representing heights of vertical lines at positions 1..N, find two lines that together with the x-axis form a container holding the most water.",
+    "input_desc": "Integer N (N >= 2) followed by N heights",
+    "output_desc": "Maximum water area",
+    "sample_input": "9\n1 8 6 2 5 4 8 3 7",
+    "sample_output": "49",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "9\n1 8 6 2 5 4 8 3 7", "out": "49", "is_sample": true},
+      {"in": "2\n1 1", "out": "1", "is_sample": false},
+      {"in": "4\n4 3 2 1", "out": "4", "is_sample": false},
+      {"in": "3\n5 10 5", "out": "10", "is_sample": false},
+      {"in": "5\n2 3 10 5 7", "out": "14", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Distinct Elements in Every Window",
+    "topic": "Data Structures",
+    "rating": 1300,
+    "description": "Given an array of N integers and an integer K, print the count of distinct integers in every contiguous window of size K.",
+    "input_desc": "Integers N and K, followed by N integers",
+    "output_desc": "N - K + 1 distinct counts",
+    "sample_input": "7 4\n1 2 1 3 4 2 3",
+    "sample_output": "3 4 4 3",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "7 4\n1 2 1 3 4 2 3", "out": "3 4 4 3", "is_sample": true},
+      {"in": "4 2\n4 4 4 4", "out": "1 1 1", "is_sample": false},
+      {"in": "3 3\n1 2 3", "out": "3", "is_sample": false},
+      {"in": "1 1\n9", "out": "1", "is_sample": false},
+      {"in": "5 1\n5 4 5 4 5", "out": "1 1 1 1 1", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Longest Increasing Subsequence",
+    "topic": "Dynamic Programming",
+    "rating": 1300,
+    "description": "Given an array of N integers, find the length of the longest strictly increasing subsequence.",
+    "input_desc": "Integer N followed by N integers",
+    "output_desc": "Length of LIS",
+    "sample_input": "8\n10 9 2 5 3 7 101 18",
+    "sample_output": "4",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "8\n10 9 2 5 3 7 101 18", "out": "4", "is_sample": true},
+      {"in": "5\n5 4 3 2 1", "out": "1", "is_sample": false},
+      {"in": "5\n1 2 3 4 5", "out": "5", "is_sample": false},
+      {"in": "4\n7 7 7 7", "out": "1", "is_sample": false},
+      {"in": "6\n0 1 0 3 2 3", "out": "4", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Fast Modular Exponentiation",
+    "topic": "Math",
+    "rating": 1400,
+    "description": "Given non-negative integers A, B and positive integer M, compute (A^B) mod M.",
+    "input_desc": "Three integers A, B, M (0 <= A, B <= 10^18, 1 <= M <= 10^9)",
+    "output_desc": "Single integer (A^B) mod M",
+    "sample_input": "2 10 1000",
+    "sample_output": "24",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "2 10 1000", "out": "24", "is_sample": true},
+      {"in": "5 0 7", "out": "1", "is_sample": false},
+      {"in": "10 5 1", "out": "0", "is_sample": false},
+      {"in": "3 1000000006 1000000007", "out": "1", "is_sample": false},
+      {"in": "0 5 9", "out": "0", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Pattern Occurrences Count",
+    "topic": "Strings",
+    "rating": 1400,
+    "description": "Given a text string T and a pattern string P, count how many times P occurs as a contiguous substring in T (overlapping occurrences are counted).",
+    "input_desc": "Text T and pattern P on separate lines",
+    "output_desc": "Number of occurrences",
+    "sample_input": "abababa\naba",
+    "sample_output": "3",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "abababa\naba", "out": "3", "is_sample": true},
+      {"in": "aaaaa\naa", "out": "4", "is_sample": false},
+      {"in": "hello\nworld", "out": "0", "is_sample": false},
+      {"in": "abc\nabc", "out": "1", "is_sample": false},
+      {"in": "ab\nabc", "out": "0", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Fractional Knapsack",
+    "topic": "Greedy",
+    "rating": 1400,
+    "description": "Given N items with weight W_i and value V_i (where V_i is a multiple of W_i) and a knapsack of capacity C, you may take fractions of items. Find the maximum total value.",
+    "input_desc": "Integers N and C, followed by N pairs W_i V_i",
+    "output_desc": "Maximum total value",
+    "sample_input": "3 50\n10 60\n20 100\n30 120",
+    "sample_output": "240",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "3 50\n10 60\n20 100\n30 120", "out": "240", "is_sample": true},
+      {"in": "2 5\n10 50\n10 20", "out": "25", "is_sample": false},
+      {"in": "1 10\n5 30", "out": "30", "is_sample": false},
+      {"in": "2 0\n5 50\n3 30", "out": "0", "is_sample": false},
+      {"in": "3 15\n5 10\n5 20\n5 30", "out": "60", "is_sample": false}
+    ]
+  },
+  {
+    "title": "2D Submatrix Sum Queries",
+    "topic": "Arrays",
+    "rating": 1400,
+    "description": "Given an N x M grid of integers and Q queries (r1, c1, r2, c2) in 1-based indexing, print the sum of elements inside each subrectangle.",
+    "input_desc": "N, M, Q, followed by N rows of M integers, then Q lines of r1 c1 r2 c2",
+    "output_desc": "Q lines with submatrix sums",
+    "sample_input": "3 3 2\n1 2 3\n4 5 6\n7 8 9\n1 1 2 2\n2 2 3 3",
+    "sample_output": "12\n28",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "3 3 2\n1 2 3\n4 5 6\n7 8 9\n1 1 2 2\n2 2 3 3", "out": "12\n28", "is_sample": true},
+      {"in": "1 1 1\n42\n1 1 1 1", "out": "42", "is_sample": false},
+      {"in": "2 2 2\n-1 2\n3 -4\n1 1 2 2\n1 2 2 2", "out": "0\n-2", "is_sample": false},
+      {"in": "2 3 1\n1 1 1\n1 1 1\n1 1 2 3", "out": "6", "is_sample": false},
+      {"in": "3 1 1\n5\n10\n15\n2 1 3 1", "out": "25", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Aggressive Cows",
+    "topic": "Binary Search",
+    "rating": 1400,
+    "description": "Given N stall positions on a line and C cows (2 <= C <= N), place the cows in stalls such that the minimum distance between any two cows is as large as possible.",
+    "input_desc": "Integers N and C, followed by N stall positions",
+    "output_desc": "Largest minimum distance",
+    "sample_input": "5 3\n1 2 8 4 9",
+    "sample_output": "3",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "5 3\n1 2 8 4 9", "out": "3", "is_sample": true},
+      {"in": "2 2\n5 15", "out": "10", "is_sample": false},
+      {"in": "4 4\n1 3 6 10", "out": "2", "is_sample": false},
+      {"in": "5 2\n10 2 8 4 6", "out": "8", "is_sample": false},
+      {"in": "6 3\n1 5 9 13 17 21", "out": "8", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Unique Triplets Zero Sum",
+    "topic": "Two Pointers",
+    "rating": 1400,
+    "description": "Given an array of N integers, find the number of unique value triplets (a, b, c) with a <= b <= c that can be formed from distinct indices such that a + b + c = 0.",
+    "input_desc": "Integer N followed by N integers",
+    "output_desc": "Count of unique zero-sum triplets",
+    "sample_input": "6\n-1 0 1 2 -1 -4",
+    "sample_output": "2",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "6\n-1 0 1 2 -1 -4", "out": "2", "is_sample": true},
+      {"in": "3\n0 1 1", "out": "0", "is_sample": false},
+      {"in": "4\n0 0 0 0", "out": "1", "is_sample": false},
+      {"in": "2\n-1 1", "out": "0", "is_sample": false},
+      {"in": "5\n-2 0 1 1 2", "out": "2", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Connected Components Count",
+    "topic": "Data Structures",
+    "rating": 1400,
+    "description": "Given an undirected graph with N vertices (1..N) and M edges, use Disjoint Set Union (DSU) to find the total number of connected components.",
+    "input_desc": "Integers N and M, followed by M pairs u v",
+    "output_desc": "Number of connected components",
+    "sample_input": "5 3\n1 2\n2 3\n4 5",
+    "sample_output": "2",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "5 3\n1 2\n2 3\n4 5", "out": "2", "is_sample": true},
+      {"in": "4 0", "out": "4", "is_sample": false},
+      {"in": "4 4\n1 2\n2 3\n3 4\n4 1", "out": "1", "is_sample": false},
+      {"in": "1 0", "out": "1", "is_sample": false},
+      {"in": "6 2\n1 6\n2 5", "out": "4", "is_sample": false}
+    ]
+  },
+  {
+    "title": "0/1 Knapsack",
+    "topic": "Dynamic Programming",
+    "rating": 1400,
+    "description": "Given N items each with weight W_i and value V_i, and a knapsack of capacity W, find the maximum total value you can carry without exceeding W.",
+    "input_desc": "Integers N and W, followed by N pairs W_i V_i",
+    "output_desc": "Maximum total value",
+    "sample_input": "3 4\n1 1\n2 3\n3 4",
+    "sample_output": "5",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "3 4\n1 1\n2 3\n3 4", "out": "5", "is_sample": true},
+      {"in": "3 50\n10 60\n20 100\n30 120", "out": "220", "is_sample": false},
+      {"in": "2 2\n5 10\n6 20", "out": "0", "is_sample": false},
+      {"in": "1 5\n5 9", "out": "9", "is_sample": false},
+      {"in": "4 7\n1 1\n3 4\n4 5\n5 7", "out": "9", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Sieve Prime Count",
+    "topic": "Math",
+    "rating": 1500,
+    "description": "Given an integer N, count how many prime numbers are less than or equal to N.",
+    "input_desc": "Single integer N (1 <= N <= 10^6)",
+    "output_desc": "Number of primes <= N",
+    "sample_input": "10",
+    "sample_output": "4",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "10", "out": "4", "is_sample": true},
+      {"in": "1", "out": "0", "is_sample": false},
+      {"in": "2", "out": "1", "is_sample": false},
+      {"in": "100", "out": "25", "is_sample": false},
+      {"in": "1000", "out": "168", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Longest Common Prefix",
+    "topic": "Strings",
+    "rating": 1500,
+    "description": "Given N non-empty lowercase strings, print their longest common prefix, or '-' if they share no common prefix.",
+    "input_desc": "Integer N followed by N strings",
+    "output_desc": "Longest common prefix or '-'",
+    "sample_input": "3\nflower\nflow\nflight",
+    "sample_output": "fl",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "3\nflower\nflow\nflight", "out": "fl", "is_sample": true},
+      {"in": "3\ndog\nracecar\ncar", "out": "-", "is_sample": false},
+      {"in": "1\nalgocraft", "out": "algocraft", "is_sample": false},
+      {"in": "2\nsame\nsame", "out": "same", "is_sample": false},
+      {"in": "3\nabc\nab\na", "out": "a", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Job Sequencing Maximum Profit",
+    "topic": "Greedy",
+    "rating": 1500,
+    "description": "Given N jobs where each job takes 1 unit of time, has a deadline D_i (1 <= D_i <= N), and yields profit P_i if completed by D_i, find the maximum total profit.",
+    "input_desc": "Integer N followed by N pairs D_i P_i",
+    "output_desc": "Maximum profit",
+    "sample_input": "4\n4 20\n1 10\n1 40\n1 30",
+    "sample_output": "60",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "4\n4 20\n1 10\n1 40\n1 30", "out": "60", "is_sample": true},
+      {"in": "5\n2 100\n1 19\n2 27\n1 25\n3 15", "out": "142", "is_sample": false},
+      {"in": "1\n1 50", "out": "50", "is_sample": false},
+      {"in": "3\n1 5\n1 10\n1 15", "out": "15", "is_sample": false},
+      {"in": "3\n3 10\n3 20\n3 30", "out": "60", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Next Permutation",
+    "topic": "Arrays",
+    "rating": 1500,
+    "description": "Given a sequence of N integers, rearrange them into the lexicographically next greater permutation. If already in descending order, rearrange into the lowest (ascending) order.",
+    "input_desc": "Integer N followed by N integers",
+    "output_desc": "Next permutation of N integers",
+    "sample_input": "3\n1 2 3",
+    "sample_output": "1 3 2",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "3\n1 2 3", "out": "1 3 2", "is_sample": true},
+      {"in": "3\n3 2 1", "out": "1 2 3", "is_sample": false},
+      {"in": "3\n1 1 5", "out": "1 5 1", "is_sample": false},
+      {"in": "1\n4", "out": "4", "is_sample": false},
+      {"in": "4\n1 3 5 4", "out": "1 4 3 5", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Allocate Minimum Pages",
+    "topic": "Binary Search",
+    "rating": 1500,
+    "description": "Given N books in a row with page counts A_i and M students (1 <= M <= N), allocate contiguous books to each student so every student gets at least one book and the maximum pages assigned to any student is minimized.",
+    "input_desc": "Integers N and M, followed by N page counts",
+    "output_desc": "Minimum possible maximum pages",
+    "sample_input": "4 2\n12 34 67 90",
+    "sample_output": "113",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "4 2\n12 34 67 90", "out": "113", "is_sample": true},
+      {"in": "3 3\n10 20 30", "out": "30", "is_sample": false},
+      {"in": "3 1\n10 20 30", "out": "60", "is_sample": false},
+      {"in": "5 3\n5 5 5 5 5", "out": "10", "is_sample": false},
+      {"in": "4 2\n15 17 20 10", "out": "32", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Trapping Rain Water",
+    "topic": "Two Pointers",
+    "rating": 1500,
+    "description": "Given N non-negative integers representing an elevation map where the width of each bar is 1, compute how much water it can trap after raining.",
+    "input_desc": "Integer N followed by N bar heights",
+    "output_desc": "Total units of trapped water",
+    "sample_input": "12\n0 1 0 2 1 0 1 3 2 1 2 1",
+    "sample_output": "6",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "12\n0 1 0 2 1 0 1 3 2 1 2 1", "out": "6", "is_sample": true},
+      {"in": "6\n4 2 0 3 2 5", "out": "9", "is_sample": false},
+      {"in": "3\n1 2 3", "out": "0", "is_sample": false},
+      {"in": "3\n3 0 3", "out": "3", "is_sample": false},
+      {"in": "1\n5", "out": "0", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Dynamic Range Sum Queries",
+    "topic": "Data Structures",
+    "rating": 1500,
+    "description": "Given an array of N integers (1-based) and Q queries of two types: '1 idx val' sets A[idx] = val, and '2 l r' prints the sum of A[l..r].",
+    "input_desc": "N and Q, N integers, then Q query lines",
+    "output_desc": "Answer for each type-2 query",
+    "sample_input": "5 3\n1 2 3 4 5\n2 1 3\n1 2 10\n2 1 3",
+    "sample_output": "6\n14",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "5 3\n1 2 3 4 5\n2 1 3\n1 2 10\n2 1 3", "out": "6\n14", "is_sample": true},
+      {"in": "1 2\n7\n2 1 1\n1 1 -3\n", "out": "7", "is_sample": false},
+      {"in": "3 3\n5 5 5\n1 1 0\n1 3 0\n2 1 3", "out": "5", "is_sample": false},
+      {"in": "4 2\n10 20 30 40\n2 2 4\n2 1 4", "out": "90\n100", "is_sample": false},
+      {"in": "2 3\n1 2\n1 1 5\n1 2 6\n2 1 2", "out": "11", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Edit Distance",
+    "topic": "Dynamic Programming",
+    "rating": 1500,
+    "description": "Given two strings A and B, find the minimum number of operations (insert a character, delete a character, or replace a character) required to convert A into B.",
+    "input_desc": "Two strings A and B on separate lines",
+    "output_desc": "Minimum edit distance",
+    "sample_input": "horse\nros",
+    "sample_output": "3",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "horse\nros", "out": "3", "is_sample": true},
+      {"in": "intention\nexecution", "out": "5", "is_sample": false},
+      {"in": "abc\nabc", "out": "0", "is_sample": false},
+      {"in": "a\nb", "out": "1", "is_sample": false},
+      {"in": "kitten\nsitting", "out": "3", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Euler Totient Function",
+    "topic": "Math",
+    "rating": 1600,
+    "description": "Given a positive integer N, compute Euler's totient function phi(N): the count of integers K in [1, N] such that gcd(K, N) = 1.",
+    "input_desc": "Single integer N (1 <= N <= 10^12)",
+    "output_desc": "Value of phi(N)",
+    "sample_input": "9",
+    "sample_output": "6",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "9", "out": "6", "is_sample": true},
+      {"in": "1", "out": "1", "is_sample": false},
+      {"in": "13", "out": "12", "is_sample": false},
+      {"in": "10", "out": "4", "is_sample": false},
+      {"in": "36", "out": "12", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Z-Function Sum",
+    "topic": "Strings",
+    "rating": 1600,
+    "description": "For a string S of length N, let Z[i] (for 1 <= i < N) be the length of the longest substring starting at i that is also a prefix of S (with Z[0] = 0). Print the sum of all Z[i].",
+    "input_desc": "Single lowercase string S",
+    "output_desc": "Sum of Z-array values",
+    "sample_input": "abacaba",
+    "sample_output": "5",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "abacaba", "out": "5", "is_sample": true},
+      {"in": "aaaaa", "out": "10", "is_sample": false},
+      {"in": "abc", "out": "0", "is_sample": false},
+      {"in": "abab", "out": "2", "is_sample": false},
+      {"in": "a", "out": "0", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Minimum Arrows to Burst Balloons",
+    "topic": "Greedy",
+    "rating": 1600,
+    "description": "Given N closed intervals [L_i, R_i] on a line, find the minimum number of points you must pick so that every interval contains at least one picked point.",
+    "input_desc": "Integer N followed by N pairs L_i R_i",
+    "output_desc": "Minimum number of points",
+    "sample_input": "4\n10 16\n2 8\n1 6\n7 12",
+    "sample_output": "2",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "4\n10 16\n2 8\n1 6\n7 12", "out": "2", "is_sample": true},
+      {"in": "4\n1 2\n3 4\n5 6\n7 8", "out": "4", "is_sample": false},
+      {"in": "4\n1 2\n2 3\n3 4\n4 5", "out": "2", "is_sample": false},
+      {"in": "1\n-5 5", "out": "1", "is_sample": false},
+      {"in": "3\n1 10\n2 5\n6 9", "out": "2", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Count Inversions",
+    "topic": "Arrays",
+    "rating": 1600,
+    "description": "Given an array of N integers, count the number of pairs (i, j) such that 1 <= i < j <= N and A[i] > A[j].",
+    "input_desc": "Integer N followed by N integers",
+    "output_desc": "Number of inversions",
+    "sample_input": "5\n2 4 1 3 5",
+    "sample_output": "3",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "5\n2 4 1 3 5", "out": "3", "is_sample": true},
+      {"in": "4\n4 3 2 1", "out": "6", "is_sample": false},
+      {"in": "4\n1 2 3 4", "out": "0", "is_sample": false},
+      {"in": "1\n10", "out": "0", "is_sample": false},
+      {"in": "5\n5 1 2 3 4", "out": "4", "is_sample": false}
+    ]
+  },
+  {
+    "title": "K-th Smallest Pair Distance",
+    "topic": "Binary Search",
+    "rating": 1600,
+    "description": "Given N integers and an integer K (1 <= K <= N*(N-1)/2), consider the absolute difference |A[i] - A[j]| for all pairs i < j. Find the K-th smallest distance.",
+    "input_desc": "Integers N and K, followed by N integers",
+    "output_desc": "K-th smallest pair distance",
+    "sample_input": "3 2\n1 3 1",
+    "sample_output": "2",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "3 2\n1 3 1", "out": "2", "is_sample": true},
+      {"in": "3 1\n1 3 1", "out": "0", "is_sample": false},
+      {"in": "3 3\n1 6 1", "out": "5", "is_sample": false},
+      {"in": "4 3\n1 2 4 7", "out": "3", "is_sample": false},
+      {"in": "2 1\n10 4", "out": "6", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Minimum Window Substring Length",
+    "topic": "Two Pointers",
+    "rating": 1600,
+    "description": "Given two strings S and T, find the length of the shortest contiguous substring of S that contains every character of T (including multiplicity), or -1 if no such window exists.",
+    "input_desc": "Two strings S and T on separate lines",
+    "output_desc": "Minimum window length or -1",
+    "sample_input": "ADOBECODEBANC\nABC",
+    "sample_output": "4",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "ADOBECODEBANC\nABC", "out": "4", "is_sample": true},
+      {"in": "a\na", "out": "1", "is_sample": false},
+      {"in": "a\naa", "out": "-1", "is_sample": false},
+      {"in": "abbcac\nabc", "out": "3", "is_sample": false},
+      {"in": "xyz\nab", "out": "-1", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Static Range Minimum Queries",
+    "topic": "Data Structures",
+    "rating": 1600,
+    "description": "Given an array of N integers (1-based) and Q queries [L, R], find the minimum value in the subarray A[L..R] for each query.",
+    "input_desc": "N and Q, N integers, then Q lines of L R",
+    "output_desc": "Q lines with range minimums",
+    "sample_input": "8 4\n3 2 4 5 1 1 5 3\n2 4\n5 6\n1 8\n3 3",
+    "sample_output": "2\n1\n1\n4",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "8 4\n3 2 4 5 1 1 5 3\n2 4\n5 6\n1 8\n3 3", "out": "2\n1\n1\n4", "is_sample": true},
+      {"in": "1 1\n9\n1 1", "out": "9", "is_sample": false},
+      {"in": "4 2\n-5 -2 -9 -1\n1 2\n1 4", "out": "-5\n-9", "is_sample": false},
+      {"in": "3 2\n7 7 7\n1 3\n2 3", "out": "7\n7", "is_sample": false},
+      {"in": "5 1\n10 20 30 40 50\n3 5", "out": "30", "is_sample": false}
+    ]
+  },
+  {
+    "title": "Longest Common Subsequence",
+    "topic": "Dynamic Programming",
+    "rating": 1600,
+    "description": "Given two strings A and B, find the length of their longest common subsequence.",
+    "input_desc": "Two strings A and B on separate lines",
+    "output_desc": "Length of LCS",
+    "sample_input": "abcde\nace",
+    "sample_output": "3",
+    "time_limit": 2.0,
+    "memory_limit": 256,
+    "test_cases": [
+      {"in": "abcde\nace", "out": "3", "is_sample": true},
+      {"in": "abc\nabc", "out": "3", "is_sample": false},
+      {"in": "abc\ndef", "out": "0", "is_sample": false},
+      {"in": "aggtab\ngxtxayb", "out": "4", "is_sample": false},
+      {"in": "a\na", "out": "1", "is_sample": false}
+    ]
+  }
+]

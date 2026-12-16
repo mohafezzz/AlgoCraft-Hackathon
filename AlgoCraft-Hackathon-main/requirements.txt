@@ -1,0 +1,9 @@
+flask>=3.0
+flask-cors>=4.0
+requests>=2.31
+werkzeug>=3.0
+fpdf2>=2.7.0
+arabic-reshaper>=3.0.0
+python-bidi>=0.5.0
+datasets
+google-genai
